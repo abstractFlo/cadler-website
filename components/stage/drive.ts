@@ -140,6 +140,7 @@ export function driveStage(root: HTMLElement, words: Words) {
       isModest: window.innerWidth * window.innerHeight < 3e5 || navigator.hardwareConcurrency < 4,
       fontFamily: getComputedStyle(root).getPropertyValue("--font-lettering"),
       panelWidth: () => panel.offsetWidth,
+      opening: find<HTMLElement>(".hero"),
       onWidth: showWidth,
       onFrame: (frame) => {
         marks.innerHTML = marksFor(frame, words);

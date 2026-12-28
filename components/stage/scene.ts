@@ -52,6 +52,8 @@ type Options = {
   fontFamily: string;
   /** How much of the picture the panel with the text covers, in pixels. */
   panelWidth: () => number;
+  /** The text of the opening. In high windows the drawing begins below it. */
+  opening: HTMLElement;
   onWidth: (width: number) => void;
   onFrame: (frame: Frame) => void;
 };
@@ -59,7 +61,7 @@ type Options = {
 export type Stage = Awaited<ReturnType<typeof makeStage>>;
 
 export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
-  const { signal, words, fontFamily, panelWidth, onWidth, onFrame } = options;
+  const { signal, words, fontFamily, panelWidth, opening, onWidth, onFrame } = options;
   let isModest = options.isModest;
   const isSmall = Math.min(window.innerWidth, window.innerHeight) < 600;
 
@@ -281,21 +283,15 @@ export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
     return [((point.x + 1) / 2) * size[0], ((1 - point.y) / 2) * size[1]];
   };
 
-  function render() {
-    const now = [state.scene > 0.24 ? state.scene : 0, state.width, state.turn, state.rise].join();
-    if (now !== shaped) {
-      shaped = now;
-      shapePart();
-      renderer.shadowMap.needsUpdate = true;
-    }
-    const view = viewAt(state.scene, views);
-    const around = THREE.MathUtils.degToRad(view.around + state.orbit);
+  /** Puts the camera where a view wants it. */
+  function place(view: ReturnType<typeof viewAt>, width: number, orbit: number) {
+    const around = THREE.MathUtils.degToRad(view.around + orbit);
     const above = THREE.MathUtils.degToRad(view.above);
     const follows = 1 - view.fixed;
-    const aim = [(state.width / 2) * follows + view.aim[0], view.aim[1], view.aim[2]] as const;
+    const aim = [(width / 2) * follows + view.aim[0], view.aim[1], view.aim[2]] as const;
     const distance =
       view.distance *
-      (1 + ((state.width - widths.start) / 330) * follows) *
+      (1 + ((width - widths.start) / 330) * follows) *
       Math.max(view.nearest, mix(further.free, further.docked, view.docked));
     camera.position.set(
       aim[0] + distance * Math.sin(around) * Math.cos(above),
@@ -307,6 +303,42 @@ export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
     const aside = view.aside * wide + (view.docked * covered) / 2;
     camera.setViewOffset(wide, high, -aside, -view.down * high, wide, high);
     camera.updateMatrixWorld();
+  }
+
+  /**
+   * The opening in high windows: as far down, and as much smaller, as it takes
+   * for the sheet to begin below the text and the part to stay in the window.
+   */
+  function belowText(first: (typeof tallViews)[number]) {
+    const [wide, high] = size;
+    const from = opening.offsetHeight;
+    const [left, right, back] = [-origin[0], sheetSize[0] - origin[0], sheetSize[1] - origin[1]];
+    for (let smaller = 1; ; smaller += 0.04) {
+      const view = { ...first, distance: first.distance * smaller, down: 0 };
+      let top = high;
+      let bottom = 0;
+      for (const width of [widths.start, widths.max]) {
+        place(view, width, 0);
+        const [leftX, leftY] = project(left, back, 0);
+        const [rightX, rightY] = project(right, back, 0);
+        const reach = Math.min(1, (wide - leftX) / (rightX - leftX));
+        top = Math.min(top, mix(leftY, rightY, reach));
+        // With the size in front of the part.
+        bottom = Math.max(bottom, project(0, -16, 0)[1], project(width, -16, 0)[1]);
+      }
+      if (bottom - top > high - from && smaller < 1.6) continue;
+      return { ...view, down: Math.max(first.down, (from - top) / high) };
+    }
+  }
+
+  function render() {
+    const now = [state.scene > 0.24 ? state.scene : 0, state.width, state.turn, state.rise].join();
+    if (now !== shaped) {
+      shaped = now;
+      shapePart();
+      renderer.shadowMap.needsUpdate = true;
+    }
+    place(viewAt(state.scene, views), state.width, state.orbit);
     renderer.render(scene, camera);
     onFrame({ state, project, size });
   }
@@ -333,10 +365,12 @@ export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
     renderer.setSize(box.width, box.height, false);
     camera.aspect = ratio;
     camera.updateProjectionMatrix();
+    if (isTall) views = [belowText(tallViews[0]), ...tallViews.slice(1)];
     ask();
   }
   const watcher = new ResizeObserver(fit);
   watcher.observe(canvas);
+  watcher.observe(opening);
   fit();
 
   // --- Taking hold of it ----------------------------------------------------------

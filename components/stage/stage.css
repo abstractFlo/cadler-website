@@ -352,6 +352,14 @@
       gap: 18px;
       padding-top: calc(var(--masthead) + 8px);
     }
+    /* Whoever turns the part turns the sheet with it: it stays behind the text. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(var(--side) * -1);
+      z-index: -1;
+      background: linear-gradient(var(--paper) calc(100% - 22px), transparent);
+    }
     .size {
       position: static;
     }
@@ -381,6 +389,11 @@
     .marks text {
       font-size: 16px;
     }
+  }
+  /* The text above the code takes up to five lines here. */
+  [data-live] .stage .run {
+    height: round(down, calc(47svh - 208px), 1.72em);
+    min-height: calc(1.72em * 4);
   }
 }
 
