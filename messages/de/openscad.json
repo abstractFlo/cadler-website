@@ -4,7 +4,7 @@
   "lead": "Wenn du OpenSCAD magst, kennst du die Idee schon: Ein Teil ist Code, und Maße sind Variablen. cadler geht denselben Weg, rechnet aber mit exakter Geometrie und schreibt auch die Arbeit mit der Maus als Code. Dafür ist OpenSCAD deutlich reifer.",
   "code": {
     "title": "Dasselbe Teil, zweimal",
-    "text": "Eine Platte mit vier Löchern und einer Breite am Regler. In OpenSCAD setzt du Körper zusammen und rechnest aus, wo sie liegen. In cadler zeichnest du auf Flächen, die einen Namen haben: Wird die Platte dicker, liegt <code>plate.top</code> eben höher, und die Löcher gehen immer noch durch.",
+    "text": "Eine Platte mit vier Löchern und einem Regler für die Breite. In OpenSCAD setzt du Körper zusammen und rechnest ihre Position aus. In cadler zeichnest du direkt auf benannte Flächen. Wird die Platte dicker, wandert <code>plate.top</code> mit, und die Löcher gehen weiterhin ganz durch.",
     "caption": "In OpenSCAD ziehst du Zylinder von einem Quader ab, in cadler zeichnest du Kreise auf die Oberseite und schneidest sie durch."
   },
   "same": {
@@ -34,11 +34,11 @@
     },
     "mouse": {
       "title": "Maus und Code",
-      "text": "Was du in der 3D-Ansicht machst, steht danach als Zeile im Code. In OpenSCAD zeigt die Ansicht nur das Ergebnis."
+      "text": "Was du in der 3D-Ansicht machst, schreibt cadler als Code mit. In OpenSCAD zeigt die Ansicht nur das Ergebnis."
     },
     "sketches": {
       "title": "Skizzen mit Regeln",
-      "text": "Zwei Linien parallel, ein Kreis 20 mm vom Rand: Das sagst du der Skizze, statt es auszurechnen."
+      "text": "Zwei Linien sollen parallel sein, ein Kreis 20 mm vom Rand entfernt? Das legst du in der Skizze fest, cadler rechnet den Rest aus."
     },
     "javascript": {
       "title": "JavaScript oder TypeScript",
@@ -53,13 +53,13 @@
     },
     "download": {
       "title": "Zum Herunterladen",
-      "text": "OpenSCAD gibt es fertig für Windows, macOS und Linux. cadler musst du bisher selbst bauen."
+      "text": "OpenSCAD gibt es als fertiges Programm für Windows, macOS und Linux. cadler läuft bisher nur im Browser."
     },
     "spread": {
       "title": "Verbreitung",
       "text": "Auf Thingiverse und MakerWorld laufen Customizer mit OpenSCAD. Viele fertige Modelle zum Anpassen sind deshalb OpenSCAD-Dateien."
     },
-    "note": "OpenSCAD-Dateien und STL-Netze liest cadler nicht. Ein Teil von dort baust du neu, dafür ist es danach exakt."
+    "note": "cadler kann keine OpenSCAD- oder STL-Dateien öffnen. Solche Teile musst du neu bauen."
   },
   "table": {
     "title": "Auf einen Blick",
@@ -69,6 +69,6 @@
   "next": {
     "comparisonTitle": "Vergleich mit weiteren Programmen",
     "comparison": "Zoo Design Studio, CadQuery, replicad und OpenSCAD.",
-    "gettingStarted": "Vom Startbildschirm bis zum Export."
+    "gettingStarted": "Bau dein erstes Teil und exportiere es."
   }
 }

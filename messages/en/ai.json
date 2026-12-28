@@ -1,64 +1,64 @@
 {
   "stamp": "Comes with the desktop app",
-  "title": "Your AI is to build along in cadler, if you like",
-  "lead": "cadler has no AI of its own. With the desktop app you will be able to connect the one you use anyway and tell it what you need. It writes the same code as you do, and you carry on building from there, with mouse or keyboard.",
+  "title": "Build parts with your own AI",
+  "lead": "cadler doesn’t come with its own AI. With the desktop app, you’ll connect the one you already use and describe your part. It writes the code, and you can take over at any time.",
   "today": {
     "title": "As of today",
-    "text": "For now, cadler is only there as a <toWebApp>web app</toWebApp>, and AI programs cannot reach a page in the browser. So an AI cannot build along there yet.",
-    "plan": "That takes the desktop app. The connection is already built into it, but it is not there to download yet. This is how it will work."
+    "text": "Right now cadler is only available as a <toWebApp>web app</toWebApp>, and an AI can’t connect to it there.",
+    "plan": "The connection is already built into the desktop app, but you can’t download it yet."
   },
   "connect": {
     "title": "How it will work",
     "choose": {
       "title": "Choose it",
-      "text": "In the settings under “AI”, the desktop app finds Claude, Claude Code, ChatGPT, Gemini, LM Studio and Cursor if they are on your computer. One click on “Connect” is enough, then you restart the AI program once."
+      "text": "In the settings under “AI”, the desktop app finds Claude, Claude Code, ChatGPT, Gemini, LM Studio and Cursor if they are installed on your computer. Click “Connect” and restart the AI program once."
     },
     "go": {
       "title": "Describe it",
-      "text": "Tell it what you want, with the dimensions that matter to you. If cadler is not running yet, it starts by itself."
+      "text": "Tell your AI what you need, ideally with dimensions. cadler starts by itself if needed."
     },
     "other": {
-      "title": "Another program",
-      "text": "It works with any that can connect MCP servers. You copy the settings for it from cadler."
+      "title": "Other programs",
+      "text": "It works with any program that supports MCP. You copy the settings from cadler."
     }
   },
   "example": {
     "title": "An example",
-    "prompt": "“Build a soap dish in cadler, 100 by 70 mm, with six holes.” This is what could come of it. The code already runs in the web app today:",
+    "prompt": "“Build a soap dish in cadler, 100 by 70 mm, with six holes.” That could turn into this code. It already runs in the web app today:",
     "code": "Soap dish",
-    "after": "The length is a slider right away, and the holes stay in the middle when you pull it. If you do not like something, you tell it, or you change the line yourself."
+    "after": "The length already has a slider, and the holes stay centred as you drag it. If something isn’t right, ask the AI to change it or do it yourself."
   },
   "tools": {
     "title": "Two tools",
-    "intro": "It gets no more, and it needs no more. As a part is its code, it can do everything that can be built in cadler. Its instructions are kept short so that small models can cope with them too.",
-    "read": "Reads the code of the part that is open, with everything you have changed.",
-    "build": "Builds a part from its code or changes single places in it."
+    "intro": "The AI only needs two tools, one to read and one to build. Since every part is code, it can build anything cadler can. This works with smaller models too.",
+    "read": "Reads the code of the open part, including all your changes.",
+    "build": "Builds a part from code or changes individual places in it."
   },
   "control": {
     "title": "You stay in control",
     "undo": {
       "title": "One step back",
-      "text": "Whatever it builds in one go, you take away again with a single undo."
+      "text": "Whatever the AI builds in one step, you undo with one click."
     },
     "unseen": {
-      "title": "Nothing passed over",
-      "text": "If you have changed something in the meantime, it has to read that first before it builds on."
+      "title": "Your changes stay",
+      "text": "If you’ve changed something, the AI reads it first and then carries on."
     },
     "whole": {
       "title": "All or nothing",
-      "text": "If its code cannot be built, your part stays as it is. The AI is told the reason and can do better."
+      "text": "If its code doesn’t work, your part stays unchanged. The AI is told why and can try again."
     },
     "sandbox": {
-      "title": "Only your part",
-      "text": "The code of a part cannot get at anything else on your computer."
+      "title": "No access to your computer",
+      "text": "A part’s code can’t access other files or programs."
     }
   },
   "without": {
     "title": "And until then?",
-    "text": "You miss nothing in cadler. You reach every function yourself, in the code or with the mouse. To use an AI later, you will need its program on your computer and, depending on the provider, an account of your own.",
-    "origin": "cadler itself is made with Claude, by the way. What that means is on the <toOrigin>home page</toOrigin>."
+    "text": "Until then, you can build everything yourself, with the mouse or in code. To use an AI later, you’ll need its program on your computer and, depending on the provider, an account.",
+    "origin": "By the way, cadler itself is made with Claude too. There’s more about that on the <toOrigin>home page</toOrigin>."
   },
   "next": {
-    "gettingStarted": "Get to know cadler, right in the browser."
+    "gettingStarted": "Build your first part in the browser."
   }
 }

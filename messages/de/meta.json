@@ -1,11 +1,11 @@
 {
   "home": {
     "title": "cadler – parametrisches Code-CAD für den 3D-Druck",
-    "description": "Quelloffenes CAD, in dem jedes Teil lesbarer Code ist und jeder Mausklick ihn schreibt. Exakte Geometrie, Maße als Regler, Export als 3MF, STL und STEP."
+    "description": "Quelloffenes CAD, in dem jedes Teil aus lesbarem Code besteht. Bau mit der Maus oder im Code, ändere Maße per Regler und exportiere 3MF, STL und STEP."
   },
   "gettingStarted": {
     "title": "Erste Schritte: dein erstes Teil in cadler",
-    "description": "So fängst du mit cadler an: ein Beispiel öffnen, an den Reglern ziehen, ein eigenes Teil bauen und für den Slicer exportieren. Mit der Maus oder als Code."
+    "description": "So startest du mit cadler: ein Beispiel öffnen, die Regler ausprobieren, ein eigenes Teil bauen und für den Slicer exportieren. Mit der Maus oder als Code."
   },
   "printing": {
     "title": "CAD für den 3D-Druck: vom Teil in den Slicer",
@@ -13,7 +13,7 @@
   },
   "ai": {
     "title": "CAD mit KI: was in cadler geplant ist",
-    "description": "Mit der Desktop-App von cadler sollen Claude, ChatGPT, Gemini und andere über MCP mitbauen, im selben Code wie du. Was geplant ist und was heute schon geht."
+    "description": "Mit der Desktop-App kannst du später Claude, ChatGPT, Gemini und andere mit cadler verbinden. Wie es funktionieren wird und was heute schon geht."
   },
   "openscad": {
     "title": "OpenSCAD-Alternative mit exakter Geometrie und STEP",

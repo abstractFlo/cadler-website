@@ -1,10 +1,10 @@
 {
   "stamp": "3MF and STL",
   "title": "From the part into your slicer",
-  "lead": "You export your part as 3MF or STL and open the file in your slicer. What printed parts need, such as play, threads and holes for screws, is one line each in cadler.",
+  "lead": "Export your part as 3MF or STL and open the file in your slicer. Play, threads and screw holes take just one line each in cadler.",
   "slicer": {
     "title": "Straight into the slicer",
-    "plan": "Without the detour through a file, that takes the desktop app, as a page in the browser cannot start another program on your computer. It is already built, but the desktop app is not there to download yet. This is how it will work:",
+    "plan": "With the desktop app you’ll be able to send your part straight to the slicer. The feature is ready, but the app isn’t available for download yet. It isn’t possible from the browser.",
     "found": {
       "title": "Found for you",
       "text": "The desktop app looks for Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura and Creality Print on your computer. Any other program you choose yourself."
@@ -20,7 +20,7 @@
   },
   "files": {
     "title": "As a file",
-    "text": "In the 3MF, every body is an object of its own, is called as in the code and has its colours. So you can tell lid and box apart. An STL holds all bodies in one.",
+    "text": "In a 3MF file, every body stays a separate object with its name and colours. In an STL file, all bodies become one.",
     "caption": "For 3MF and STL you choose how fine round faces become. cadler shows beforehand how large the file will be.",
     "level": "Level",
     "deviation": "Deviation",
@@ -67,7 +67,7 @@
     },
     "horizontalHoles": {
       "title": "Horizontal holes",
-      "text": "Draw larger ones as teardrops, and the ceiling holds without support."
+      "text": "Draw larger holes in a teardrop shape so they print without support."
     }
   },
   "variants": {
@@ -75,6 +75,6 @@
     "text": "In the configurator you set the parameters that you release for it, and save each setting as a variant. The code stays as it is. On export the name of the variant is in the file name, so you do not mix them up."
   },
   "next": {
-    "gettingStarted": "From the start screen to the export."
+    "gettingStarted": "Build your first part and export it."
   }
 }

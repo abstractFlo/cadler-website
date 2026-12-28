@@ -1,24 +1,24 @@
 {
   "stamp": "In five steps",
   "title": "Your first part in cadler",
-  "lead": "Begin with an example and pull its sliders. Then build something of your own, with the mouse or as code. Both change the same text, so you can switch at any time.",
+  "lead": "Open an example and try the sliders. Then build your own part, with the mouse or as code. You can switch between the two at any time.",
   "steps": {
     "title": "The steps",
     "start": {
       "title": "Open cadler",
-      "text": "In the browser, cadler runs at <toWebApp>app.cadler.de</toWebApp>, with nothing to install. There are no installers for the desktop yet."
+      "text": "cadler runs in the browser at <toWebApp>app.cadler.de</toWebApp>, with nothing to install. There is no desktop app to download yet."
     },
     "setUp": {
       "title": "Set it up",
-      "text": "On the first start, cadler asks in four steps how it should look and move. You try everything on an example right away. Or you skip it and change it later in the settings."
+      "text": "On first launch you set up the look and the controls in four steps. You can also skip this and do it later in the settings."
     },
     "open": {
       "title": "Open an example",
-      "text": "There are six examples on the start screen. Take the box with a lid and pull Width, Depth or Height under “Parameters”. The part is computed again, and the number in the code changes with it."
+      "text": "You’ll find six examples on the start screen. Take the box with a lid and change Width, Depth or Height under “Parameters”. The part adjusts right away, and the number in the code changes with it."
     },
     "own": {
-      "title": "Begin a part of your own",
-      "text": "With the mouse: start a sketch, draw a rectangle, extrude it, click edges and round them. The code writes itself meanwhile. Or you type it, as in the example below."
+      "title": "Build your own part",
+      "text": "With the mouse, you start a sketch, draw a rectangle, extrude it and round the edges. cadler writes the code as you go. Or you type it yourself, as in the example below."
     },
     "print": {
       "title": "Print it",
@@ -27,40 +27,40 @@
   },
   "lessons": {
     "title": "A part in nine lines",
-    "intro": "A plate to screw on. Type the three pieces into the code one after the other, and the part grows beside it.",
+    "intro": "A plate to screw on. Enter the three sections one after another and watch the part take shape.",
     "file": "plate.cdlr",
     "widthLabel": "Width",
     "plate": {
       "title": "A plate",
-      "text": "Draw on the ground and pull the drawing up by 6 mm. The width is a parameter, so it gets a slider."
+      "text": "Draw a rectangle on the ground plane and extrude it by 6 mm. The width is a parameter, so it gets a slider."
     },
     "holes": {
       "title": "Four holes",
-      "text": "<code>plate.top</code> is the top. A point goes on it, repeated two by two, and at each point a hole for an M4 with a countersunk head. As the spacing is worked out from <code>width</code>, the holes stay in the corners."
+      "text": "Four points go on the top face <code>plate.top</code>, arranged two by two. Each gets a hole for an M4 countersunk screw. The spacing depends on <code>width</code>, so the holes always stay in the corners."
     },
     "corners": {
       "title": "Round corners",
-      "text": "You name an edge by the two faces that it lies between. Click it instead, and cadler writes the line for you."
+      "text": "You specify an edge by the two faces that meet there. Or click it and cadler writes the line."
     },
-    "after": "Now pull the width: plate, holes and rounds go along. If something ever does not work, cadler says in which line and why."
+    "after": "Now change the width: plate, holes and corners all adjust. If something doesn’t work, cadler shows you the line and the reason."
   },
   "faq": {
     "title": "Common questions",
     "programming": {
       "question": "Do I have to know how to program?",
-      "answer": "No. You can draw, pull and round with the mouse, and cadler writes the code for it. It is there when you need it, for a loop or a calculation for example."
+      "answer": "No. You can draw everything with the mouse, and cadler writes the code. It’s there when you need it, for example for a loop or a calculation."
     },
     "ai": {
       "question": "Do I need an AI?",
-      "answer": "No, you reach every function without one. cadler has no AI of its own. With the desktop app, yours is to build along by MCP, Claude for example. In the web app that is not possible."
+      "answer": "No. You can build everything yourself. With the desktop app you’ll be able to connect your own AI later."
     },
     "account": {
       "question": "Do I need an account or a cloud?",
-      "answer": "No. cadler runs on your computer, and your parts are files that stay with you."
+      "answer": "No. cadler runs on your computer, and your parts stay with you."
     },
     "browser": {
       "question": "How do the desktop and the browser differ?",
-      "answer": "For now, cadler is only there in the browser, and you can build everything in it. With the desktop app, the part is to go straight into the slicer, and an AI can build along."
+      "answer": "Right now there is only the web app. The desktop app will send parts straight to your slicer and connect to your AI."
     },
     "licence": {
       "question": "Which licence does cadler have?",
@@ -68,9 +68,9 @@
     }
   },
   "next": {
-    "aiTitle": "Work with your AI",
-    "ai": "What comes with the desktop app.",
-    "openscadTitle": "Coming from OpenSCAD",
+    "aiTitle": "cadler with your AI",
+    "ai": "What the desktop app will make possible.",
+    "openscadTitle": "Switching from OpenSCAD",
     "openscad": "What is the same and what is different."
   }
 }

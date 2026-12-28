@@ -4,7 +4,7 @@
   "lead": "If you like OpenSCAD, you already know the idea: a part is code, and dimensions are variables. cadler goes the same way, but works with exact geometry and also writes what you do with the mouse as code. In return, OpenSCAD is far more mature.",
   "code": {
     "title": "The same part, twice",
-    "text": "A plate with four holes and its width on a slider. In OpenSCAD you put solids together and work out where they lie. In cadler you draw on faces that have a name: if the plate gets thicker, <code>plate.top</code> simply lies higher, and the holes still go through.",
+    "text": "A plate with four holes and a slider for its width. In OpenSCAD you combine solids and calculate their positions. In cadler you draw directly on named faces. If the plate gets thicker, <code>plate.top</code> moves with it and the holes still go all the way through.",
     "caption": "In OpenSCAD you subtract cylinders from a cube, in cadler you draw circles on the top and cut them through."
   },
   "same": {
@@ -34,11 +34,11 @@
     },
     "mouse": {
       "title": "Mouse and code",
-      "text": "What you do in the 3D view then stands as a line in the code. In OpenSCAD the view only shows the result."
+      "text": "cadler turns what you do in the 3D view into code. In OpenSCAD the view only shows the result."
     },
     "sketches": {
       "title": "Sketches with rules",
-      "text": "Two lines parallel, a circle 20 mm from the edge: you tell the sketch instead of working it out."
+      "text": "Need two parallel lines, or a circle 20 mm from the edge? Set it in the sketch and cadler works out the rest."
     },
     "javascript": {
       "title": "JavaScript or TypeScript",
@@ -53,13 +53,13 @@
     },
     "download": {
       "title": "Ready to download",
-      "text": "OpenSCAD comes ready-made for Windows, macOS and Linux. cadler you still have to build yourself."
+      "text": "OpenSCAD is available as a finished app for Windows, macOS and Linux. For now, cadler only runs in the browser."
     },
     "spread": {
       "title": "Reach",
       "text": "The customizers on Thingiverse and MakerWorld run on OpenSCAD. That is why many ready-made models to adapt are OpenSCAD files."
     },
-    "note": "cadler does not read OpenSCAD files or STL meshes. You build such a part anew, but then it is exact."
+    "note": "cadler can’t open OpenSCAD or STL files. You have to rebuild those parts."
   },
   "table": {
     "title": "At a glance",
@@ -69,6 +69,6 @@
   "next": {
     "comparisonTitle": "Comparison with more programs",
     "comparison": "Zoo Design Studio, CadQuery, replicad and OpenSCAD.",
-    "gettingStarted": "From the start screen to the export."
+    "gettingStarted": "Build your first part and export it."
   }
 }

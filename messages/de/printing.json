@@ -1,10 +1,10 @@
 {
   "stamp": "3MF und STL",
   "title": "Vom Teil in deinen Slicer",
-  "lead": "Du exportierst dein Teil als 3MF oder STL und öffnest die Datei in deinem Slicer. Was gedruckte Teile brauchen, etwa Spiel, Gewinde und Löcher für Schrauben, ist in cadler je eine Zeile.",
+  "lead": "Du exportierst dein Teil als 3MF oder STL und öffnest die Datei in deinem Slicer. Spiel, Gewinde und Löcher für Schrauben brauchen in cadler jeweils nur eine Zeile.",
   "slicer": {
     "title": "Direkt in den Slicer",
-    "plan": "Ohne den Umweg über eine Datei geht es erst mit der Desktop-App, denn eine Seite im Browser kann kein anderes Programm auf deinem Rechner starten. Gebaut ist das schon, aber zum Herunterladen gibt es die Desktop-App noch nicht. So wird es gehen:",
+    "plan": "Mit der Desktop-App kannst du dein Teil später direkt an den Slicer schicken. Die Funktion ist schon fertig, die App aber noch nicht zum Herunterladen da. Aus dem Browser heraus geht das nicht.",
     "found": {
       "title": "Gefunden",
       "text": "Die Desktop-App sucht Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura und Creality Print auf deinem Rechner. Ein anderes Programm wählst du selbst aus."
@@ -20,7 +20,7 @@
   },
   "files": {
     "title": "Als Datei",
-    "text": "Im 3MF ist jeder Körper ein eigenes Objekt, heißt wie im Code und hat seine Farben. Deckel und Dose findest du also wieder. Ein STL enthält alle Körper in einem.",
+    "text": "In der 3MF-Datei bleibt jeder Körper ein eigenes Objekt mit Namen und Farben. In einer STL-Datei werden alle Körper zu einem.",
     "caption": "Bei 3MF und STL wählst du, wie fein runde Flächen werden. cadler zeigt vorher, wie groß die Datei wird.",
     "level": "Stufe",
     "deviation": "Abweichung",
@@ -67,7 +67,7 @@
     },
     "horizontalHoles": {
       "title": "Waagerechte Löcher",
-      "text": "Größere als Tropfen zeichnen, dann hält die Decke ohne Stützmaterial."
+      "text": "Zeichne größere Löcher als Tropfenform, dann lassen sie sich ohne Stützmaterial drucken."
     }
   },
   "variants": {
@@ -75,6 +75,6 @@
     "text": "Im Konfigurator stellst du die Parameter ein, die du dafür freigibst, und speicherst jede Einstellung als Variante. Der Code bleibt dabei, wie er ist. Beim Export steht der Name der Variante im Dateinamen, du verwechselst also keine."
   },
   "next": {
-    "gettingStarted": "Vom Startbildschirm bis zum Export."
+    "gettingStarted": "Bau dein erstes Teil und exportiere es."
   }
 }

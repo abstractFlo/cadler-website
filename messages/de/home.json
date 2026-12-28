@@ -3,31 +3,31 @@
     "title": "Warum cadler",
     "oneText": {
       "title": "Code und Maus, ein Teil",
-      "text": "Ein Klick ist eine kleine Änderung am Text und ein Schritt beim Rückgängigmachen. Code und Ansicht können nicht auseinanderlaufen."
+      "text": "Jeder Klick ändert den Code, und du kannst ihn einzeln rückgängig machen. Code und 3D-Ansicht zeigen immer denselben Stand."
     },
     "readable": {
       "title": "Lesbar",
-      "text": "Flächen haben Namen. <code>plate.top</code> ist die Oberseite der Platte, und das bleibt sie auch, wenn die Platte breiter wird."
+      "text": "Flächen haben Namen. <code>plate.top</code> ist die Oberseite der Platte, auch wenn du die Platte später breiter machst."
     },
     "noGuessing": {
-      "title": "Kein stilles Raten",
-      "text": "Was sich nicht bauen lässt, lehnt cadler ab und nennt Zeile und Grund. Ein falsches Teil bekommst du nicht untergeschoben."
+      "title": "Klare Fehlermeldungen",
+      "text": "Lässt sich etwas nicht bauen, sagt dir cadler, in welcher Zeile es hakt und warum."
     },
     "fast": {
       "title": "Schnell genug zum Probieren",
-      "text": "Ein Gehäuse mit 735 Flächen ist nach einer geänderten Zahl in rund {time} neu gerechnet und gezeichnet."
+      "text": "Du änderst eine Zahl, und selbst ein Gehäuse mit 735 Flächen ist nach rund {time} neu berechnet."
     },
     "local": {
       "title": "Lokal und frei",
-      "text": "Kein Konto, keine Cloud. Dein Teil ist eine Textdatei, und cadler steht unter MIT oder Apache 2.0, wie du willst."
+      "text": "Du brauchst kein Konto und keine Cloud. Dein Teil ist eine Textdatei, und cadler ist quelloffen unter MIT oder Apache 2.0."
     }
   },
   "codeAndMouse": {
     "title": "Code und Maus",
-    "text": "Du musst nicht programmieren, um mit cadler zu bauen. Was du mit der Maus machst, steht danach als Zeile im Code. Du kannst also ziehen, bis es passt, und die Zahl später von Hand glatt machen.",
+    "text": "Du musst nicht programmieren können. Alles, was du mit der Maus machst, schreibt cadler als Code mit. Zieh also, bis es ungefähr passt, und trag danach im Code den genauen Wert ein.",
     "film": {
       "label": "Film: Ein Rechteck wird mit der Maus gezeichnet und hochgezogen, ein runder Knopf daraufgesetzt und die Kanten werden abgerundet, während sich daneben der Code schreibt",
-      "caption": "Gezeichnet, hochgezogen, abgerundet, alles mit der Maus. Der Code rechts schreibt sich dabei selbst.",
+      "caption": "Zeichnen, extrudieren, abrunden, alles mit der Maus. Den Code rechts schreibt cadler dabei mit.",
       "play": "Film abspielen",
       "pause": "Anhalten",
       "resume": "Weiter",
@@ -52,7 +52,7 @@
       "threads": {
         "name": "Echte Gewinde",
         "alt": "Eine Schraube mit M8-Gewinde in cadler, daneben ihr Code",
-        "caption": "Echte Gewinde, metrisch beim Namen genannt oder in eigenen Maßen."
+        "caption": "Echte Gewinde, metrisch wie M8 oder mit eigenen Maßen."
       },
       "shapes": {
         "name": "Freie Formen",
@@ -62,51 +62,51 @@
       "themes": {
         "name": "Eigene Designs",
         "alt": "cadler im Design Blaupause",
-        "caption": "Fünf Designs sind dabei, hier „Blaupause“, ein eigenes machst du aus beliebigen Farben. cadler spricht Deutsch und Englisch."
+        "caption": "cadler bringt fünf Designs mit, hier „Blaupause“. Eigene stellst du aus deinen Farben zusammen. Die Oberfläche gibt es auf Deutsch und Englisch."
       }
     },
     "sketches": {
       "title": "Skizzen",
-      "text": "Mit Regeln und Maßen, mit Text in vielen Schriften und mit Zeichnungen aus SVG und DXF."
+      "text": "Mit Maßen und Regeln, mit Text in fünf mitgelieferten oder eigenen Schriften und mit Zeichnungen aus SVG und DXF."
     },
     "bodies": {
       "title": "Körper",
-      "text": "Hochziehen, drehen, an einem Weg entlangführen, von Form zu Form überblenden. Dazu Löcher, Gewinde, Rundungen, Fasen und Muster."
+      "text": "Extrudieren, rotieren, entlang eines Wegs führen oder zwei Formen verbinden. Dazu Löcher, Gewinde, Rundungen, Fasen und Muster."
     },
     "variants": {
       "title": "Varianten",
-      "text": "Ein Teil, mehrere gespeicherte Einstellungen, etwa „Klein“ und „Groß“."
+      "text": "Du speicherst mehrere Einstellungen für ein Teil, zum Beispiel „Klein“ und „Groß“."
     }
   },
   "measurements": {
     "title": "Messwerte",
-    "text": "Wer an Maßen probiert, will nicht warten. Gemessen ist deshalb, wie lange es dauert, bis nach einer geänderten Zahl das fertige Teil wieder dasteht, und zwar an Teilen, die einem CAD-Kern Mühe machen."
+    "text": "Beim Ausprobieren will niemand warten. Deshalb haben wir gemessen, wie lange cadler braucht, um ein Teil nach einer geänderten Zahl neu anzuzeigen. Getestet haben wir mit besonders aufwendigen Teilen."
   },
   "comparison": {
     "title": "Im Vergleich",
-    "text": "Code-CAD gibt es einige. cadler verbindet, was sonst oft getrennt ist: Code und Maus am selben Teil, exakte Geometrie bis zum STEP, und alles läuft auf deinem Rechner. Dafür ist es jünger als die anderen. Die Tabelle zeigt beides. <toOpenscad>cadler und OpenSCAD genauer</toOpenscad>"
+    "text": "Es gibt mehrere CAD-Programme, in denen man Teile als Code schreibt. Bei cadler arbeitest du mit Code und Maus am selben Teil, die Geometrie ist exakt, und alles läuft auf deinem Rechner. Dafür ist cadler jünger als die anderen. <toOpenscad>cadler und OpenSCAD im Detail</toOpenscad>"
   },
   "ai": {
     "title": "Mit KI",
-    "text": "cadler hat keine eigene KI. Deine soll mitbauen können, zum Beispiel Claude, und dabei denselben Code schreiben wie du. Noch geht das nicht: Zurzeit gibt es cadler nur als Web-App, und eine Seite im Browser können KI-Programme nicht erreichen.",
+    "text": "Später kannst du deine eigene KI mit cadler verbinden, zum Beispiel Claude. Sie baut dann Teile im selben Code wie du. Dafür braucht es die Desktop-App, die es noch nicht zum Herunterladen gibt. In der Web-App geht das nicht.",
     "prompt": "Stifthalter, 90 mm hoch, sechseckig, leicht verdreht",
-    "note": "Es kommt mit der Desktop-App, über MCP. Bis dahin fehlt dir in cadler nichts, jede Funktion erreichst du selbst. <toAi>Wie es gehen wird</toAi>"
+    "note": "Bis dahin kannst du alles selbst bauen, mit der Maus oder im Code. <toAi>So wird es funktionieren</toAi>"
   },
   "formats": {
-    "title": "Ein und aus",
+    "title": "Import und Export",
     "table": "Dateiformate",
     "format": "Format",
     "direction": "Richtung",
     "note": "Anmerkung",
-    "out": "hinaus",
-    "in": "hinein",
-    "both": "hinein und hinaus",
-    "own": "cadlers eigene",
-    "3mf": "Für den Slicer, jeder Körper unter seinem Namen und mit seinen Farben. <toPrinting>Mehr zum 3D-Druck</toPrinting>",
-    "stl": "Für Slicer und ältere Programme, alle Körper in einem.",
-    "step": "Exakte Flächen nach AP214 für andere CAD-Programme. Geladene Teile kannst du verschieben, abziehen und umbauen.",
-    "drawings": "Als Zeichnung in einer Skizze.",
-    "cdlr": "Der Code des Teils als Text. Mit geladenen Dateien zusammen wird daraus ein <code>.cdlp</code>."
+    "out": "Export",
+    "in": "Import",
+    "both": "Import und Export",
+    "own": "eigenes Format",
+    "3mf": "Für den Slicer. Jeder Körper behält Namen und Farben. <toPrinting>Mehr zum 3D-Druck</toPrinting>",
+    "stl": "Für Slicer und ältere Programme. Alle Körper werden zu einem.",
+    "step": "Exakte Flächen nach AP214 für andere CAD-Programme. Importierte Teile kannst du verschieben, abziehen und umbauen.",
+    "drawings": "Werden als Zeichnung in eine Skizze eingefügt.",
+    "cdlr": "Der Code deines Teils als Textdatei. Sind importierte Dateien dabei, speichert cadler alles zusammen als <code>.cdlp</code>."
   },
   "origin": {
     "title": "Woher es kommt",
@@ -126,25 +126,25 @@
     },
     "estimates": {
       "title": "Zeit, Material, Preis",
-      "text": "Die hängen an Maschine und Material, und cadler ist für keine bestimmte Maschine eingerichtet."
+      "text": "Das hängt von deinem Drucker und Material ab. Dein Slicer rechnet es genauer aus."
     },
     "profiles": {
       "title": "Drucker- und Filamentprofile",
-      "text": "Schrumpfung gehört in den Slicer, Passungen gehören ins Modell."
+      "text": "Die gehören in den Slicer. Passungen legst du im Modell fest."
     },
     "chat": {
       "title": "Chat im Programm",
-      "text": "Mit der Desktop-App soll deine KI von außen mitarbeiten, über MCP."
+      "text": "cadler hat keinen eigenen Chat. Mit der Desktop-App verbindest du später deine eigene KI."
     },
     "strength": {
       "title": "Festigkeitsberechnung",
-      "text": "Viel Aufwand bei unsicherem Ergebnis."
+      "text": "Der Aufwand wäre groß und das Ergebnis trotzdem unsicher."
     }
   },
   "structuredData": {
     "browser": "Browser",
-    "code": "Jedes Teil ist ein lesbarer Code mit Reglern",
-    "mouse": "Arbeit mit der Maus schreibt denselben Code",
+    "code": "Jedes Teil besteht aus lesbarem Code mit Reglern",
+    "mouse": "Was du mit der Maus machst, wird zu Code",
     "kernel": "Exakter Geometriekern",
     "threads": "Metrische Gewinde und Löcher für Schrauben",
     "files": "STEP-Dateien laden, Export als 3MF, STL und STEP"

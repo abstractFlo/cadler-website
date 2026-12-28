@@ -7,7 +7,7 @@
     "title": "The groundwork",
     "time": "<from>October</from> to <to>December 2026</to>",
     "text": "Before the fresh start there was a proof of concept. It was never released, but it showed what is possible, and cadler builds on that today.",
-    "analysis": "Analysis: what a CAD can do in which a part is its code, and where the limits are.",
+    "analysis": "Analysis: what a CAD can do in which every part is code, and where the limits are.",
     "kernel": "The geometry kernel: SMLib, which NVIDIA released as open source, and bindings of our own to Rust for it, <toSmlib>smlib-rs</toSmlib>.",
     "mouse": "Mouse and code on the same part: what you do in the 3D view then stands in the code.",
     "ai": "An AI that builds along by MCP.",
@@ -20,6 +20,6 @@
     "older": "Older"
   },
   "next": {
-    "gettingStarted": "Begin your first part in cadler."
+    "gettingStarted": "Build your first part in cadler."
   }
 }

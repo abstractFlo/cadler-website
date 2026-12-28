@@ -1,11 +1,11 @@
 {
   "home": {
     "title": "cadler – parametric code CAD for 3D printing",
-    "description": "Open-source CAD where every part is readable code and every click writes it. Exact geometry, dimensions on sliders, export to 3MF, STL and STEP."
+    "description": "Open-source CAD where every part is readable code. Build with the mouse or in code, change dimensions with sliders and export 3MF, STL and STEP."
   },
   "gettingStarted": {
     "title": "Getting started: your first part in cadler",
-    "description": "How to begin with cadler: open an example, pull its sliders, build a part of your own and export it for the slicer. With the mouse or as code."
+    "description": "How to start with cadler: open an example, try the sliders, build your own part and export it for your slicer. With the mouse or as code."
   },
   "printing": {
     "title": "CAD for 3D printing: from the part to your slicer",
@@ -13,7 +13,7 @@
   },
   "ai": {
     "title": "CAD with AI: what is planned for cadler",
-    "description": "With cadler’s desktop app, Claude, ChatGPT, Gemini and others are to build along through MCP, in the same code as you. What is planned and what works today."
+    "description": "With the desktop app you’ll be able to connect Claude, ChatGPT, Gemini and others to cadler. How it will work and what you can do today."
   },
   "openscad": {
     "title": "OpenSCAD alternative with exact geometry and STEP",

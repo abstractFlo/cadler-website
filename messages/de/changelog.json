@@ -7,7 +7,7 @@
     "title": "Der Grundstein",
     "time": "<from>Oktober</from> bis <to>Dezember 2026</to>",
     "text": "Vor dem Neuanfang stand ein Proof of Concept. Veröffentlicht wurde er nie, aber er hat gezeigt, was möglich ist, und darauf baut cadler heute auf.",
-    "analysis": "Analyse: was ein CAD leisten kann, in dem ein Teil sein Code ist, und wo die Grenzen liegen.",
+    "analysis": "Analyse: was ein CAD leisten kann, in dem jedes Teil Code ist, und wo die Grenzen liegen.",
     "kernel": "Der Geometriekern: SMLib, das NVIDIA als Open Source veröffentlicht hat, und dafür eine eigene Anbindung an Rust, <toSmlib>smlib-rs</toSmlib>.",
     "mouse": "Maus und Code am selben Teil: Was du in der 3D-Ansicht machst, steht danach im Code.",
     "ai": "Eine KI, die über MCP mitbaut.",
@@ -20,6 +20,6 @@
     "older": "Ältere"
   },
   "next": {
-    "gettingStarted": "Das erste Teil in cadler anfangen."
+    "gettingStarted": "Bau dein erstes Teil in cadler."
   }
 }

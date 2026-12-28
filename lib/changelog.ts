@@ -38,7 +38,7 @@ export const changelogDays: ChangelogDay[] = [
         title: "Flächen verändern, Filamente zuordnen",
         entries: [
           "Flächen eines fertigen Körpers verschiebst, löschst und ersetzt du, im Code und mit der Maus.",
-          "Ein Teil mit Farben fragt, welches Filament im Slicer zu welcher Farbe gehört, und schlägt das ähnlichste vor.",
+          "Bei farbigen Teilen ordnest du jeder Farbe ein Filament zu, cadler schlägt das ähnlichste vor.",
           "Ist der Slicer schon offen, kommt das Teil in dieses Fenster.",
           "Vertippst du dich bei einem Namen oder einer Option, nennt cadler die, die du wohl gemeint hast.",
         ],
@@ -47,7 +47,7 @@ export const changelogDays: ChangelogDay[] = [
         title: "Changing faces, matching filaments",
         entries: [
           "Faces of a finished body can be moved, deleted and replaced, in the code and with the mouse.",
-          "A part with colours asks which filament in the slicer goes with which colour, and proposes the most similar one.",
+          "For coloured parts you assign a filament to each colour, and cadler suggests the closest match.",
           "If the slicer is already open, the part arrives in that window.",
           "Mistype a name or an option, and cadler names the one you probably meant.",
         ],
@@ -89,7 +89,7 @@ export const changelogDays: ChangelogDay[] = [
         entries: [
           "Körper und Flächen bekommen eine Farbe, und die 3MF-Datei nimmt sie mit.",
           "SVG- und DXF-Dateien fügst du in eine Skizze ein, ganz oder in einzelnen Formen.",
-          "Ein Teil sagt selbst, ob es in Millimetern, Zentimetern oder Zoll geschrieben ist.",
+          "Für jedes Teil legst du fest, ob es in Millimetern, Zentimetern oder Zoll gerechnet wird.",
           "Muster aus Formen oder Körpern folgen einem Weg.",
           "Ebenen und Achsen können einen Namen haben.",
           "Einzelne Schritte schaltest du aus und wieder ein, ihr Code bleibt stehen.",
@@ -101,7 +101,7 @@ export const changelogDays: ChangelogDay[] = [
         entries: [
           "Bodies and faces take a colour, and the 3MF file carries it.",
           "SVG and DXF files can be inserted into a sketch, as a whole or as single shapes.",
-          "A part says for itself whether it is written in millimetres, centimetres or inches.",
+          "For each part you choose millimetres, centimetres or inches.",
           "Patterns of shapes or bodies follow a path.",
           "Planes and axes can have a name.",
           "Single steps can be switched off and on again while their code stays.",
@@ -237,7 +237,7 @@ export const changelogDays: ChangelogDay[] = [
     date: "2026-12-18",
     text: {
       de: {
-        title: "Ein Teil ist sein Code",
+        title: "Jedes Teil ist Code",
         entries: [
           "Das Teil ist ab jetzt ein Text, mit Editor daneben.",
           "KI-Programme bauen im offenen Fenster mit.",
@@ -246,7 +246,7 @@ export const changelogDays: ChangelogDay[] = [
         ],
       },
       en: {
-        title: "A part is its code",
+        title: "Every part is code",
         entries: [
           "From now on a part is a text, with an editor beside it.",
           "AI programs build along in the open window.",

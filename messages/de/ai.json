@@ -1,64 +1,64 @@
 {
   "stamp": "Kommt mit der Desktop-App",
-  "title": "Deine KI soll in cadler mitbauen, wenn du willst",
-  "lead": "cadler hat keine eigene KI. Mit der Desktop-App wirst du die verbinden können, die du ohnehin benutzt, und ihr sagen, was du brauchst. Sie schreibt denselben Code wie du, und du baust daran weiter, mit Maus oder Tastatur.",
+  "title": "Bau Teile mit deiner eigenen KI",
+  "lead": "cadler bringt keine eigene KI mit. Mit der Desktop-App verbindest du später die, die du schon benutzt, und beschreibst ihr dein Teil. Sie schreibt den Code, und du kannst jederzeit selbst weiterbauen.",
   "today": {
     "title": "Stand heute",
-    "text": "Zurzeit gibt es cadler nur als <toWebApp>Web-App</toWebApp>, und eine Seite im Browser können KI-Programme nicht erreichen. Eine KI kann dort also noch nicht mitbauen.",
-    "plan": "Dafür braucht es die Desktop-App. In ihr ist die Verbindung schon gebaut, aber zum Herunterladen gibt es sie noch nicht. Hier steht, wie es damit gehen wird."
+    "text": "Im Moment gibt es cadler nur als <toWebApp>Web-App</toWebApp>, und dort kann sich keine KI verbinden.",
+    "plan": "In der Desktop-App ist die Verbindung schon eingebaut, du kannst sie aber noch nicht herunterladen."
   },
   "connect": {
-    "title": "So wird es gehen",
+    "title": "So wird es funktionieren",
     "choose": {
       "title": "Auswählen",
-      "text": "In den Einstellungen unter „KI“ findet die Desktop-App Claude, Claude Code, ChatGPT, Gemini, LM Studio und Cursor, wenn sie auf deinem Rechner sind. Ein Klick auf „Verbinden“ genügt, danach startest du das KI-Programm einmal neu."
+      "text": "In den Einstellungen unter „KI“ findet die Desktop-App Claude, Claude Code, ChatGPT, Gemini, LM Studio und Cursor, wenn sie auf deinem Rechner installiert sind. Du klickst auf „Verbinden“ und startest das KI-Programm einmal neu."
     },
     "go": {
       "title": "Beschreiben",
-      "text": "Sag ihr, was du willst, mit den Maßen, die dir wichtig sind. Läuft cadler noch nicht, startet es von selbst."
+      "text": "Sag deiner KI, was du brauchst, am besten gleich mit Maßen. cadler startet bei Bedarf von selbst."
     },
     "other": {
-      "title": "Ein anderes Programm",
-      "text": "Es geht mit jedem, das MCP-Server verbinden kann. Die Einstellungen dafür kopierst du aus cadler."
+      "title": "Andere Programme",
+      "text": "Es klappt mit jedem Programm, das MCP unterstützt. Die nötigen Einstellungen kopierst du aus cadler."
     }
   },
   "example": {
     "title": "Ein Beispiel",
-    "prompt": "„Baue in cadler eine Seifenschale, 100 mal 70 mm, mit sechs Löchern.“ Daraus könnte das hier werden. Der Code läuft auch heute schon in der Web-App:",
+    "prompt": "„Baue in cadler eine Seifenschale, 100 mal 70 mm, mit sechs Löchern.“ Daraus könnte dieser Code werden. In der Web-App läuft er schon heute:",
     "code": "Seifenschale",
-    "after": "Die Länge ist gleich ein Regler, und die Löcher bleiben in der Mitte, wenn du daran ziehst. Gefällt dir etwas nicht, sagst du es ihr, oder du änderst die Zeile selbst."
+    "after": "Die Länge hat schon einen Regler, und die Löcher bleiben beim Ziehen in der Mitte. Passt etwas nicht, bittest du die KI um eine Änderung oder machst sie selbst."
   },
   "tools": {
     "title": "Zwei Werkzeuge",
-    "intro": "Mehr bekommt sie nicht, und mehr braucht sie nicht. Weil ein Teil sein Code ist, kann sie alles, was sich in cadler bauen lässt. Die Anleitung dazu ist kurz gehalten, damit auch kleine Modelle damit zurechtkommen.",
-    "read": "Liest den Code des Teils, das gerade offen ist, mit allem, was du geändert hast.",
-    "build": "Baut ein Teil aus seinem Code oder ändert einzelne Stellen darin."
+    "intro": "Die KI braucht nur zwei Werkzeuge: eins zum Lesen und eins zum Bauen. Weil jedes Teil Code ist, kann sie damit alles bauen, was in cadler möglich ist. Das klappt auch mit kleineren Modellen.",
+    "read": "Liest den Code des geöffneten Teils, mit allen deinen Änderungen.",
+    "build": "Baut ein Teil aus Code oder ändert einzelne Stellen darin."
   },
   "control": {
     "title": "Du behältst die Kontrolle",
     "undo": {
       "title": "Ein Schritt zurück",
-      "text": "Alles, was sie in einem Zug baut, nimmst du mit einem Mal Rückgängig wieder weg."
+      "text": "Was die KI in einem Schritt baut, machst du mit einem Klick rückgängig."
     },
     "unseen": {
-      "title": "Nichts übergangen",
-      "text": "Hast du inzwischen selbst etwas geändert, muss sie es erst lesen, bevor sie weiterbaut."
+      "title": "Deine Änderungen bleiben",
+      "text": "Hast du selbst etwas geändert, liest die KI das zuerst und baut dann weiter."
     },
     "whole": {
       "title": "Ganz oder gar nicht",
-      "text": "Lässt sich ihr Code nicht bauen, bleibt dein Teil, wie es ist. Sie erfährt den Grund und kann es besser machen."
+      "text": "Funktioniert ihr Code nicht, bleibt dein Teil unverändert. Die KI erfährt den Grund und kann es noch einmal versuchen."
     },
     "sandbox": {
-      "title": "Nur dein Teil",
-      "text": "Der Code eines Teils kommt an nichts anderes auf deinem Rechner heran."
+      "title": "Kein Zugriff auf deinen Rechner",
+      "text": "Der Code eines Teils kann nicht auf andere Dateien oder Programme zugreifen."
     }
   },
   "without": {
     "title": "Und bis dahin?",
-    "text": "Fehlt dir in cadler nichts. Jede Funktion erreichst du selbst, im Code oder mit der Maus. Wer später eine KI nutzen will, braucht deren Programm auf dem Rechner und, je nach Anbieter, einen eigenen Zugang.",
-    "origin": "cadler selbst entsteht übrigens mit Claude. Wie das gemeint ist, steht auf der <toOrigin>Startseite</toOrigin>."
+    "text": "Bis dahin kannst du alles selbst bauen, mit der Maus oder im Code. Für die KI brauchst du später ihr Programm auf deinem Rechner und je nach Anbieter ein eigenes Konto.",
+    "origin": "cadler selbst entsteht übrigens auch mit Claude. Mehr dazu steht auf der <toOrigin>Startseite</toOrigin>."
   },
   "next": {
-    "gettingStarted": "cadler kennenlernen, gleich im Browser."
+    "gettingStarted": "Bau dein erstes Teil im Browser."
   }
 }

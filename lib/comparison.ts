@@ -71,7 +71,7 @@ export const comparisonRows: { label: Text; cells: [Cell, Cell, Cell, Cell, Cell
   {
     label: { de: "Läuft ohne Internet", en: "Works offline" },
     cells: [
-      [{ de: "ja", en: "yes" }, "good"],
+      [{ de: "noch nicht, in Arbeit", en: "not yet, in progress" }, "none"],
       [{ de: "nein, Cloud", en: "no, cloud" }, "none"],
       [{ de: "ja", en: "yes" }, "good"],
       [{ de: "ja", en: "yes" }, "good"],
