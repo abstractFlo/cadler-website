@@ -4,7 +4,7 @@
 # Variables (Settings -> Secrets and variables -> Actions -> Variables):
 #   SITE_URL        https://<domain> of the site, built into canonical URLs, sitemap and social cards.
 #                   Without it the image is only tried out, not kept.
-#   CONTACT_EMAIL   optional, otherwise kontakt@<domain>
+#   CONTACT_EMAIL   optional, otherwise hello@<domain>
 name: Build
 
 on:

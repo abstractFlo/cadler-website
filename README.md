@@ -34,7 +34,7 @@ pnpm dev          # http://localhost:3000
 | Variable | Default | Used for |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://cadler.example` | Canonical URLs, social cards, sitemap, robots.txt |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | `kontakt@<host of NEXT_PUBLIC_SITE_URL>` | Contact address on the pages |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@<host of NEXT_PUBLIC_SITE_URL>` | Contact address on the pages |
 
 Both are built into the static files, so a change needs a new build.
 

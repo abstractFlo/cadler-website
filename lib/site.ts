@@ -20,12 +20,12 @@ export const site = {
 
 /**
  * Contact address for the Impressum and corrections. Until the domain is
- * decided it follows NEXT_PUBLIC_SITE_URL (kontakt@<host>); set
+ * decided it follows NEXT_PUBLIC_SITE_URL (hello@<host>); set
  * NEXT_PUBLIC_CONTACT_EMAIL to use another address. The mailbox has to exist
  * and be answered promptly (§ 5 DDG).
  */
 export const contactEmail =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || `kontakt@${new URL(siteUrl).hostname.replace(/^www\./, "")}`;
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || `hello@${new URL(siteUrl).hostname.replace(/^www\./, "")}`;
 
 /** The provider of the site, for the Impressum (§ 5 DDG, § 18 Abs. 2 MStV). */
 export const provider = {
