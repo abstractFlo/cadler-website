@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { Code } from "@/components/code";
 import { Film } from "@/components/film";
 import { ComparisonTable, MeasurementTable } from "@/components/measurements";
 import { type Choice, Picker } from "@/components/picker";
@@ -95,7 +96,7 @@ export function HomeView() {
               <span className="mb-3.5 block border-b border-rule pb-3.5 font-semibold whitespace-normal">
                 {t("ai.prompt")}
               </span>
-              {builtByAi}
+              <Code code={builtByAi} />
             </pre>
           </div>
         </Part>
@@ -238,7 +239,9 @@ function SameSteps() {
             <tr key={key}>
               <th scope="row">{t(`tasks.${key}.task`)}</th>
               <td>
-                <code className="text-[0.8125rem]">{code}</code>
+                <code className="text-[0.8125rem]">
+                  <Code code={code} />
+                </code>
               </td>
               <td>{t(`tasks.${key}.mouse`)}</td>
             </tr>

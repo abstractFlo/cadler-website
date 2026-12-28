@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { Code } from "@/components/code";
 import { Link, pathOf, type Route } from "@/i18n/navigation";
 import { siteUrl, webAppUrl } from "@/lib/site";
 
@@ -77,29 +77,7 @@ function NextStep({ label, note }: { label: string; note: string }) {
   );
 }
 
-const keywords = new Set([
-  "const",
-  "let",
-  "return",
-  "if",
-  "else",
-  "for",
-  "of",
-  "function",
-  "number",
-  "string",
-  "true",
-  "false",
-  "import",
-  "export",
-  "from",
-  "new",
-]);
-
-/**
- * cadler source with line numbers, the numbers and texts in it brighter than
- * the rest. Done here at build time, no client JavaScript.
- */
+/** cadler source with line numbers, as in cadler's editor. */
 export function CodeBlock({ code, label }: { code: string; label: string }) {
   const lines = code.replace(/\n+$/, "").split("\n");
   return (
@@ -109,32 +87,11 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
         <pre className="code">
           {lines.map((line, index) => (
             <span key={index} className="line">
-              {highlight(line)}
+              <Code code={line} />
             </span>
           ))}
         </pre>
       </div>
     </div>
   );
-}
-
-function highlight(line: string): ReactNode[] {
-  const parts: ReactNode[] = [];
-  const token =
-    /(?<comment>\/\/.*$)|(?<text>"(?:[^"\\]|\\.)*"|`[^`]*`)|(?<number>\b\d+(?:\.\d+)?\b)|(?<word>[A-Za-z_$][\w$]*)/g;
-  let last = 0;
-  for (const match of line.matchAll(token)) {
-    const [found] = match;
-    const kind = Object.entries(match.groups!).find(([, value]) => value !== undefined)![0];
-    if (kind === "word" && !keywords.has(found)) continue;
-    parts.push(
-      line.slice(last, match.index),
-      <span key={match.index} className={kind}>
-        {found}
-      </span>,
-    );
-    last = match.index + found.length;
-  }
-  parts.push(line.slice(last));
-  return parts;
 }

@@ -8,7 +8,8 @@ Every page is a drawing sheet: a frame with fields, parts with their titles in
 a margin column, and a title block as the footer. The home page opens with a
 part in 3D that stands on its own drawing. There is one theme, cadler's own dark
 one, and the interface is neutral on purpose: colour comes only from the part,
-the logo and the pictures of the app.
+the logo, the pictures of the app and code, which looks as in cadler's editor
+(`components/code.tsx`).
 
 ## Getting started
 

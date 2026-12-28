@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { InlineCode } from "@/components/code";
 import { Link } from "@/i18n/navigation";
 import { webAppUrl } from "@/lib/site";
 
@@ -9,7 +10,7 @@ import { webAppUrl } from "@/lib/site";
  */
 export const rich = {
   b: (children: ReactNode) => <b>{children}</b>,
-  code: (children: ReactNode) => <code>{children}</code>,
+  code: (children: ReactNode) => <InlineCode>{children}</InlineCode>,
   kbd: (children: ReactNode) => <kbd>{children}</kbd>,
   toOrigin: (children: ReactNode) => <Link href="/" hash="origin">{children}</Link>,
   toWebApp: (children: ReactNode) => <a href={webAppUrl}>{children}</a>,

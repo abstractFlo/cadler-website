@@ -3,7 +3,8 @@
 /*
  * Design tokens of the drawing sheet (design/draft-e.html). There is one theme,
  * the dark one of cadler. The interface stays neutral: colour comes only from
- * the part on the stage, the logo and the pictures of the app.
+ * the part on the stage, the logo, the pictures of the app and code, which has
+ * the colours of cadler's editor.
  * @theme maps the tokens to Tailwind utilities (bg-paper, text-ink-2,
  * font-lettering ...). Build new pages from these, not from hex values.
  */
@@ -17,6 +18,15 @@
   --ink-3: #a3a29e;
   --rule: #3d3d42;
   --link: #ffffff;
+
+  /* Code, as in the editor of cadler (its tokens.css) */
+  --code-number: #a4e07c;
+  --code-text: #f59f6b;
+  --code-keyword: #cd86f7;
+  --code-function: #f7d667;
+  --code-member: #5fd3dc;
+  --code-comment: #8d929c;
+  --code-sign: var(--ink-3);
 
   /* The sheet: strip with the fields around the frame, space inside it, margin column */
   --strip: 28px;
@@ -57,6 +67,13 @@
   --color-ink-3: var(--ink-3);
   --color-rule: var(--rule);
   --color-link: var(--link);
+  --color-code-number: var(--code-number);
+  --color-code-text: var(--code-text);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-function: var(--code-function);
+  --color-code-member: var(--code-member);
+  --color-code-comment: var(--code-comment);
+  --color-code-sign: var(--code-sign);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -976,7 +993,7 @@
 
   /* --- Code ------------------------------------------------------------------------------ */
 
-  /* Code with line numbers, as in cadler's editor, in the ink of the sheet */
+  /* Code with line numbers, as in cadler's editor; its colours come from components/code.tsx */
   .code {
     counter-reset: line;
     font: 0.875rem/1.72 var(--font-mono);
@@ -994,17 +1011,6 @@
       padding-right: 18px;
       text-align: right;
       color: var(--ink-3);
-    }
-    .comment {
-      color: var(--ink-3);
-    }
-    .number,
-    .text {
-      font-weight: 700;
-      color: var(--link);
-    }
-    .word {
-      color: var(--ink-2);
     }
   }
 }

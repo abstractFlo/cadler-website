@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties, ReactNode } from "react";
+import { Code } from "@/components/code";
 import { release } from "@/lib/release";
 import { rich } from "@/lib/rich";
 import { webAppUrl } from "@/lib/site";
@@ -43,7 +44,7 @@ export function StageOpening() {
           </p>
           <label className="size">
             <output>
-              const width = <b data-width>{width.start}</b>;
+              <CodeLine line={`const width = ${width.start};`} />
             </output>
             <input
               type="range"
@@ -154,22 +155,27 @@ function Position({ number, name, code, colour }: { number: number; name: string
 
 /** A line of the code; colours show themselves, and the width follows the slider. */
 function CodeLine({ line }: { line: string }) {
-  const [beforeWidth, afterWidth] = line.split("param(96");
-  if (afterWidth !== undefined) {
-    return (
-      <>
-        {beforeWidth}param(<b data-width>96</b>
-        {afterWidth}
-      </>
-    );
-  }
-  const colour = /"(#[0-9a-f]{6})"/.exec(line);
-  if (!colour) return line;
+  const hasWidth = line.startsWith("const width = ");
   return (
-    <>
-      {line.slice(0, colour.index)}
-      <i style={{ background: colour[1] }} />
-      {line.slice(colour.index)}
-    </>
+    <Code
+      code={line}
+      show={(word, colour) => {
+        if (hasWidth && word === String(width.start)) {
+          return (
+            <b data-width className={colour}>
+              {word}
+            </b>
+          );
+        }
+        const [, paint] = /^"(#[0-9a-f]{6})"$/.exec(word) ?? [];
+        if (!paint) return undefined;
+        return (
+          <>
+            <i style={{ background: paint }} />
+            <span className={colour}>{word}</span>
+          </>
+        );
+      }}
+    />
   );
 }
