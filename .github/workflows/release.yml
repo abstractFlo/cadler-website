@@ -39,7 +39,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: ghcr.io/abstractflo/cadler-website
+  IMAGE: ghcr.io/abstractflo/cadler-website/web
 
 jobs:
   domains:

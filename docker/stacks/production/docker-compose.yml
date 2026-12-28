@@ -1,6 +1,6 @@
 # The cadler website as a Docker stack.
 #
-#   IMAGE=ghcr.io/abstractflo/cadler-website RELEASE_VERSION=v1.0.0 \
+#   IMAGE=ghcr.io/abstractflo/cadler-website/web RELEASE_VERSION=v1.0.0 \
 #   SITE_DOMAIN=cadler.de ALIAS_DOMAIN=cadler.app docker stack deploy \
 #     --compose-file docker/stacks/production/docker-compose.yml \
 #     cadler-landingpage --with-registry-auth --prune

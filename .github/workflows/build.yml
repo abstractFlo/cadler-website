@@ -41,7 +41,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/abstractflo/cadler-website:${{ github.sha }}
+      IMAGE: ghcr.io/abstractflo/cadler-website/web:${{ github.sha }}
       SITE_URL: ${{ vars.SITE_URL || 'https://cadler.example' }}
       CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
     steps:
