@@ -59,7 +59,7 @@
       "title": "Reach",
       "text": "The customizers on Thingiverse and MakerWorld run on OpenSCAD. That is why many ready-made models to adapt are OpenSCAD files."
     },
-    "note": "cadler can’t open OpenSCAD or STL files. You have to rebuild those parts."
+    "note": "cadler can’t open STL files yet, so for now you rebuild parts from OpenSCAD."
   },
   "table": {
     "title": "At a glance",

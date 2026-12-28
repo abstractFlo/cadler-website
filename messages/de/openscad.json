@@ -59,7 +59,7 @@
       "title": "Verbreitung",
       "text": "Auf Thingiverse und MakerWorld laufen Customizer mit OpenSCAD. Viele fertige Modelle zum Anpassen sind deshalb OpenSCAD-Dateien."
     },
-    "note": "cadler kann keine OpenSCAD- oder STL-Dateien öffnen. Solche Teile musst du neu bauen."
+    "note": "cadler kann noch keine STL-Dateien öffnen. Teile aus OpenSCAD baust du deshalb im Moment neu."
   },
   "table": {
     "title": "Auf einen Blick",
