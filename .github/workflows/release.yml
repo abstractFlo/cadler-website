@@ -1,5 +1,9 @@
 # Puts main online, by hand: Actions -> Release -> Run workflow.
 #
+# "Dry run" is ticked at first: it goes the same way up to the server and changes nothing, neither there nor here
+# (no version, no tag, no release, no deploy). Untick it to go online.
+#
+#   domains   looks whether the domains lead to the server
 #   release   works out the next version from the commits since the last one (Conventional Commits, see
 #             scripts/next-version.sh), gives it to the image that build.yml made of this commit, and
 #             creates the tag and the GitHub release with its notes
@@ -19,6 +23,10 @@ name: Release
 on:
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: "Dry run: check everything, put nothing online"
+        type: boolean
+        default: true
       version:
         description: "Version (vX.Y.Z), empty for the next one"
         required: false
@@ -34,8 +42,26 @@ env:
   IMAGE: ghcr.io/abstractflo/cadler-website
 
 jobs:
+  domains:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The domains lead to the server
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ALIAS_DOMAIN: ${{ vars.ALIAS_DOMAIN }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          SITE_DOMAIN="${SITE_URL#*://}"; SITE_DOMAIN="${SITE_DOMAIN%%/*}"
+          sh scripts/check-domains.sh "${DEPLOY_HOST##*@}" "${SITE_DOMAIN#www.}" "$ALIAS_DOMAIN"
+
   release:
-    if: github.ref == 'refs/heads/main'
+    needs: domains
+    # A dry run goes on without the domains, to show everything that is missing at once
+    if: ${{ !cancelled() && (inputs.dry_run || (github.ref == 'refs/heads/main' && needs.domains.result == 'success')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -69,7 +95,19 @@ jobs:
           sh scripts/next-version.sh
           cat release.env >> "$GITHUB_OUTPUT"
           cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+      - name: The image is there (dry run)
+        if: inputs.dry_run
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          # Only main's images are kept, so on another branch look for that one
+          COMMIT=$(git rev-parse origin/main)
+          [ "$GITHUB_REF" != refs/heads/main ] || COMMIT=$GITHUB_SHA
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker manifest inspect "$IMAGE:$COMMIT" >/dev/null || { echo "::error::No image of $COMMIT. Did its Build run finish?"; exit 1; }
+          echo "ok    $IMAGE:$COMMIT"
       - name: Give the image its version
+        if: ${{ !inputs.dry_run }}
         env:
           TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.RELEASE_VERSION }}
@@ -79,6 +117,7 @@ jobs:
           docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:$VERSION"
           docker push "$IMAGE:$VERSION"
       - name: Tag and release
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.RELEASE_VERSION }}
@@ -86,6 +125,8 @@ jobs:
 
   deploy:
     needs: release
+    # Named, because a dry run gets here also after a failed "domains"
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -111,15 +152,33 @@ jobs:
           # OpenSSH wants Unix line ends and one at the end of the key
           printf '%s\n' "$SSH_DEPLOY_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+      - name: The domain for the Traefik labels
+        # https://www.example.org/ -> example.org
+        run: |
+          SITE_DOMAIN="${SITE_URL#*://}"; SITE_DOMAIN="${SITE_DOMAIN%%/*}"
+          echo "SITE_DOMAIN=${SITE_DOMAIN#www.}" >> "$GITHUB_ENV"
+      - name: What would start on the server (dry run)
+        if: inputs.dry_run
+        run: |
+          docker version --format 'Docker {{.Server.Version}} on the server'
+          # Says that the server takes stacks. Its name and its other services stay out of the log
+          docker node ls >/dev/null
+          docker network inspect proxy >/dev/null 2>&1 || echo "::warning::The network proxy is missing, a release would create it"
+          docker stack config --compose-file docker/stacks/production/docker-compose.yml > stack.yml
+          cat stack.yml
+          {
+            echo "## Dry run: $RELEASE_VERSION would run at $SITE_URL"
+            echo "Nothing was changed. The stack that a release would start:"
+            echo '```yaml'; cat stack.yml; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Start the version on the server
+        if: ${{ !inputs.dry_run }}
         env:
           TOKEN: ${{ github.token }}
         run: |
           printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           # The network shared with the reverse proxy; created once if it is missing
           docker network inspect proxy >/dev/null 2>&1 || docker network create --driver overlay --attachable proxy
-          # The domain for the Traefik labels (https://www.example.org/ -> example.org)
-          SITE_DOMAIN="${SITE_URL#*://}"; SITE_DOMAIN="${SITE_DOMAIN%%/*}"; export SITE_DOMAIN="${SITE_DOMAIN#www.}"
           # Waits until the new version runs: the token that the server pulls with ends with this job
           docker stack deploy --compose-file docker/stacks/production/docker-compose.yml \
             --with-registry-auth --prune --detach=false cadler-landingpage
