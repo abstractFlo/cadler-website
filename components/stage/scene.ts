@@ -276,6 +276,9 @@ export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
   let further = { free: 1, docked: 1 };
   let shaped = "";
   let waiting = 0;
+  /** The size of the drawing area, and what the views were made for. */
+  let area = "";
+  let fitted = "";
 
   const point = new THREE.Vector3();
   const project: Frame["project"] = (x, y, z) => {
@@ -350,9 +353,16 @@ export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
     });
   };
 
+  /** Fits the picture to the window and the text. Says whether anything was different. */
   function fit() {
     const box = canvas.getBoundingClientRect();
-    if (!box.width || !box.height) return;
+    if (!box.width || !box.height) return false;
+    const mostPixels = isSmall ? 2 : 1.75;
+    const pixels = Math.min(window.devicePixelRatio, isModest ? 1 : mostPixels);
+    const nextArea = [box.width, box.height, pixels].join();
+    const next = [nextArea, panelWidth(), opening.offsetHeight].join();
+    if (next === fitted) return false;
+    fitted = next;
     size = [box.width, box.height];
     const ratio = box.width / box.height;
     const isTall = ratio < 0.95;
@@ -360,18 +370,25 @@ export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
     covered = isTall ? 0 : panelWidth();
     const free = isTall ? clamp(0.5 / ratio, 0.62, 1.15) : Math.max(1, 1.52 / ratio);
     further = { free, docked: covered ? Math.max(1, (0.985 * box.height) / (box.width - covered)) : free };
-    const mostPixels = isSmall ? 2 : 1.75;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isModest ? 1 : mostPixels));
-    renderer.setSize(box.width, box.height, false);
+    // This empties the picture.
+    if (nextArea !== area) renderer.setDrawingBufferSize(box.width, box.height, pixels);
+    area = nextArea;
     camera.aspect = ratio;
     camera.updateProjectionMatrix();
     if (isTall) views = [belowText(tallViews[0]), ...tallViews.slice(1)];
-    ask();
+    return true;
   }
-  const watcher = new ResizeObserver(fit);
+  const watcher = new ResizeObserver(() => {
+    if (!fit()) return;
+    // Drawn at once: the browser would show the empty picture until the next frame.
+    cancelAnimationFrame(waiting);
+    waiting = 0;
+    render();
+  });
   watcher.observe(canvas);
   watcher.observe(opening);
   fit();
+  ask();
 
   // --- Taking hold of it ----------------------------------------------------------
 
@@ -506,6 +523,7 @@ export async function makeStage(canvas: HTMLCanvasElement, options: Options) {
     easeOff() {
       isModest = true;
       fit();
+      ask();
     },
     dispose() {
       watcher.disconnect();
