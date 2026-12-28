@@ -27,16 +27,21 @@ export function AiView() {
         </Lead>
       </Opening>
 
+      {/* Until the desktop app can be downloaded, this page says what is planned. */}
+      <Part id="today" title={t("today.title")}>
+        <div className="prose">
+          <p>{t.rich("today.text", rich)}</p>
+          <p>{t("today.plan")}</p>
+        </div>
+      </Part>
+
       <Part id="connect" title={t("connect.title")}>
         <Terms
-          items={(["choose", "restart", "go", "other"] as const).map((key) => ({
+          items={(["choose", "go", "other"] as const).map((key) => ({
             title: t(`connect.${key}.title`),
             text: t.rich(`connect.${key}.text`, rich),
           }))}
         />
-        <div className="prose">
-          <p className="quiet">{t("connect.note")}</p>
-        </div>
       </Part>
 
       <Part id="example" title={t("example.title")}>

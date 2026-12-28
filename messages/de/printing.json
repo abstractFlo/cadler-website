@@ -1,12 +1,13 @@
 {
   "stamp": "3MF und STL",
-  "title": "Vom Teil direkt in deinen Slicer",
-  "lead": "Am Desktop geht dein Teil mit <kbd>Strg</kbd>+<kbd>E</kbd> an den Slicer, ohne den Umweg über eine Datei, die du erst suchen musst. Und was gedruckte Teile brauchen, etwa Spiel, Gewinde und Löcher für Schrauben, ist in cadler je eine Zeile.",
+  "title": "Vom Teil in deinen Slicer",
+  "lead": "Du exportierst dein Teil als 3MF oder STL und öffnest die Datei in deinem Slicer. Was gedruckte Teile brauchen, etwa Spiel, Gewinde und Löcher für Schrauben, ist in cadler je eine Zeile.",
   "slicer": {
-    "title": "In den Slicer",
+    "title": "Direkt in den Slicer",
+    "plan": "Ohne den Umweg über eine Datei geht es erst mit der Desktop-App, denn eine Seite im Browser kann kein anderes Programm auf deinem Rechner starten. Gebaut ist das schon, aber zum Herunterladen gibt es die Desktop-App noch nicht. So wird es gehen:",
     "found": {
       "title": "Gefunden",
-      "text": "cadler sucht Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura und Creality Print auf deinem Rechner. Ein anderes Programm wählst du selbst aus."
+      "text": "Die Desktop-App sucht Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura und Creality Print auf deinem Rechner. Ein anderes Programm wählst du selbst aus."
     },
     "window": {
       "title": "Im offenen Fenster",
@@ -15,14 +16,11 @@
     "colours": {
       "title": "Mit Farben",
       "text": "Hat dein Teil Farben, schlägt cadler bei OrcaSlicer und seinen Verwandten für jede das ähnlichste geladene Filament vor. Du bestätigst oder wählst ein anderes."
-    },
-    "names": {
-      "title": "Mit Namen",
-      "text": "Im 3MF ist jeder Körper ein eigenes Objekt und heißt wie im Code. Deckel und Dose findest du also wieder."
     }
   },
   "files": {
     "title": "Als Datei",
+    "text": "Im 3MF ist jeder Körper ein eigenes Objekt, heißt wie im Code und hat seine Farben. Deckel und Dose findest du also wieder. Ein STL enthält alle Körper in einem.",
     "caption": "Bei 3MF und STL wählst du, wie fein runde Flächen werden. cadler zeigt vorher, wie groß die Datei wird.",
     "level": "Stufe",
     "deviation": "Abweichung",

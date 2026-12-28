@@ -162,7 +162,7 @@ async function StructuredData() {
         isAccessibleForFree: true,
         license: ["https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0"],
         image: `${siteUrl}${image.url}`,
-        featureList: (["code", "mouse", "kernel", "threads", "files", "ai"] as const).map((key) => t(key)),
+        featureList: (["code", "mouse", "kernel", "threads", "files"] as const).map((key) => t(key)),
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       },
     ],

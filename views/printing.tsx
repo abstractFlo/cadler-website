@@ -30,16 +30,10 @@ export function PrintingView() {
         </Lead>
       </Opening>
 
-      <Part id="slicer" title={t("slicer.title")}>
-        <Terms
-          items={(["found", "window", "colours", "names"] as const).map((key) => ({
-            title: t(`slicer.${key}.title`),
-            text: t.rich(`slicer.${key}.text`, rich),
-          }))}
-        />
-      </Part>
-
       <Part id="files" title={t("files.title")}>
+        <div className="prose">
+          <p>{t("files.text")}</p>
+        </div>
         <div className="table-scroll">
           <table className="sheet-table">
             <caption>{t("files.caption")}</caption>
@@ -61,6 +55,19 @@ export function PrintingView() {
             </tbody>
           </table>
         </div>
+      </Part>
+
+      <Part id="slicer" title={t("slicer.title")}>
+        {/* Until the desktop app can be downloaded, this says what is planned. */}
+        <div className="prose">
+          <p>{t("slicer.plan")}</p>
+        </div>
+        <Terms
+          items={(["found", "window", "colours"] as const).map((key) => ({
+            title: t(`slicer.${key}.title`),
+            text: t.rich(`slicer.${key}.text`, rich),
+          }))}
+        />
       </Part>
 
       <Part id="threads" title={t("threads.title")}>

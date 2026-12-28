@@ -22,7 +22,7 @@
     },
     "print": {
       "title": "Print it",
-      "text": "On the desktop, <kbd>Ctrl</kbd>+<kbd>E</kbd> sends the part to your slicer. As a file there are 3MF, STL and, for other CAD programs, STEP. <toPrinting>More on 3D printing</toPrinting>"
+      "text": "Export the part as 3MF or STL and open the file in your slicer. For other CAD programs there is STEP. <toPrinting>More on 3D printing</toPrinting>"
     }
   },
   "lessons": {
@@ -52,7 +52,7 @@
     },
     "ai": {
       "question": "Do I need an AI?",
-      "answer": "No. If you like, your AI builds along by MCP, Claude for example. cadler has none of its own, and you reach every function without one."
+      "answer": "No, you reach every function without one. cadler has no AI of its own. With the desktop app, yours is to build along by MCP, Claude for example. In the web app that is not possible."
     },
     "account": {
       "question": "Do I need an account or a cloud?",
@@ -60,7 +60,7 @@
     },
     "browser": {
       "question": "How do the desktop and the browser differ?",
-      "answer": "You can build in both. Only on the desktop does the part go straight into the slicer, and only there can an AI build along."
+      "answer": "For now, cadler is only there in the browser, and you can build everything in it. With the desktop app, the part is to go straight into the slicer, and an AI can build along."
     },
     "licence": {
       "question": "Which licence does cadler have?",
@@ -69,7 +69,7 @@
   },
   "next": {
     "aiTitle": "Work with your AI",
-    "ai": "If you would like some help.",
+    "ai": "What comes with the desktop app.",
     "openscadTitle": "Coming from OpenSCAD",
     "openscad": "What is the same and what is different."
   }

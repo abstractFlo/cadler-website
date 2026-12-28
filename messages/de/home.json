@@ -88,9 +88,9 @@
   },
   "ai": {
     "title": "Mit KI",
-    "text": "cadler hat keine eigene KI. Deine verbindet sich über MCP mit der Desktop-App, zum Beispiel Claude. Sie bekommt genau zwei Werkzeuge: <code>read_part</code> liest das offene Teil, <code>build_part</code> baut es. Dabei schreibt sie denselben Code wie du.",
+    "text": "cadler hat keine eigene KI. Deine soll mitbauen können, zum Beispiel Claude, und dabei denselben Code schreiben wie du. Noch geht das nicht: Zurzeit gibt es cadler nur als Web-App, und eine Seite im Browser können KI-Programme nicht erreichen.",
     "prompt": "Stifthalter, 90 mm hoch, sechseckig, leicht verdreht",
-    "note": "Alles, was sie in einem Zug baut, nimmst du mit einem Schritt zurück. Ohne KI fehlt dir in cadler nichts. <toAi>Wie du sie verbindest</toAi>"
+    "note": "Es kommt mit der Desktop-App, über MCP. Bis dahin fehlt dir in cadler nichts, jede Funktion erreichst du selbst. <toAi>Wie es gehen wird</toAi>"
   },
   "formats": {
     "title": "Ein und aus",
@@ -102,7 +102,7 @@
     "in": "hinein",
     "both": "hinein und hinaus",
     "own": "cadlers eigene",
-    "3mf": "Für den Slicer, jeder Körper unter seinem Namen und mit seinen Farben. Am Desktop geht es direkt in den Slicer. <toPrinting>Mehr zum 3D-Druck</toPrinting>",
+    "3mf": "Für den Slicer, jeder Körper unter seinem Namen und mit seinen Farben. <toPrinting>Mehr zum 3D-Druck</toPrinting>",
     "stl": "Für Slicer und ältere Programme, alle Körper in einem.",
     "step": "Exakte Flächen nach AP214 für andere CAD-Programme. Geladene Teile kannst du verschieben, abziehen und umbauen.",
     "drawings": "Als Zeichnung in einer Skizze.",
@@ -134,7 +134,7 @@
     },
     "chat": {
       "title": "Chat im Programm",
-      "text": "Deine KI arbeitet von außen mit, über MCP."
+      "text": "Mit der Desktop-App soll deine KI von außen mitarbeiten, über MCP."
     },
     "strength": {
       "title": "Festigkeitsberechnung",
@@ -147,7 +147,6 @@
     "mouse": "Arbeit mit der Maus schreibt denselben Code",
     "kernel": "Exakter Geometriekern",
     "threads": "Metrische Gewinde und Löcher für Schrauben",
-    "files": "STEP-Dateien laden, Export als 3MF, STL und STEP",
-    "ai": "Bedienbar durch eine KI über MCP"
+    "files": "STEP-Dateien laden, Export als 3MF, STL und STEP"
   }
 }

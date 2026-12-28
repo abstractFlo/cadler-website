@@ -101,7 +101,7 @@ export const comparisonRows: { label: Text; cells: [Cell, Cell, Cell, Cell, Cell
   {
     label: { de: "KI", en: "AI" },
     cells: [
-      [{ de: "deine eigene, über MCP", en: "your own, by MCP" }, "good"],
+      [{ de: "geplant, deine eigene", en: "planned, your own" }, "none"],
       [{ de: "Zookeeper, Cloud", en: "Zookeeper, cloud" }, "good"],
       ["–", "none"],
       ["–", "none"],

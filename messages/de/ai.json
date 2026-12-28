@@ -1,30 +1,30 @@
 {
-  "stamp": "Über MCP, am Desktop",
-  "title": "Deine KI baut in cadler mit, wenn du willst",
-  "lead": "cadler hat keine eigene KI. Du verbindest die, die du ohnehin benutzt, und sagst ihr, was du brauchst. Sie schreibt denselben Code wie du, und das Teil erscheint in deinem Fenster. Von da an kannst du es selbst weiterbauen, mit Maus oder Tastatur.",
+  "stamp": "Kommt mit der Desktop-App",
+  "title": "Deine KI soll in cadler mitbauen, wenn du willst",
+  "lead": "cadler hat keine eigene KI. Mit der Desktop-App wirst du die verbinden können, die du ohnehin benutzt, und ihr sagen, was du brauchst. Sie schreibt denselben Code wie du, und du baust daran weiter, mit Maus oder Tastatur.",
+  "today": {
+    "title": "Stand heute",
+    "text": "Zurzeit gibt es cadler nur als <toWebApp>Web-App</toWebApp>, und eine Seite im Browser können KI-Programme nicht erreichen. Eine KI kann dort also noch nicht mitbauen.",
+    "plan": "Dafür braucht es die Desktop-App. In ihr ist die Verbindung schon gebaut, aber zum Herunterladen gibt es sie noch nicht. Hier steht, wie es damit gehen wird."
+  },
   "connect": {
-    "title": "So verbindest du sie",
+    "title": "So wird es gehen",
     "choose": {
       "title": "Auswählen",
-      "text": "In den Einstellungen unter „KI“ findet cadler Claude, Claude Code, ChatGPT, Gemini, LM Studio und Cursor, wenn sie auf deinem Rechner sind. Ein Klick auf „Verbinden“ genügt."
-    },
-    "restart": {
-      "title": "Neu starten",
-      "text": "Beende das KI-Programm und starte es neu, damit es cadler bemerkt."
+      "text": "In den Einstellungen unter „KI“ findet die Desktop-App Claude, Claude Code, ChatGPT, Gemini, LM Studio und Cursor, wenn sie auf deinem Rechner sind. Ein Klick auf „Verbinden“ genügt, danach startest du das KI-Programm einmal neu."
     },
     "go": {
-      "title": "Loslegen",
+      "title": "Beschreiben",
       "text": "Sag ihr, was du willst, mit den Maßen, die dir wichtig sind. Läuft cadler noch nicht, startet es von selbst."
     },
     "other": {
       "title": "Ein anderes Programm",
       "text": "Es geht mit jedem, das MCP-Server verbinden kann. Die Einstellungen dafür kopierst du aus cadler."
-    },
-    "note": "Das geht nur mit der Desktop-App. Eine Seite im Browser können andere Programme nicht erreichen."
+    }
   },
   "example": {
     "title": "Ein Beispiel",
-    "prompt": "„Baue in cadler eine Seifenschale, 100 mal 70 mm, mit sechs Löchern.“ Daraus kann das hier werden:",
+    "prompt": "„Baue in cadler eine Seifenschale, 100 mal 70 mm, mit sechs Löchern.“ Daraus könnte das hier werden. Der Code läuft auch heute schon in der Web-App:",
     "code": "Seifenschale",
     "after": "Die Länge ist gleich ein Regler, und die Löcher bleiben in der Mitte, wenn du daran ziehst. Gefällt dir etwas nicht, sagst du es ihr, oder du änderst die Zeile selbst."
   },
@@ -54,11 +54,11 @@
     }
   },
   "without": {
-    "title": "Und ohne KI?",
-    "text": "Geht alles genauso. Jede Funktion erreichst du selbst, im Code oder mit der Maus. Wer eine KI nutzen will, braucht deren Programm auf dem Rechner und, je nach Anbieter, einen eigenen Zugang.",
+    "title": "Und bis dahin?",
+    "text": "Fehlt dir in cadler nichts. Jede Funktion erreichst du selbst, im Code oder mit der Maus. Wer später eine KI nutzen will, braucht deren Programm auf dem Rechner und, je nach Anbieter, einen eigenen Zugang.",
     "origin": "cadler selbst entsteht übrigens mit Claude. Wie das gemeint ist, steht auf der <toOrigin>Startseite</toOrigin>."
   },
   "next": {
-    "gettingStarted": "cadler kennenlernen, mit oder ohne KI."
+    "gettingStarted": "cadler kennenlernen, gleich im Browser."
   }
 }

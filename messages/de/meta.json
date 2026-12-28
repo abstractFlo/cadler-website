@@ -5,15 +5,15 @@
   },
   "gettingStarted": {
     "title": "Erste Schritte: dein erstes Teil in cadler",
-    "description": "So fängst du mit cadler an: ein Beispiel öffnen, an den Reglern ziehen, ein eigenes Teil bauen und an den Slicer schicken. Mit der Maus oder als Code."
+    "description": "So fängst du mit cadler an: ein Beispiel öffnen, an den Reglern ziehen, ein eigenes Teil bauen und für den Slicer exportieren. Mit der Maus oder als Code."
   },
   "printing": {
-    "title": "CAD für den 3D-Druck: vom Teil direkt in den Slicer",
-    "description": "Dein Teil geht als 3MF direkt an Bambu Studio, OrcaSlicer, PrusaSlicer oder Cura, mit Farben und Namen. Dazu Gewinde, die ohne Stützen drucken."
+    "title": "CAD für den 3D-Druck: vom Teil in den Slicer",
+    "description": "Dein Teil als 3MF für Bambu Studio, OrcaSlicer, PrusaSlicer oder Cura, mit Farben und Namen. Dazu Gewinde, die ohne Stützen drucken."
   },
   "ai": {
-    "title": "CAD mit KI: deine KI baut in cadler mit",
-    "description": "Claude, ChatGPT, Gemini und andere bauen über MCP Teile in cadler. Sie schreiben denselben Code wie du, und ein Schritt zurück nimmt alles wieder weg."
+    "title": "CAD mit KI: was in cadler geplant ist",
+    "description": "Mit der Desktop-App von cadler sollen Claude, ChatGPT, Gemini und andere über MCP mitbauen, im selben Code wie du. Was geplant ist und was heute schon geht."
   },
   "openscad": {
     "title": "OpenSCAD-Alternative mit exakter Geometrie und STEP",

@@ -1,30 +1,30 @@
 {
-  "stamp": "By MCP, on the desktop",
-  "title": "Your AI builds along in cadler, if you like",
-  "lead": "cadler has no AI of its own. You connect the one you use anyway and tell it what you need. It writes the same code as you do, and the part appears in your window. From there you can carry on building yourself, with mouse or keyboard.",
+  "stamp": "Comes with the desktop app",
+  "title": "Your AI is to build along in cadler, if you like",
+  "lead": "cadler has no AI of its own. With the desktop app you will be able to connect the one you use anyway and tell it what you need. It writes the same code as you do, and you carry on building from there, with mouse or keyboard.",
+  "today": {
+    "title": "As of today",
+    "text": "For now, cadler is only there as a <toWebApp>web app</toWebApp>, and AI programs cannot reach a page in the browser. So an AI cannot build along there yet.",
+    "plan": "That takes the desktop app. The connection is already built into it, but it is not there to download yet. This is how it will work."
+  },
   "connect": {
-    "title": "How to connect it",
+    "title": "How it will work",
     "choose": {
       "title": "Choose it",
-      "text": "In the settings under “AI”, cadler finds Claude, Claude Code, ChatGPT, Gemini, LM Studio and Cursor if they are on your computer. One click on “Connect” is enough."
-    },
-    "restart": {
-      "title": "Restart it",
-      "text": "Quit the AI program and start it again so that it notices cadler."
+      "text": "In the settings under “AI”, the desktop app finds Claude, Claude Code, ChatGPT, Gemini, LM Studio and Cursor if they are on your computer. One click on “Connect” is enough, then you restart the AI program once."
     },
     "go": {
-      "title": "Go",
+      "title": "Describe it",
       "text": "Tell it what you want, with the dimensions that matter to you. If cadler is not running yet, it starts by itself."
     },
     "other": {
       "title": "Another program",
       "text": "It works with any that can connect MCP servers. You copy the settings for it from cadler."
-    },
-    "note": "This only works with the desktop app. Other programs cannot reach a page in the browser."
+    }
   },
   "example": {
     "title": "An example",
-    "prompt": "“Build a soap dish in cadler, 100 by 70 mm, with six holes.” This is what can come of it:",
+    "prompt": "“Build a soap dish in cadler, 100 by 70 mm, with six holes.” This is what could come of it. The code already runs in the web app today:",
     "code": "Soap dish",
     "after": "The length is a slider right away, and the holes stay in the middle when you pull it. If you do not like something, you tell it, or you change the line yourself."
   },
@@ -54,11 +54,11 @@
     }
   },
   "without": {
-    "title": "And without AI?",
-    "text": "Everything works just the same. You reach every function yourself, in the code or with the mouse. To use an AI, you need its program on your computer and, depending on the provider, an account of your own.",
+    "title": "And until then?",
+    "text": "You miss nothing in cadler. You reach every function yourself, in the code or with the mouse. To use an AI later, you will need its program on your computer and, depending on the provider, an account of your own.",
     "origin": "cadler itself is made with Claude, by the way. What that means is on the <toOrigin>home page</toOrigin>."
   },
   "next": {
-    "gettingStarted": "Get to know cadler, with or without AI."
+    "gettingStarted": "Get to know cadler, right in the browser."
   }
 }
