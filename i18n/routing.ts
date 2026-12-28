@@ -17,8 +17,6 @@ export const routing = defineRouting({
   localeDetection: false,
   pathnames: {
     "/": "/",
-    "/examples": { de: "/beispiele", en: "/examples" },
-    "/examples/[slug]": { de: "/beispiele/[slug]", en: "/examples/[slug]" },
     "/3d-printing": { de: "/3d-druck", en: "/3d-printing" },
     "/ai": { de: "/ki", en: "/ai" },
     "/openscad-alternative": "/openscad-alternative",

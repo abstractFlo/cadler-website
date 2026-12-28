@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties, ReactNode } from "react";
-import { Link } from "@/i18n/navigation";
 import { release } from "@/lib/release";
 import { rich } from "@/lib/rich";
+import { webAppUrl } from "@/lib/site";
 import { LiveStage } from "./live-stage";
 import { width } from "./sizes";
 import "./stage.css";
@@ -22,6 +22,7 @@ const drawingWords = ["name", "part", "scale", "units", "madeWith", "size", "she
  */
 export function StageOpening() {
   const t = useTranslations("stage");
+  const common = useTranslations("common");
   const words = {
     ...Object.fromEntries(drawingWords.map((word) => [word, t(`drawing.${word}`)])),
     version: release.version,
@@ -36,12 +37,9 @@ export function StageOpening() {
           <h1>{t("title")}</h1>
           <p className="lead">{t("lead")}</p>
           <p className="go">
-            <Link className="button" href="/" hash="get-started">
-              {t("start")}
-            </Link>
-            <Link href="/" hash="examples">
-              {t("seeExamples")}
-            </Link>
+            <a className="button" href={webAppUrl}>
+              {common("webApp.open")}
+            </a>
           </p>
           <label className="size">
             <output>

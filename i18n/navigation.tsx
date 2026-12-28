@@ -9,7 +9,7 @@ const { getPathname } = createNavigation(routing);
 /** A page of the site, by its name in i18n/routing.ts. */
 export type Route = Parameters<typeof getPathname>[0]["href"];
 
-/** The address of a page in a language, "/en/examples". */
+/** The address of a page in a language, "/en/3d-printing". */
 export const pathOf = (locale: Locale, route: Route, hash?: string) =>
   `${getPathname({ locale, href: route })}${hash ? `#${hash}` : ""}`;
 

@@ -61,7 +61,7 @@
     },
     "play": {
       "title": "Play",
-      "text": "0.2 to 0.3 mm on each side between two parts. Give the number a name, as in the <toBox>box with a lid</toBox>, and you set it in one place."
+      "text": "0.2 to 0.3 mm on each side between two parts. Give the number a name, and you set it in one place."
     },
     "walls": {
       "title": "Walls",
@@ -77,8 +77,6 @@
     "text": "In the configurator you set the parameters that you release for it, and save each setting as a variant. The code stays as it is. On export the name of the variant is in the file name, so you do not mix them up."
   },
   "next": {
-    "examplesTitle": "See the examples",
-    "examples": "Parts with their full code.",
     "gettingStarted": "From the start screen to the export."
   }
 }

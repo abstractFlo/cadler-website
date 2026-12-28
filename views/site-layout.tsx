@@ -15,8 +15,7 @@ export function SiteLayout({ locale, children }: { locale: Locale; children: Rea
   const t = useTranslations("common");
   return (
     // The script marks browsers with 3D before React hydrates, hence the warning off.
-    // data-scroll-behavior: from page to page Next.js jumps, only links within a page glide.
-    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: liveScript }} />
         <LogoSprite />

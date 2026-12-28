@@ -136,7 +136,6 @@ export function OpenScadView() {
         <NextSteps
           links={[
             { href: "/", hash: "comparison", label: t("next.comparisonTitle"), note: t("next.comparison") },
-            { href: "/examples", label: t("next.examplesTitle"), note: t("next.examples") },
             { href: "/getting-started", label: common("pages.gettingStarted"), note: t("next.gettingStarted") },
           ]}
         />

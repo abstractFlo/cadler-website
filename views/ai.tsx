@@ -81,7 +81,6 @@ export function AiView() {
         <NextSteps
           links={[
             { href: "/getting-started", label: common("pages.gettingStarted"), note: t("next.gettingStarted") },
-            { href: "/examples", label: t("next.examplesTitle"), note: t("next.examples") },
           ]}
         />
       </Part>

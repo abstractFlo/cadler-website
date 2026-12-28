@@ -86,10 +86,6 @@
     "title": "Im Vergleich",
     "text": "Code-CAD gibt es einige. cadler verbindet, was sonst oft getrennt ist: Code und Maus am selben Teil, exakte Geometrie bis zum STEP, und alles läuft auf deinem Rechner. Dafür ist es jünger als die anderen. Die Tabelle zeigt beides. <toOpenscad>cadler und OpenSCAD genauer</toOpenscad>"
   },
-  "examples": {
-    "title": "Beispiele",
-    "text": "Auf dem Startbildschirm von cadler liegen {count} Beispiele bereit. Jedes ist ein vollständiges Teil mit wenigen Zeilen Code. Bau sie um, bis nichts mehr vom Original übrig ist."
-  },
   "ai": {
     "title": "Mit KI",
     "text": "cadler hat keine eigene KI. Deine verbindet sich über MCP mit der Desktop-App, zum Beispiel Claude. Sie bekommt genau zwei Werkzeuge: <code>read_part</code> liest das offene Teil, <code>build_part</code> baut es. Dabei schreibt sie denselben Code wie du.",
@@ -144,13 +140,6 @@
       "title": "Festigkeitsberechnung",
       "text": "Viel Aufwand bei unsicherem Ergebnis."
     }
-  },
-  "getStarted": {
-    "title": "Loslegen",
-    "text1": "cadler ist noch jung. Installer zum Herunterladen gibt es bisher nicht, du baust es dir selbst: mit Node.js, pnpm, Rust und einem C++17-Compiler, für den Desktop oder für den Browser.",
-    "button": "Erste Schritte",
-    "text2": "Das Repository ist noch nicht öffentlich. Sobald es so weit ist, stehen Link und Anleitung hier. Der Geometriekern dahinter liegt schon offen: <toSmlib>smlib-rs</toSmlib>.",
-    "licence": "Der Code steht unter der MIT-Lizenz oder der Apache-Lizenz 2.0. Name, Logo und App-Icon haben eine eigene Lizenz. Der Kern baut auf SMLib auf, das NVIDIA als Open Source veröffentlicht hat. cadler gehört nicht zu NVIDIA."
   },
   "structuredData": {
     "browser": "Browser",

@@ -1,8 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link, pathOf, type Route } from "@/i18n/navigation";
-import { exampleRoute, examples } from "@/lib/examples";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, webAppUrl } from "@/lib/site";
 
 /** Where a subpage sits, as a trail and as BreadcrumbList JSON-LD. */
 export function Breadcrumbs({ trail }: { trail: { href: Route; label: string }[] }) {
@@ -45,48 +44,36 @@ export function Breadcrumbs({ trail }: { trail: { href: Route; label: string }[]
   );
 }
 
-/** A list of links to go on with, at the end of a page. */
+/** A list of links to go on with, at the end of a page. The web app is always the last. */
 export function NextSteps({ links }: { links: { href: Route; hash?: string; label: string; note: string }[] }) {
+  const t = useTranslations("common.webApp");
+  const look = "group grid gap-0.5 py-3.5 no-underline";
   return (
     <ul className="border-t-2 border-ink">
-      {links.map((link) => (
-        <li key={link.label} className="border-b border-rule">
-          <Link href={link.href} hash={link.hash} className="group grid gap-0.5 py-3.5 no-underline">
-            <span className="font-lettering text-[1.25rem] leading-snug font-semibold text-ink group-hover:underline">
-              {link.label}
-            </span>
-            <span className="text-s text-ink-2">{link.note}</span>
+      {links.map(({ href, hash, ...words }) => (
+        <li key={words.label} className="border-b border-rule">
+          <Link href={href} hash={hash} className={look}>
+            <NextStep {...words} />
           </Link>
         </li>
       ))}
+      <li className="border-b border-rule">
+        <a href={webAppUrl} className={look}>
+          <NextStep label={t("open")} note={t("note")} />
+        </a>
+      </li>
     </ul>
   );
 }
 
-/** The examples of cadler's start screen with their pictures. `isFirst`: in view at once, load them now. */
-export function ExampleList({ isFirst = false }: { isFirst?: boolean }) {
-  const locale = useLocale();
+function NextStep({ label, note }: { label: string; note: string }) {
   return (
-    <ul className="examples">
-      {examples.map((example, index) => (
-        <li key={example.file}>
-          <Link href={exampleRoute(example, locale)}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export, pictures are pre-sized */}
-            <img
-              src={`/examples/${example.file}.webp`}
-              alt=""
-              width={480}
-              height={320}
-              loading={isFirst && index < 3 ? "eager" : "lazy"}
-              fetchPriority={isFirst && index === 0 ? "high" : undefined}
-              decoding="async"
-            />
-            <h3>{example.text[locale].title}</h3>
-            <p>{example.text[locale].summary}</p>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <>
+      <span className="font-lettering text-[1.25rem] leading-snug font-semibold text-ink group-hover:underline">
+        {label}
+      </span>
+      <span className="text-s text-ink-2">{note}</span>
+    </>
   );
 }
 

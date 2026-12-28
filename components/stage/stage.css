@@ -220,6 +220,8 @@
   .target {
     position: absolute;
     top: calc(var(--at) * 100vh);
+    /* The masthead does not float here. */
+    scroll-margin-top: calc(var(--bar) * -1);
   }
   .pin {
     position: sticky;

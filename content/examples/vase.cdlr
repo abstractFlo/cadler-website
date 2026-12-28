@@ -1,6 +1,0 @@
-// A vase whose grooves turn and swell on their way up
-const foot = sketch(ground);
-foot.grooves(0, 0, 60, 14, 5, "flute");
-const vase = extrude(foot, { add: 110, twist: 70, scale: [1, 1.35, 1.1, 0.75, 0.95] });
-// hollow, 2 mm thick and open at the top
-shell(2, [vase.top]);

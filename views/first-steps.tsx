@@ -3,7 +3,7 @@ import { Breadcrumbs, CodeBlock, NextSteps } from "@/components/page-parts";
 import { Lead, Opening, Part, Sheet, Terms } from "@/components/sheet";
 import { rich } from "@/lib/rich";
 
-const steps = ["build", "setUp", "open", "own", "print"] as const;
+const steps = ["start", "setUp", "open", "own", "print"] as const;
 
 /**
  * One part in three steps; `width` is the name of its slider. cadler's kernel
@@ -100,7 +100,6 @@ export function GettingStartedView() {
       <Part id="next" title={common("next")}>
         <NextSteps
           links={[
-            { href: "/examples", label: t("next.examplesTitle"), note: t("next.examples") },
             { href: "/ai", label: t("next.aiTitle"), note: t("next.ai") },
             { href: "/openscad-alternative", label: t("next.openscadTitle"), note: t("next.openscad") },
           ]}

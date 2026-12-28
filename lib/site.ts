@@ -12,6 +12,9 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://cadler.example"
 ).replace(/\/+$/, "");
 
+/** cadler in the browser. */
+export const webAppUrl = "https://app.cadler.de";
+
 export const site = {
   name: "cadler",
   /** The paper of the site (--paper in globals.css), for the browser UI and the manifest. */

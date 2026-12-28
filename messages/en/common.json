@@ -7,19 +7,21 @@
   "breadcrumbs": "Breadcrumbs",
   "next": "Next",
   "figure": "Fig. {number}",
+  "webApp": {
+    "name": "Web app",
+    "open": "Open the web app",
+    "note": "Right in the browser, nothing to install."
+  },
   "sections": {
     "code": "The part",
     "codeAndMouse": "Code and mouse",
     "features": "What you can do",
     "measurements": "Measurements",
     "comparison": "Comparison",
-    "examples": "Examples",
-    "ai": "With AI",
-    "getStarted": "Get started"
+    "ai": "With AI"
   },
   "pages": {
     "gettingStarted": "Getting started",
-    "examples": "Examples",
     "printing": "3D printing",
     "ai": "With AI",
     "openscad": "OpenSCAD alternative",

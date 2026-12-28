@@ -24,6 +24,8 @@
   --margin-col: 236px;
   --gutter: 48px;
   --masthead: 84px;
+  /* The masthead while it floats over the page */
+  --bar: 64px;
   /* Space at the sides of what lies outside the frame: masthead and stage */
   --side: max(clamp(20px, 4.4vw, 72px), calc((100vw - 1760px) / 2));
 
@@ -42,6 +44,7 @@
     --strip: 8px;
     --inset: 14px;
     --masthead: 70px;
+    --bar: 58px;
   }
 }
 
@@ -82,8 +85,9 @@
 }
 
 @layer base {
+  /* Links within a page glide by themselves (i18n/glide.ts). */
   html {
-    scroll-behavior: smooth;
+    scroll-padding-top: var(--bar);
   }
   body {
     background: var(--paper);
@@ -121,9 +125,6 @@
     text-wrap: balance;
   }
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
     * {
       transition: none !important;
     }
@@ -133,15 +134,27 @@
 @layer components {
   /* --- Masthead ------------------------------------------------------------------- */
 
-  /* It takes no part in the frame; on the home page it lies on the stage. */
+  /*
+   * It takes no part in the frame and stays at the top of the window, a little
+   * lower than at the top of the page. On the home page it lies on the stage,
+   * scrolls away with it and comes back below (components/floating.tsx).
+   */
   .masthead {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 6;
     display: flex;
     align-items: center;
     gap: 28px;
     height: var(--masthead);
     padding-inline: var(--side);
+    border-bottom: 1px solid transparent;
+    transition:
+      top 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+      height 0.2s,
+      margin-bottom 0.2s,
+      background-color 0.2s,
+      border-color 0.2s;
 
     :is(nav a, .language) {
       color: var(--ink-2);
@@ -153,12 +166,41 @@
       text-decoration: underline;
     }
   }
+  .masthead.floating {
+    height: var(--bar);
+    /* The page below keeps its place. */
+    margin-bottom: calc(var(--masthead) - var(--bar));
+    background: var(--paper);
+    border-color: var(--rule);
+  }
+  body:not(:has(.stage)) .masthead {
+    background: var(--paper);
+  }
+  /* Its margins stay its own and do not merge with that of the masthead. */
+  .masthead + main {
+    display: flow-root;
+  }
+  /* Whoever is in it, by keyboard or in its menu, keeps it. */
+  body:has(.stage) .masthead:not(.floating, :has(:focus-visible, .menu[open])) {
+    top: calc(var(--masthead) * -1);
+  }
   .masthead > nav {
     margin-left: auto;
   }
   .masthead > nav ul {
     display: flex;
+    align-items: center;
     gap: 28px;
+  }
+  .masthead > nav .web-app {
+    padding: 6px 14px 7px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .masthead > nav .web-app:hover {
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
   }
   .masthead .language {
     padding-left: 28px;
@@ -180,7 +222,7 @@
     }
     nav {
       position: absolute;
-      inset: calc(var(--masthead) - 6px) 0 auto;
+      inset: calc(100% - 6px) 0 auto;
       padding: 12px var(--side) 18px;
       background: var(--paper);
       border-block: 1px solid var(--rule);
@@ -308,7 +350,7 @@
   /* The title follows the text, but not where something wide comes below it. */
   .part:not(:has(> .part-wide)) > h2 {
     position: sticky;
-    top: 28px;
+    top: calc(var(--bar) + 28px);
   }
   .part-body {
     display: grid;
@@ -928,49 +970,6 @@
       }
       figure:not(.shown) {
         visibility: visible;
-      }
-    }
-  }
-
-  /* --- Examples ----------------------------------------------------------------------- */
-
-  .examples {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 36px 28px;
-
-    a {
-      display: grid;
-      align-content: start;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    img {
-      width: 100%;
-      height: auto;
-      margin-bottom: 12px;
-      background: #1f1f21;
-    }
-    h3 {
-      font: 600 1.25rem/1.35 var(--font-lettering);
-    }
-    a:hover h3 {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-    p {
-      font-size: 1.0625rem;
-      line-height: 1.45;
-      color: var(--ink-2);
-    }
-  }
-  @media (max-width: 860px) {
-    .examples {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 16px;
-
-      p {
-        font-size: 1rem;
       }
     }
   }

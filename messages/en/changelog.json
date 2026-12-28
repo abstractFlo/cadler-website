@@ -20,8 +20,6 @@
     "older": "Older"
   },
   "next": {
-    "gettingStarted": "Build cadler and begin your first part.",
-    "examplesTitle": "See the examples",
-    "examples": "What can be built with it."
+    "gettingStarted": "Begin your first part in cadler."
   }
 }

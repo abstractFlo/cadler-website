@@ -93,7 +93,6 @@ export function ChangelogView({ page = 1 }: { page?: number }) {
         <NextSteps
           links={[
             { href: "/getting-started", label: common("pages.gettingStarted"), note: t("next.gettingStarted") },
-            { href: "/examples", label: t("next.examplesTitle"), note: t("next.examples") },
           ]}
         />
       </Part>

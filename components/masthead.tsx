@@ -1,9 +1,11 @@
 import { useLocale, useTranslations } from "next-intl";
+import { Floating } from "@/components/floating";
 import { LogoLink } from "@/components/logo-link";
 import { Menu } from "@/components/menu";
 import { OtherLanguage } from "@/components/other-language";
 import { Link, pathOf } from "@/i18n/navigation";
 import { mainSections } from "@/lib/pages";
+import { webAppUrl } from "@/lib/site";
 
 export function Masthead() {
   const t = useTranslations("common");
@@ -19,15 +21,20 @@ export function Masthead() {
             </Link>
           </li>
         ))}
+        <li>
+          <a href={webAppUrl} className="web-app">
+            {t("webApp.name")}
+          </a>
+        </li>
       </ul>
     </nav>
   );
   return (
-    <header className="masthead">
+    <Floating>
       <LogoLink href={pathOf(locale, "/")} hint={t("toHome")} />
       {navigation}
       <OtherLanguage text="short" className="language" />
       <Menu label={t("menu")}>{navigation}</Menu>
-    </header>
+    </Floating>
   );
 }

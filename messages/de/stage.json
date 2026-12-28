@@ -1,8 +1,6 @@
 {
   "title": "Beschreib dein Teil, statt es zu zeichnen.",
   "lead": "In cadler ist jedes Teil ein kurzer, lesbarer Code. Du schreibst ihn selbst, oder du arbeitest mit der Maus und cadler schreibt ihn für dich.",
-  "start": "So fängst du an",
-  "seeExamples": "Beispiele ansehen",
   "width": "Breite des Teils in Millimetern",
   "hint": "Zieh hier oder dreh am Knopf des Teils.",
   "picture": "Ein Lautstärkeregler auf seiner technischen Zeichnung: dunkles Gehäuse mit Luftschlitzen, heller Deckel mit dem Schriftzug cadler, orangefarbener Drehknopf",

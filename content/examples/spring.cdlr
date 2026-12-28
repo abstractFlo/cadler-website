@@ -1,5 +1,0 @@
-// A spring: one command, five numbers
-const turns = param(7, { min: 2, max: 12, step: 1, label: "Turns" });
-const pitch = param(6, { min: 3, max: 10, label: "Pitch" });
-
-spring(ground, 0, 0, { diameter: 24, pitch, turns, wire: 2.4 });

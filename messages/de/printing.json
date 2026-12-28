@@ -61,7 +61,7 @@
     },
     "play": {
       "title": "Spiel",
-      "text": "0,2 bis 0,3 mm je Seite zwischen zwei Teilen. Gib der Zahl einen Namen, wie bei der <toBox>Dose mit Deckel</toBox>, dann stellst du sie an einer Stelle ein."
+      "text": "0,2 bis 0,3 mm je Seite zwischen zwei Teilen. Gib der Zahl einen Namen, dann stellst du sie an einer Stelle ein."
     },
     "walls": {
       "title": "Wände",
@@ -77,8 +77,6 @@
     "text": "Im Konfigurator stellst du die Parameter ein, die du dafür freigibst, und speicherst jede Einstellung als Variante. Der Code bleibt dabei, wie er ist. Beim Export steht der Name der Variante im Dateinamen, du verwechselst also keine."
   },
   "next": {
-    "examplesTitle": "Beispiele ansehen",
-    "examples": "Teile mit ihrem ganzen Code.",
     "gettingStarted": "Vom Startbildschirm bis zum Export."
   }
 }

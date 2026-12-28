@@ -1,6 +1,5 @@
 import common from "./common.json";
 import home from "./home.json";
-import examples from "./examples.json";
 import firstSteps from "./firstSteps.json";
 import printing from "./printing.json";
 import ai from "./ai.json";
@@ -19,7 +18,6 @@ import socialCard from "./socialCard.json";
 const messages = {
   common,
   home,
-  examples,
   firstSteps,
   printing,
   ai,

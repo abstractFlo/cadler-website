@@ -7,19 +7,21 @@
   "breadcrumbs": "Brotkrumen",
   "next": "Weiter",
   "figure": "Abb. {number}",
+  "webApp": {
+    "name": "Web-App",
+    "open": "Web-App öffnen",
+    "note": "Direkt im Browser, ohne Installation."
+  },
   "sections": {
     "code": "Das Teil",
     "codeAndMouse": "Code und Maus",
     "features": "Was damit geht",
     "measurements": "Messwerte",
     "comparison": "Vergleich",
-    "examples": "Beispiele",
-    "ai": "Mit KI",
-    "getStarted": "Loslegen"
+    "ai": "Mit KI"
   },
   "pages": {
     "gettingStarted": "Erste Schritte",
-    "examples": "Beispiele",
     "printing": "3D-Druck",
     "ai": "Mit KI",
     "openscad": "OpenSCAD-Alternative",

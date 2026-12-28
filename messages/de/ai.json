@@ -59,8 +59,6 @@
     "origin": "cadler selbst entsteht übrigens mit Claude. Wie das gemeint ist, steht auf der <toOrigin>Startseite</toOrigin>."
   },
   "next": {
-    "gettingStarted": "cadler kennenlernen, mit oder ohne KI.",
-    "examplesTitle": "Beispiele ansehen",
-    "examples": "Wie der Code eines Teils aussieht."
+    "gettingStarted": "cadler kennenlernen, mit oder ohne KI."
   }
 }

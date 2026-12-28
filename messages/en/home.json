@@ -86,10 +86,6 @@
     "title": "How it compares",
     "text": "There are several code CAD tools. cadler combines what is often kept apart: code and mouse on the same part, exact geometry all the way to STEP, and everything running on your computer. In return it is younger than the others. The table shows both. <toOpenscad>cadler and OpenSCAD in detail</toOpenscad>"
   },
-  "examples": {
-    "title": "Examples",
-    "text": "{count} examples are waiting on cadler’s start screen. Each is a complete part in a few lines of code. Rebuild them until nothing of the original is left."
-  },
   "ai": {
     "title": "With AI",
     "text": "cadler has no AI of its own. Yours connects to the desktop app by MCP, Claude for example. It gets exactly two tools: <code>read_part</code> reads the open part, <code>build_part</code> builds it. It writes the same code as you do.",
@@ -144,13 +140,6 @@
       "title": "Strength analysis",
       "text": "A lot of effort for an uncertain result."
     }
-  },
-  "getStarted": {
-    "title": "Get started",
-    "text1": "cadler is still young. There are no installers to download yet, so you build it yourself: with Node.js, pnpm, Rust and a C++17 compiler, for the desktop or for the browser.",
-    "button": "Getting started",
-    "text2": "The repository is not public yet. As soon as it is, the link and the instructions will be here. The geometry kernel behind it is already open: <toSmlib>smlib-rs</toSmlib>.",
-    "licence": "The code is licensed under MIT or Apache 2.0. Name, logo and app icon have a licence of their own. The kernel builds on SMLib, which NVIDIA released as open source. cadler is not affiliated with NVIDIA."
   },
   "structuredData": {
     "browser": "Browser",

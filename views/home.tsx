@@ -3,12 +3,10 @@ import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Film } from "@/components/film";
 import { ComparisonTable, MeasurementTable } from "@/components/measurements";
-import { ExampleList } from "@/components/page-parts";
 import { type Choice, Picker } from "@/components/picker";
-import { Actions, Part, Sheet, Terms } from "@/components/sheet";
+import { Part, Sheet, Terms } from "@/components/sheet";
 import { StageOpening } from "@/components/stage/stage";
-import { Link, pathOf } from "@/i18n/navigation";
-import { examples } from "@/lib/examples";
+import { pathOf } from "@/i18n/navigation";
 import { formatMs } from "@/lib/format";
 import { rangeOf } from "@/lib/measurements";
 import { ogImageOf } from "@/lib/og-image";
@@ -84,13 +82,6 @@ export function HomeView() {
           </div>
         </Part>
 
-        <Part id="examples" title={t("examples.title")}>
-          <div className="prose">
-            <p>{t("examples.text", { count: examples.length })}</p>
-          </div>
-          <ExampleList />
-        </Part>
-
         <Part id="ai" title={t("ai.title")}>
           <div className="columns-two">
             <div className="prose">
@@ -140,24 +131,6 @@ export function HomeView() {
               text: t(`limits.${key}.text`),
             }))}
           />
-        </Part>
-
-        <Part id="get-started" title={t("getStarted.title")}>
-          <div className="columns-two">
-            <div>
-              <p>{t("getStarted.text1")}</p>
-              <Actions>
-                <Link className="button" href="/getting-started">
-                  {t("getStarted.button")}
-                </Link>
-              </Actions>
-            </div>
-            <div className="prose">
-              {/* TODO: link the repository and its readme once it is public. */}
-              <p>{t.rich("getStarted.text2", rich)}</p>
-              <p className="quiet">{t("getStarted.licence")}</p>
-            </div>
-          </div>
         </Part>
       </Sheet>
     </>

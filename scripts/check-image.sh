@@ -26,13 +26,13 @@ contains() {
 
 expect / 200
 expect /en 200
-expect /beispiele 200
-expect /en/examples/screw 200
+expect /erste-schritte 200
+expect /en/getting-started 200
 expect /changelog/2 200
 expect /og.png 200
 expect /en/og.png 200
 expect /manifest.webmanifest 200
-expect /beispiele/ 301 /beispiele
+expect /erste-schritte/ 301 /erste-schritte
 expect /en/ 301 /en
 expect /nichts 404
 expect /en/nothing 404

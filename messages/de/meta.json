@@ -7,10 +7,6 @@
     "title": "Erste Schritte: dein erstes Teil in cadler",
     "description": "So fängst du mit cadler an: ein Beispiel öffnen, an den Reglern ziehen, ein eigenes Teil bauen und an den Slicer schicken. Mit der Maus oder als Code."
   },
-  "examples": {
-    "title": "CAD-Beispiele: Teile aus wenigen Zeilen Code",
-    "description": "Gedrehte Vase, Stifthalter, M8-Schraube, Feder, Namensschild und Dose mit Deckel: sechs Teile mit ihrem ganzen Code und Ideen zum Umbauen."
-  },
   "printing": {
     "title": "CAD für den 3D-Druck: vom Teil direkt in den Slicer",
     "description": "Dein Teil geht als 3MF direkt an Bambu Studio, OrcaSlicer, PrusaSlicer oder Cura, mit Farben und Namen. Dazu Gewinde, die ohne Stützen drucken."
@@ -30,10 +26,6 @@
   "changelogPage": {
     "title": "Changelog, Seite {page}",
     "description": "Ältere Highlights aus cadler, Seite {page} von {count}."
-  },
-  "example": {
-    "title": "{title}: CAD-Beispiel mit Code",
-    "description": "{summary} Der ganze Code des Beispiels aus cadler, erklärt und mit Ideen zum Umbauen."
   },
   "legalNotice": {
     "title": "Impressum",

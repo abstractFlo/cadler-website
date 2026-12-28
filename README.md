@@ -28,7 +28,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm typecheck` | TypeScript without emitting; needs a build or `pnpm exec next typegen` before the first run |
 | `pnpm check:messages` | Checks that both languages have the same texts, tags and values |
 | `pnpm icons` | Makes favicon and app icons from `lib/logo.ts` |
-| `pnpm sync:cadler` | Copies version, examples, pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
+| `pnpm sync:cadler` | Copies version, pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
 | `pnpm build:stage` | Builds the part of the 3D opening with cadler's kernel (same checkout) |
 
 | Variable | Default | Used for |
@@ -50,15 +50,15 @@ docker build --build-arg SITE_URL=https://cadler.example -t cadler-website . && 
 
 ```
 app/
-  (de)/               one folder per German address, without a prefix (/beispiele)
-  (en)/en/            the same for English, under /en (/en/examples)
+  (de)/               one folder per German address, without a prefix (/3d-druck)
+  (en)/en/            the same for English, under /en (/en/3d-printing)
   global-not-found.tsx  the 404 page, in both languages
   globals.css         design tokens and the classes of the sheet
 views/                the pages themselves, once for both languages
 messages/de/ en/      the texts, one file per page or part of a page; meta.json has titles and descriptions
 i18n/                 languages, addresses and links
 components/           sheet building blocks, masthead, title block, stage/ (the 3D opening)
-lib/                  pages and navigation, metadata, and texts that come with facts (examples, changelog, comparison)
+lib/                  pages and navigation, metadata, and texts that come with facts (changelog, comparison)
 content/              what `pnpm sync:cadler` copied from cadler
 docker/               nginx configuration of the container
 ```
@@ -76,14 +76,14 @@ English under `/en`, each with addresses of its own (`/3d-druck`,
 is redirected by browser language; the link in the masthead leads to the same
 page in the other language and keeps the section.
 
-- **A text**: change it in `messages/de/` and `messages/en/`. Texts with facts beside them (examples,
-  changelog, comparison) are in `lib/`, as `{ de, en }`. Missing and extra texts are found by the
+- **A text**: change it in `messages/de/` and `messages/en/`. Texts with facts beside them
+  (changelog, comparison) are in `lib/`, as `{ de, en }`. Missing and extra texts are found by the
   checks, a changed one is not: change its translation along with it.
 - **A page**: its addresses in `i18n/routing.ts`, its name in `lib/pages.ts`, title and description in both
   `meta.json`, its view in `views/`, and a `page.tsx` in `app/(de)` and `app/(en)/en`. Sitemap, hreflang
   and the language link follow from that.
 - **Client components** get their words as props, so the messages are not sent to visitors.
-- **Section ids** (`#examples`) are English and the same in both languages.
+- **Section ids** (`#comparison`) are English and the same in both languages.
 - English is British (licence, colour) and names buttons as cadler's English interface does.
 
 ## The 3D opening
@@ -109,6 +109,12 @@ The knob and the slider set its width, and the drawing under it is drawn anew.
   `/?3d` keeps the stage live however slow it is.
 - With reduced motion, whole scenes follow each other without anything moving in between.
 
+## Masthead and links within a page
+
+The masthead floats at the top of the window, on the home page only below the stage
+(`components/floating.tsx`). Links to a section glide there; of a way longer than a window and a half
+only the end is seen, so that nobody rushes through all scenes of the stage (`i18n/glide.ts`).
+
 ## Rules for every page
 
 - One `h1`, a title and a description of its own in each language, and a canonical URL.
@@ -125,5 +131,4 @@ What cadler knows itself is copied, not typed in by hand (`pnpm sync:cadler`):
 | --- | --- |
 | `package.json`, `git log` | `content/release.json`: version and date in the title block and on the drawing |
 | `comparison/values.json` | `content/measurements.json`: measured times |
-| `public/examples/` | `content/examples/`, `public/examples/` |
 | `docs/pictures/*.webp` | `public/pictures/` |

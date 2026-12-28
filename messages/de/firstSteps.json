@@ -4,9 +4,9 @@
   "lead": "Fang mit einem Beispiel an und zieh an den Reglern. Danach baust du etwas Eigenes, mit der Maus oder als Code. Beides ändert denselben Text, du kannst also jederzeit wechseln.",
   "steps": {
     "title": "Die Schritte",
-    "build": {
-      "title": "cadler bauen",
-      "text": "Installer gibt es noch nicht. Du brauchst Node.js 24, pnpm, Rust und einen C++17-Compiler, für die Fassung im Browser auch Emscripten. Das Repository ist noch nicht öffentlich. Sobald es so weit ist, steht der Link <toGetStarted>auf der Startseite</toGetStarted>."
+    "start": {
+      "title": "cadler öffnen",
+      "text": "Im Browser läuft cadler unter <toWebApp>app.cadler.de</toWebApp>, ohne Installation. Installer für den Desktop gibt es noch nicht."
     },
     "setUp": {
       "title": "Einrichten",
@@ -14,7 +14,7 @@
     },
     "open": {
       "title": "Ein Beispiel öffnen",
-      "text": "Auf dem Startbildschirm liegen <toExamples>sechs Beispiele</toExamples>. Nimm die Dose mit Deckel und zieh unter „Parameter“ an Width, Depth oder Height, also Breite, Tiefe oder Höhe. Das Teil rechnet sich neu, und die Zahl im Code ändert sich mit."
+      "text": "Auf dem Startbildschirm liegen sechs Beispiele. Nimm die Dose mit Deckel und zieh unter „Parameter“ an Width, Depth oder Height, also Breite, Tiefe oder Höhe. Das Teil rechnet sich neu, und die Zahl im Code ändert sich mit."
     },
     "own": {
       "title": "Ein eigenes Teil anfangen",
@@ -64,12 +64,10 @@
     },
     "licence": {
       "question": "Unter welcher Lizenz steht cadler?",
-      "answer": "Unter der MIT-Lizenz oder der Apache-Lizenz 2.0, was dir lieber ist. Name, Logo und App-Icon haben eine eigene Lizenz."
+      "answer": "Unter der MIT-Lizenz oder der Apache-Lizenz 2.0, was dir lieber ist. Name, Logo und App-Icon haben eine eigene Lizenz. Der Kern baut auf SMLib auf, das NVIDIA als Open Source veröffentlicht hat. cadler gehört nicht zu NVIDIA."
     }
   },
   "next": {
-    "examplesTitle": "Beispiele ansehen",
-    "examples": "Such dir einen Startpunkt aus.",
     "aiTitle": "Mit deiner KI arbeiten",
     "ai": "Wenn du dir helfen lassen willst.",
     "openscadTitle": "Von OpenSCAD kommend",

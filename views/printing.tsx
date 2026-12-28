@@ -94,7 +94,6 @@ export function PrintingView() {
       <Part id="next" title={common("next")}>
         <NextSteps
           links={[
-            { href: "/examples", label: t("next.examplesTitle"), note: t("next.examples") },
             { href: "/getting-started", label: common("pages.gettingStarted"), note: t("next.gettingStarted") },
           ]}
         />

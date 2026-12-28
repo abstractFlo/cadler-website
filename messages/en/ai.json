@@ -59,8 +59,6 @@
     "origin": "cadler itself is made with Claude, by the way. What that means is on the <toOrigin>home page</toOrigin>."
   },
   "next": {
-    "gettingStarted": "Get to know cadler, with or without AI.",
-    "examplesTitle": "See the examples",
-    "examples": "What the code of a part looks like."
+    "gettingStarted": "Get to know cadler, with or without AI."
   }
 }

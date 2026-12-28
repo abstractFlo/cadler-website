@@ -1,8 +1,6 @@
 {
   "title": "Describe your part instead of drawing it.",
   "lead": "In cadler, every part is a short, readable piece of code. You write it yourself, or you work with the mouse and cadler writes it for you.",
-  "start": "How to get started",
-  "seeExamples": "See the examples",
   "width": "Width of the part in millimetres",
   "hint": "Drag here, or turn the knob on the part.",
   "picture": "A volume control on its technical drawing: a dark housing with air slots, a light lid with the word cadler on it and an orange knob",

@@ -4,8 +4,6 @@
  *
  *   content/release.json        version, commit, commit date
  *   content/measurements.json   cadler's own times from comparison/values.json
- *   content/examples/*.cdlr     the examples of the start screen
- *   public/examples/*.webp      their pictures
  *   public/pictures/*.webp      the pictures of cadler's readme
  *
  *   CADLER_REPO=/path/to/cadler pnpm sync:cadler
@@ -15,15 +13,15 @@
  * GIF of the readme by hand and is not touched here. The part on the stage of
  * the home page has a script of its own: scripts/build-stage-part.mts.
  *
- * Written by hand from what cadler says, so read them again after a sync:
- * lib/examples.ts (texts and changes to try) and lib/changelog.ts.
+ * Written by hand from what cadler says, so read it again after a sync:
+ * lib/changelog.ts.
  */
 import { execFileSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const repo = resolve(process.env.CADLER_REPO ?? "../app");
-if (!existsSync(join(repo, "public/examples")) || !existsSync(join(repo, "comparison/values.json"))) {
+if (!existsSync(join(repo, "comparison/values.json"))) {
   console.error(`No cadler v2 checkout at ${repo}. Set CADLER_REPO.`);
   process.exit(1);
 }
@@ -45,17 +43,6 @@ const release = {
 };
 mkdirSync("content", { recursive: true });
 writeJson("content/release.json", release);
-
-// --- Examples ------------------------------------------------------------------
-
-for (const folder of ["content/examples", "public/examples"]) {
-  rmSync(folder, { recursive: true, force: true });
-  mkdirSync(folder, { recursive: true });
-}
-const examples = readdirSync(join(repo, "public/examples"));
-for (const file of examples) {
-  copyFileSync(join(repo, "public/examples", file), join(file.endsWith(".cdlr") ? "content/examples" : "public/examples", file));
-}
 
 // --- Pictures ------------------------------------------------------------------
 
@@ -98,6 +85,5 @@ const measurements = (readJson("comparison/values.json").models as Model[]).map(
 writeJson("content/measurements.json", measurements);
 
 console.log(
-  `cadler ${release.version} (${release.commit}, ${release.date}): ${examples.length / 2} examples, ` +
-    `${pictures.length} pictures, ${measurements.length} measured parts.`,
+  `cadler ${release.version} (${release.commit}, ${release.date}): ${pictures.length} pictures, ${measurements.length} measured parts.`,
 );
