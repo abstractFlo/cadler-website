@@ -1,0 +1,27 @@
+{
+  "stamp": "Version {version}",
+  "title": "Was es in cadler Neues gibt",
+  "titlePage": "Was es in cadler Neues gibt, Seite {page}",
+  "lead": "Hier stehen die Highlights, die neuesten zuerst. Das vollständige Changelog mit jeder Änderung findest du auf GitHub, sobald das Repository öffentlich ist.",
+  "groundwork": {
+    "title": "Der Grundstein",
+    "time": "<from>Oktober</from> bis <to>Dezember 2026</to>",
+    "text": "Vor dem Neuanfang stand ein Proof of Concept. Veröffentlicht wurde er nie, aber er hat gezeigt, was möglich ist, und darauf baut cadler heute auf.",
+    "analysis": "Analyse: was ein CAD leisten kann, in dem ein Teil sein Code ist, und wo die Grenzen liegen.",
+    "kernel": "Der Geometriekern: SMLib, das NVIDIA als Open Source veröffentlicht hat, und dafür eine eigene Anbindung an Rust, <toSmlib>smlib-rs</toSmlib>.",
+    "mouse": "Maus und Code am selben Teil: Was du in der 3D-Ansicht machst, steht danach im Code.",
+    "ai": "Eine KI, die über MCP mitbaut.",
+    "browser": "Der Kern als WebAssembly, damit cadler auch im Browser läuft."
+  },
+  "pagination": {
+    "label": "Seiten des Changelogs",
+    "page": "Seite {page}",
+    "newer": "Neuere",
+    "older": "Ältere"
+  },
+  "next": {
+    "gettingStarted": "cadler bauen und das erste Teil anfangen.",
+    "examplesTitle": "Beispiele ansehen",
+    "examples": "Was sich damit bauen lässt."
+  }
+}

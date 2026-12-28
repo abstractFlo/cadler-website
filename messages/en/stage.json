@@ -1,0 +1,49 @@
+{
+  "title": "Describe your part instead of drawing it.",
+  "lead": "In cadler, every part is a short, readable piece of code. You write it yourself, or you work with the mouse and cadler writes it for you.",
+  "start": "How to get started",
+  "seeExamples": "See the examples",
+  "width": "Width of the part in millimetres",
+  "hint": "Drag here, or turn the knob on the part.",
+  "picture": "A volume control on its technical drawing: a dark housing with air slots, a light lid with the word cadler on it and an orange knob",
+  "code": {
+    "title": "A part is its code",
+    "text": "Sketch, extrude, hollow out, done. JavaScript or TypeScript with cadler’s own commands, and a line with <code>param()</code> becomes a slider.",
+    "picture": "The finished part that this code describes"
+  },
+  "assemblies": {
+    "title": "Three bodies, one part",
+    "text": "The exploded view shows each one by itself. Exported as 3MF, every body keeps its name and its colours.",
+    "table": "Parts list of the volume control",
+    "position": "Item",
+    "name": "Name",
+    "inCode": "In the code",
+    "colour": "Colour",
+    "knob": "Knob",
+    "lid": "Lid",
+    "housing": "Housing",
+    "picture": "Housing, lid and knob drawn apart"
+  },
+  "section": {
+    "title": "Look inside before you print",
+    "text": "The section view opens the part at any plane and any depth. Here it shows a 2.4 mm wall and a 4 mm lid, just as lines 5 and 14 say.",
+    "picture": "The part cut open, with the cut faces hatched"
+  },
+  "step": {
+    "title": "Exact all the way to STEP",
+    "text": "The kernel works with exact faces instead of triangles. A hole is truly round, in the next CAD program too.",
+    "note": "cadler’s kernel computed the bodies and edges on this page. The page puts the drawing together from them; cadler itself exports STEP, STL and 3MF.",
+    "picture": "The part as a technical drawing in three views with dimensions"
+  },
+  "drawing": {
+    "name": "Name",
+    "part": "Volume control",
+    "scale": "Scale",
+    "units": "Units",
+    "madeWith": "Made with",
+    "size": "Size",
+    "sheet": "Sheet",
+    "wall": "Wall 2.4",
+    "lid": "Lid 4"
+  }
+}

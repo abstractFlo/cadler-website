@@ -1,0 +1,57 @@
+{
+  "skipToContent": "Skip to content",
+  "toHome": ", to the home page",
+  "home": "Home",
+  "mainNavigation": "Main navigation",
+  "menu": "Menu",
+  "breadcrumbs": "Breadcrumbs",
+  "next": "Next",
+  "figure": "Fig. {number}",
+  "sections": {
+    "code": "The part",
+    "codeAndMouse": "Code and mouse",
+    "features": "What you can do",
+    "measurements": "Measurements",
+    "comparison": "Comparison",
+    "examples": "Examples",
+    "ai": "With AI",
+    "getStarted": "Get started"
+  },
+  "pages": {
+    "gettingStarted": "Getting started",
+    "examples": "Examples",
+    "printing": "3D printing",
+    "ai": "With AI",
+    "openscad": "OpenSCAD alternative",
+    "changelog": "Changelog",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy"
+  },
+  "otherLanguage": {
+    "short": "DE",
+    "name": "Deutsch",
+    "label": "Diese Seite auf Deutsch"
+  },
+  "footer": {
+    "label": "Title block",
+    "allPages": "All pages",
+    "name": "Name",
+    "version": "Version",
+    "date": "Date",
+    "scale": "Scale",
+    "units": "Units",
+    "unitsValue": "mm, degrees",
+    "orientation": "Orientation",
+    "orientationValue": "Z up",
+    "sheet": "Sheet",
+    "kernel": "Kernel",
+    "licence": "Licence",
+    "licenceValue": "MIT or Apache 2.0",
+    "source": "Source code",
+    "sourceValue": "Repository to follow",
+    "legal": "Legal",
+    "and": "and",
+    "language": "Language",
+    "languageValue": "English"
+  }
+}

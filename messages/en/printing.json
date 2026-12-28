@@ -1,0 +1,84 @@
+{
+  "stamp": "3MF and STL",
+  "title": "From the part straight into your slicer",
+  "lead": "On the desktop, <kbd>Ctrl</kbd>+<kbd>E</kbd> sends your part to the slicer, without the detour through a file that you first have to find. And what printed parts need, such as play, threads and holes for screws, is one line each in cadler.",
+  "slicer": {
+    "title": "Into the slicer",
+    "found": {
+      "title": "Found for you",
+      "text": "cadler looks for Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura and Creality Print on your computer. Any other program you choose yourself."
+    },
+    "window": {
+      "title": "In the open window",
+      "text": "If Bambu Studio or OrcaSlicer is already running on Windows, the part lands there and not in a second window."
+    },
+    "colours": {
+      "title": "With colours",
+      "text": "If your part has colours, cadler proposes the most similar loaded filament for each, in OrcaSlicer and its relatives. You confirm it or choose another."
+    },
+    "names": {
+      "title": "With names",
+      "text": "In the 3MF, every body is an object of its own and is called as in the code. So you can tell lid and box apart."
+    }
+  },
+  "files": {
+    "title": "As a file",
+    "caption": "For 3MF and STL you choose how fine round faces become. cadler shows beforehand how large the file will be.",
+    "level": "Level",
+    "deviation": "Deviation",
+    "purpose": "What for",
+    "atMost": "at most {value} mm",
+    "small": { "name": "Small file", "purpose": "for a quick try" },
+    "fine": { "name": "Fine", "purpose": "finer than a printer prints" },
+    "finest": { "name": "Very fine", "purpose": "for large, shiny rounds" }
+  },
+  "threads": {
+    "title": "Threads and screws",
+    "code": "A thread for a screw lid",
+    "printed": {
+      "title": "For printing",
+      "text": "<code>profile: \"print\"</code> makes the flanks flatter. That way the thread prints without support."
+    },
+    "play": {
+      "title": "With play",
+      "text": "<code>play</code> is the room between screw and nut, 0.2 mm if you say nothing."
+    },
+    "screws": {
+      "title": "For real screws",
+      "text": "<code>hole(places, \"M4\")</code> drills a hole that an M4 goes through, from M2 to M20. If you like, with room for a countersunk or a socket head."
+    }
+  },
+  "rules": {
+    "title": "What to watch yourself",
+    "intro": "cadler has no print check. The preview in your slicer shows where a part needs support. With these rules you can mostly do without it on an ordinary FDM printer:",
+    "overhangs": {
+      "title": "Overhangs",
+      "text": "Up to about 45° they print cleanly; anything steeper needs support."
+    },
+    "bottomEdges": {
+      "title": "Bottom edges",
+      "text": "Bevel them instead of rounding, for example <code>bevel(0.6, [plate.bottom, plate.front])</code>. That also makes up for the wider first layer."
+    },
+    "play": {
+      "title": "Play",
+      "text": "0.2 to 0.3 mm on each side between two parts. Give the number a name, as in the <toBox>box with a lid</toBox>, and you set it in one place."
+    },
+    "walls": {
+      "title": "Walls",
+      "text": "At least two nozzle widths, so 0.8 mm for a 0.4 mm nozzle."
+    },
+    "horizontalHoles": {
+      "title": "Horizontal holes",
+      "text": "Draw larger ones as teardrops, and the ceiling holds without support."
+    }
+  },
+  "variants": {
+    "title": "One part, many sizes",
+    "text": "In the configurator you set the parameters that you release for it, and save each setting as a variant. The code stays as it is. On export the name of the variant is in the file name, so you do not mix them up."
+  },
+  "next": {
+    "examplesTitle": "See the examples",
+    "examples": "Parts with their full code.",
+    "gettingStarted": "From the start screen to the export."
+  }
+}

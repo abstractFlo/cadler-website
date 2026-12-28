@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cadler Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --paper: #f5f6f7;
+  --paper-2: #eceef0;
+  --ink: #1b1d21;
+  --ink-2: #464a52;
+  --ink-3: #6f747c;
+  --rule: #d3d6db;
+  --rule-strong: #1b1d21;
+  --link: #b4531a;
+  --plate: #1b1b1d;
+  --plate-2: #151517;
+  --plate-view: #1f1f21;
+  --plate-line: #2e2e33;
+  --plate-ink: #e8e7e4;
+  --plate-ink-2: #a3a29e;
+  --plate-faint: #5c5b57;
+  --orange: #e8772e;
+  --measure: #f2c94c;
+  --support: #d9473f;
+  --bridge: #e0b326;
+  --thin: #8a5cc2;
+  --too-thin: #e06aa8;
+  --body-grey: #9aa6b2;
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --sans: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-s: 0.875rem;
+  --text-m: 1.125rem;
+  --text-l: 1.375rem;
+  --title: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+  --margin-col: 200px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141517; --paper-2: #1b1c1f; --ink: #ebeae6; --ink-2: #bdbcb7; --ink-3: #8c8b86;
+    --rule: #2f3136; --rule-strong: #ebeae6; --link: #f0853d; --plate-line: #34343a; --body-grey: #7d8894;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141517; --paper-2: #1b1c1f; --ink: #ebeae6; --ink-2: #bdbcb7; --ink-3: #8c8b86;
+  --rule: #2f3136; --rule-strong: #ebeae6; --link: #f0853d; --plate-line: #34343a; --body-grey: #7d8894;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--text-m);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+p { margin: 0; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+code { font-family: var(--mono); font-size: 0.8em; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+
+.sheet { max-width: 1240px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.masthead { display: flex; align-items: center; gap: 24px; padding-block: 18px; border-bottom: 1px solid var(--rule); }
+.wordmark { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.01em; }
+.wordmark svg { width: 28px; height: 28px; }
+.masthead nav { margin-left: auto; display: flex; gap: 22px; font-family: var(--sans); font-size: 1.02rem; font-weight: 500; }
+.masthead nav a { color: var(--ink-2); text-decoration: none; }
+.masthead nav a:hover { color: var(--ink); }
+@media (max-width: 640px) { .masthead nav a:not(:last-child) { display: none; } }
+
+.part { display: grid; grid-template-columns: var(--margin-col) minmax(0, 1fr); column-gap: 56px; padding-block: 72px; border-bottom: 1px solid var(--rule); }
+.part > h2 { font-family: var(--sans); font-weight: 600; font-size: var(--text-l); line-height: 1.2; letter-spacing: 0.005em; align-self: start; position: sticky; top: calc(24px + env(safe-area-inset-top, 0px)); }
+.part > .body { display: grid; gap: 28px; min-width: 0; }
+.prose { max-width: 64ch; display: grid; gap: 18px; color: var(--ink); }
+.prose .quiet { color: var(--ink-2); }
+@media (max-width: 860px) {
+  .part { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding-block: 52px; }
+  .part > h2 { position: static; }
+}
+
+.opening { display: grid; grid-template-columns: var(--margin-col) minmax(0, 1fr); column-gap: 56px; padding-block: 64px 40px; }
+.opening .stamp { font-family: var(--mono); font-size: 0.75rem; line-height: 1.7; color: var(--ink-3); padding-top: 10px; }
+.opening h1 { font-family: var(--sans); font-weight: 600; font-size: var(--title); line-height: 1.06; letter-spacing: -0.005em; max-width: 22ch; }
+.opening .prose { margin-top: 26px; font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; font-family: var(--sans); font-size: 1.08rem; font-weight: 500; }
+.button { display: inline-block; padding: 11px 20px 12px; background: var(--ink); color: var(--paper); text-decoration: none; letter-spacing: 0.01em; }
+.button:hover { background: var(--link); color: #fff; }
+@media (max-width: 860px) { .opening { grid-template-columns: minmax(0, 1fr); row-gap: 14px; padding-block: 40px 28px; } .opening .stamp { padding-top: 0; } }
+
+figure { margin: 0; display: grid; gap: 12px; min-width: 0; }
+figcaption { font-family: var(--serif); font-size: var(--text-s); line-height: 1.5; color: var(--ink-2); max-width: 70ch; }
+figcaption b { font-family: var(--sans); font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-right: 6px; }
+.figure-wide { padding-bottom: 64px; border-bottom: 1px solid var(--rule); }
+
+.plate { background: var(--plate); color: var(--plate-ink); border: 1px solid var(--plate-line); border-radius: 4px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .plate { grid-template-columns: minmax(0, 1fr); } }
+.tabs { grid-column: 1 / -1; display: flex; align-items: stretch; height: 34px; background: var(--plate-2); border-bottom: 1px solid var(--plate-line); font-family: var(--mono); font-size: 12px; }
+.tabs span { display: flex; align-items: center; padding-inline: 14px; color: var(--plate-ink-2); border-right: 1px solid var(--plate-line); }
+.tabs span.on { color: var(--plate-ink); background: var(--plate); box-shadow: inset 0 2px 0 var(--orange); }
+.editor { background: var(--plate-2); border-right: 1px solid var(--plate-line); overflow-x: auto; padding-block: 14px; }
+@media (max-width: 900px) { .editor { border-right: 0; border-bottom: 1px solid var(--plate-line); max-height: 320px; } }
+.editor pre { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.72; color: #c8c7c2; counter-reset: line; }
+.editor .l { display: block; white-space: pre; padding-right: 18px; }
+.editor .l::before { counter-increment: line; content: counter(line); display: inline-block; width: 40px; padding-right: 16px; text-align: right; color: #4a4946; }
+.kw { color: #c792ea; } .fn { color: #82aaff; } .st { color: #c3e88d; } .nu { color: #f6a46a; } .cm { color: #6b6a65; font-style: italic; }
+.nu.pv { transition: background-color .25s; border-radius: 2px; }
+.nu.pv.touched { background-color: rgba(232, 119, 46, 0.22); }
+.view { display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--plate-view); min-width: 0; }
+.view canvas { width: 100%; height: 100%; min-height: 340px; display: block; }
+.params { border-top: 1px solid var(--plate-line); background: var(--plate); padding: 10px 16px 14px; display: grid; gap: 4px; }
+.params .head { font-family: var(--mono); font-size: 11px; color: var(--plate-faint); padding-bottom: 4px; }
+.param { display: grid; grid-template-columns: 112px minmax(0, 1fr) 62px; align-items: center; gap: 12px; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 12.5px; color: var(--plate-ink-2); }
+.param output { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--plate-ink); font-variant-numeric: tabular-nums; }
+.param input { width: 100%; accent-color: var(--orange); margin: 0; }
+
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--rule); }
+thead th { font-family: var(--sans); font-weight: 600; font-size: 0.98rem; color: var(--ink); border-bottom: 1.5px solid var(--rule-strong); padding-bottom: 8px; }
+tbody th { font-weight: 600; font-family: var(--serif); white-space: nowrap; }
+td code { white-space: nowrap; color: var(--ink); }
+td.dim { color: var(--ink-3); }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.pair img, .contact img { width: 100%; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 2px; }
+
+.check-figure svg { width: 100%; height: auto; display: block; max-width: 760px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: var(--text-s); color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 18px; height: 10px; display: block; }
+dl.rules { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 28px; max-width: 72ch; }
+dl.rules dt { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; }
+dl.rules dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 640px) { dl.rules { grid-template-columns: minmax(0, 1fr); gap: 2px; } dl.rules dd { margin-bottom: 12px; } }
+
+.log { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.85; background: var(--paper-2); border-left: 2px solid var(--ink); padding: 16px 20px; overflow-x: auto; white-space: pre; color: var(--ink-2); max-width: 72ch; }
+.log .you { color: var(--ink); }
+.log .tool { color: var(--ink); font-weight: 500; }
+
+.contact { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 14px; }
+@media (max-width: 1080px) { .contact { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.contact figure { gap: 7px; }
+.contact figcaption { font-size: 0.86rem; line-height: 1.35; color: var(--ink); }
+.contact figcaption code { display: block; color: var(--ink-3); font-size: 0.7rem; margin-top: 2px; }
+
+.changes { list-style: none; margin: 0; padding: 0; display: grid; max-width: 74ch; }
+.changes li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 18px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.changes li:first-child { border-top: 1px solid var(--rule); }
+.changes time { font-family: var(--mono); font-size: 0.78rem; color: var(--ink-3); padding-top: 4px; font-variant-numeric: tabular-nums; }
+
+.nots { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; max-width: 66ch; }
+.nots li b { font-family: var(--sans); font-weight: 600; font-size: 1.1rem; display: block; }
+.nots li span { color: var(--ink-2); }
+
+.title-block { margin-block: 56px 48px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; border: 1.5px solid var(--rule-strong); font-family: var(--sans); }
+.title-block > div { padding: 8px 12px 10px; border-right: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); display: grid; gap: 2px; min-width: 0; }
+.title-block > div:nth-child(4n) { border-right: 0; }
+.title-block > div:nth-last-child(-n+4) { border-bottom: 0; }
+.title-block small { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.title-block span, .title-block a { font-size: 1.05rem; font-weight: 500; overflow-wrap: anywhere; }
+.title-block .name { grid-row: span 2; align-content: center; gap: 6px; }
+.title-block .name span { font-size: 2rem; font-weight: 600; line-height: 1; display: flex; align-items: center; gap: 10px; }
+.title-block .name svg { width: 34px; height: 34px; }
+@media (max-width: 760px) {
+  .title-block { grid-template-columns: 1fr 1fr; }
+  .title-block .name { grid-row: auto; grid-column: 1 / -1; }
+  .title-block > div { border-right: 1px solid var(--rule-strong) !important; border-bottom: 1px solid var(--rule-strong) !important; }
+  .title-block > div:nth-child(2n+1):not(.name) { border-right: 0 !important; }
+  .title-block > div:last-child, .title-block > div:nth-last-child(2) { border-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#141415"/><g transform="translate(50 50) scale(0.84) translate(-54 -48.5)"><path d="M37 80L43 75H63L57 80Z" fill="#f6a46a"/><path d="M57 80L63 75V83L57 88Z" fill="#a24c14"/><rect x="37" y="80" width="20" height="8" fill="#e8772e"/><path d="M28 69L34 64H48L42 69Z" fill="#f6a46a"/><path d="M42 69L48 64V72L42 77Z" fill="#a24c14"/><rect x="28" y="69" width="14" height="8" fill="#e8772e"/><path d="M26 58L32 53H44L38 58Z" fill="#f6a46a"/><path d="M38 58L44 53V61L38 66Z" fill="#a24c14"/><rect x="26" y="58" width="12" height="8" fill="#e8772e"/><path d="M13 47L19 42H37L31 47Z" fill="#f6a46a"/><path d="M31 47L37 42V50L31 55Z" fill="#a24c14"/><rect x="13" y="47" width="18" height="8" fill="#e8772e"/><path d="M26 36L32 31H44L38 36Z" fill="#f6a46a"/><path d="M38 36L44 31V39L38 44Z" fill="#a24c14"/><rect x="26" y="36" width="12" height="8" fill="#e8772e"/><path d="M28 25L34 20H48L42 25Z" fill="#f6a46a"/><path d="M42 25L48 20V28L42 33Z" fill="#a24c14"/><rect x="28" y="25" width="14" height="8" fill="#e8772e"/><path d="M37 14L43 9H63L57 14Z" fill="#f6a46a"/><path d="M57 14L63 9V17L57 22Z" fill="#a24c14"/><rect x="37" y="14" width="20" height="8" fill="#e8772e"/><rect x="64" y="15.7" width="15" height="4.6" rx="2.3" fill="#e8e7e4"/><rect x="81" y="15.7" width="4" height="4.6" rx="2.3" fill="#7d7c77"/><rect x="87" y="15.7" width="8" height="4.6" rx="2.3" fill="#7cc0e0"/><rect x="71" y="26.7" width="11" height="4.6" rx="2.3" fill="#e8e7e4"/><rect x="84" y="26.7" width="4" height="4.6" rx="2.3" fill="#7d7c77"/><rect x="90" y="26.7" width="5" height="4.6" rx="2.3" fill="#a8c98a"/><rect x="71" y="37.7" width="19" height="4.6" rx="2.3" fill="#e8e7e4"/><rect x="71" y="48.7" width="8" height="4.6" rx="2.3" fill="#e8e7e4"/><rect x="81" y="48.7" width="12" height="4.6" rx="2.3" fill="#a8c98a"/><rect x="71" y="59.7" width="13" height="4.6" rx="2.3" fill="#e8e7e4"/><rect x="86" y="59.7" width="4" height="4.6" rx="2.3" fill="#7d7c77"/><rect x="71" y="70.7" width="6" height="4.6" rx="2.3" fill="#7d7c77"/></g></symbol>
+</svg>
+
+<div class="sheet">
+  <header class="masthead">
+    <a class="wordmark" href="#oben"><svg aria-hidden="true"><use href="#logo"/></svg>cadler</a>
+    <nav aria-label="Seiteninhalt">
+      <a href="#druckpruefung">Druckprüfung</a>
+      <a href="#claude">Claude</a>
+      <a href="#vorlagen">Vorlagen</a>
+      <a href="#herunterladen">Herunterladen</a>
+    </nav>
+  </header>
+
+  <main id="oben">
+    <section class="opening">
+      <div class="stamp">Version 0.1.711<br>Stand 8. November 2026</div>
+      <div>
+        <h1>Ein CAD-Programm für Teile, die gedruckt, gelasert oder gefräst werden.</h1>
+        <div class="prose">
+          <p>Ein Modell ist in cadler ein kurzes Programm, dessen Maße Regler sind. Du schreibst es, klickst es in der 3D-Ansicht zusammen oder lässt Claude daran arbeiten. Jede Änderung rechnet das Teil neu, und am Ende steht eine STEP-Datei für die CAD-Welt oder ein 3MF für den Slicer.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="#herunterladen">Herunterladen</a>
+          <a href="#vorlagen">Erst die Vorlagen ansehen</a>
+        </div>
+      </div>
+    </section>
+
+    <figure class="figure-wide">
+      <div class="plate">
+        <div class="tabs"><span class="on">ribbed-vase.ts</span><span>pen-holder.ts</span></div>
+        <div class="editor"><pre id="code"><span class="l"><span class="fn">meta</span>({</span><span class="l">  template: <span class="st">"Ribbed vase"</span>,</span><span class="l">  category: <span class="st">"Home"</span>,</span><span class="l">  description: <span class="st">"A vase from a profile with twisted ribs."</span>,</span><span class="l">});</span><span class="l"></span><span class="l"><span class="kw">const</span> height = <span class="fn">param</span>(<span class="st">"Height"</span>, <span class="nu pv" data-for="height">140</span>, { min: <span class="nu">60</span>, max: <span class="nu">250</span> });</span><span class="l"><span class="kw">const</span> width = <span class="fn">param</span>(<span class="st">"Belly diameter"</span>, <span class="nu pv" data-for="width">90</span>, { min: <span class="nu">50</span>, max: <span class="nu">160</span> });</span><span class="l"><span class="kw">const</span> ribs = <span class="fn">param</span>(<span class="st">"Ribs"</span>, <span class="nu pv" data-for="ribs">36</span>, { min: <span class="nu">0</span>, max: <span class="nu">120</span>, step: <span class="nu">1</span> });</span><span class="l"><span class="kw">const</span> depth = <span class="fn">param</span>(<span class="st">"Rib depth"</span>, <span class="nu pv" data-for="depth">2</span>, { min: <span class="nu">0</span>, max: <span class="nu">6</span>, step: <span class="nu">0.1</span> });</span><span class="l"><span class="kw">const</span> twist = <span class="fn">param</span>(<span class="st">"Twist"</span>, <span class="nu pv" data-for="twist">90</span>, { min: <span class="nu">-360</span>, max: <span class="nu">360</span> });</span><span class="l"></span><span class="l"><span class="kw">const</span> r = width / <span class="nu">2</span>;</span><span class="l"><span class="fn">show</span>(<span class="fn">vase</span>({</span><span class="l">  height,</span><span class="l">  radius: [[<span class="nu">0</span>, r * <span class="nu">0.7</span>], [height * <span class="nu">0.35</span>, r],</span><span class="l">           [height * <span class="nu">0.8</span>, r * <span class="nu">0.66</span>], [height, r * <span class="nu">0.75</span>]],</span><span class="l">  ribs: { count: ribs, depth, shape: <span class="st">"round"</span> },</span><span class="l">  twist,</span><span class="l">}).<span class="fn">color</span>(<span class="st">"#7aa2c8"</span>));</span></pre></div>
+        <div class="view">
+          <canvas id="vase" aria-label="Die Rippenvase in der 3D-Ansicht, gezeichnet aus den Reglerwerten"></canvas>
+          <div class="params">
+            <div class="head">Parameter</div>
+            <label class="param" for="p-height">Height<input id="p-height" data-param="height" type="range" min="60" max="250" step="1" value="140"><output for="p-height" data-out="height">140 mm</output></label>
+            <label class="param" for="p-width">Belly diameter<input id="p-width" data-param="width" type="range" min="50" max="160" step="1" value="90"><output for="p-width" data-out="width">90 mm</output></label>
+            <label class="param" for="p-ribs">Ribs<input id="p-ribs" data-param="ribs" type="range" min="0" max="120" step="1" value="36"><output for="p-ribs" data-out="ribs">36</output></label>
+            <label class="param" for="p-depth">Rib depth<input id="p-depth" data-param="depth" type="range" min="0" max="6" step="0.1" value="2"><output for="p-depth" data-out="depth">2 mm</output></label>
+            <label class="param" for="p-twist">Twist<input id="p-twist" data-param="twist" type="range" min="-360" max="360" step="1" value="90"><output for="p-twist" data-out="twist">90°</output></label>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>Abb. 1</b>Die Vorlage <code>ribbed-vase.ts</code>, so wie sie mit cadler ausgeliefert wird. Jede <code>param()</code>-Zeile wird zu einem Regler, und wer ihn zieht, ändert die Zahl im Code mit. Die Vase hier zeichnet der Browser nach; in cadler rechnet sie der Geometriekern.</figcaption>
+    </figure>
+
+    <section class="part" id="herkunft">
+      <h2>Woher es kommt</h2>
+      <div class="body">
+        <div class="prose">
+          <p>cadler ist in einer Werkstatt für 3D-Druck und Lasergravur entstanden, als Werkzeug für die eigenen Aufträge. Seine Voreinstellungen sind deshalb die dieser Werkstatt: ein gewöhnlicher FDM-Drucker, ein xTool S1 mit 20-Watt-Diode und 2-Watt-Infrarotmodul und der Drehaufsatz RA2 für Becher und Flaschen. Der Laser hat eine Arbeitsfläche von 498 × 330 mm.</p>
+          <p>An diese Maschinen gebunden ist cadler trotzdem nicht. Es gibt keine Maschinenprofile. Toleranzen und Schnittbreite stehen im Modell selbst, und wie exportiert wird, ist eine Einstellung. Wer nur einen Drucker hat, bekommt vom Laser nichts mit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="code-und-maus">
+      <h2>Code und Maus</h2>
+      <div class="body">
+        <div class="prose">
+          <p>Jedes Werkzeug gibt es zweimal: als Funktion im Code und als Werkzeug in der 3D-Ansicht oder in der Befehlspalette. Was du mit der Maus machst, steht danach als Zeile im Code. Man kann also ziehen, bis es passt, und die Zahl später von Hand glatt machen.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Vorhaben</th><th scope="col">Im Code</th><th scope="col">In der 3D-Ansicht</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Maß als Regler</th><td><code>param("Width", 80, { min: 40, max: 200 })</code></td><td>Zahl im Feld Parameter ziehen</td></tr>
+              <tr><th scope="row">Kanten runden</th><td><code>.fillet(5, edges().parallel("Z"))</code></td><td>Kante anklicken, Radius am Pfeil ziehen</td></tr>
+              <tr><th scope="row">Kanten fasen</th><td><code>.chamfer(0.8, edges().top())</code></td><td>Kanten wählen, Abstand eintippen</td></tr>
+              <tr><th scope="row">Aushöhlen</th><td><code>.shell(2, faces().top())</code></td><td>Deckfläche wählen, Wandstärke eintippen</td></tr>
+              <tr><th scope="row">Bohrung</th><td><code>.cut(cylinder(4, 20).move(25, 10, 0))</code></td><td>Kreis auf eine Fläche skizzieren, durchziehen</td></tr>
+              <tr><th scope="row">Fläche entfernen</th><td><code>.deleteFace(…)</code></td><td>Fläche anklicken und löschen, auch bei STEP-Teilen</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p class="quiet">Programmieren muss dafür niemand. Für die meisten Teile reichen die Vorlagen und die Werkzeuge in der Ansicht, der Code ist da, wenn man ihn braucht. Gemessen wird in Millimetern und Grad, Z zeigt nach oben.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="geometrie">
+      <h2>Exakt oder als Netz</h2>
+      <div class="body">
+        <div class="prose">
+          <p>cadler rechnet mit zwei Arten von Geometrie. Beide sind parametrisch und hängen an denselben Reglern. Sie unterscheiden sich darin, wie ein Teil berechnet wird und was es kostet.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col"></th><th scope="col">Exakt (B-rep)</th><th scope="col">Oberfläche (Netz)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gut für</th><td>Funktionsteile: Halter, Gehäuse, Passungen, Gewinde</td><td>Dekoratives: Vasen, Lampenschirme, Rippen, Texturen</td></tr>
+              <tr><th scope="row">Operationen</th><td>Skizze, Extrusion, Rundung, Fase, Schale, Boolesche Operationen</td><td>Formelflächen, Verschiebungstexturen, Verdrehen und Verbiegen</td></tr>
+              <tr><th scope="row">Aufwand</th><td>wächst mit der Zahl der Flächen</td><td>wächst mit der Zahl der Dreiecke, Millionen gehen</td></tr>
+              <tr><th scope="row">Export</th><td>STEP, 3MF, STL</td><td>3MF, STL</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pair">
+          <figure>
+            <img src="../public/templates/box-with-lid.png" alt="Box mit abgesetztem Deckel in der 3D-Ansicht von cadler" width="400" height="300">
+            <figcaption><b>Abb. 2</b>Box mit Deckel, als exakter Körper gebaut. Lässt sich als STEP weitergeben.</figcaption>
+          </figure>
+          <figure>
+            <img src="../public/templates/ribbed-vase.png" alt="Rippenvase mit verdrehten Rippen in der 3D-Ansicht von cadler" width="400" height="300">
+            <figcaption><b>Abb. 3</b>Die Vase aus Abb. 1 als Netz. Ob 36 oder 300 Rippen, sie kostet ungefähr gleich viel.</figcaption>
+          </figure>
+        </div>
+        <div class="prose">
+          <p class="quiet">Beides lässt sich in einem Modell verbinden. Ein exakter Fuß oder ein Gewindeeinsatz wird dafür in Dreiecke zerlegt und mit Manifold an die Vase gesetzt, derselben Bibliothek, die auch OpenSCAD dafür nimmt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="druckpruefung">
+      <h2>Die Druckprüfung</h2>
+      <div class="body">
+        <div class="prose">
+          <p>Jedes Teil soll auf einem gewöhnlichen FDM-Drucker gut gelingen, mit so wenig Stützmaterial wie möglich. Das ist keine Kontrolle am Schluss. Die Vorlagen und Operationen halten sich von vornherein daran, und die Druckprüfung in der Werkzeugleiste färbt jeden Körper danach, was der Drucker aus ihm machen wird.</p>
+        </div>
+        <figure class="check-figure">
+          <svg viewBox="0 0 760 290" role="img" aria-label="Schnitt durch ein Halteteil: Unterseite des Auslegers rot für Stütze, kurze Decke gelb für Brücke, dünne Rippe lila">
+            <defs>
+              <pattern id="bed-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="var(--ink-3)" stroke-width="1"/></pattern>
+            </defs>
+            <rect x="20" y="236" width="720" height="14" fill="url(#bed-hatch)"/>
+            <line x1="20" y1="236" x2="740" y2="236" stroke="var(--ink)" stroke-width="1.5"/>
+            <path d="M80 236 V206 H190 V60 H420 V96 H230 V206 H470 V150 H570 V206 H600 V236 Z M490 160 H550 V206 H490 Z" fill="var(--body-grey)" fill-rule="evenodd"/>
+            <line x1="230" y1="96" x2="420" y2="96" stroke="var(--support)" stroke-width="6"/>
+            <path d="M490 162 H550" stroke="var(--bridge)" stroke-width="5"/>
+            <rect x="640" y="150" width="5" height="86" fill="var(--thin)"/>
+            <rect x="680" y="176" width="2.5" height="60" fill="var(--too-thin)"/>
+            <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="var(--ink-2)">
+              <line x1="320" y1="99" x2="320" y2="140" stroke="var(--ink-3)"/><text x="326" y="138">Ausleger, 90° Überhang</text>
+              <line x1="520" y1="147" x2="520" y2="120" stroke="var(--ink-3)"/><text x="470" y="114">Brücke, 12 mm</text>
+              <line x1="642" y1="148" x2="642" y2="112" stroke="var(--ink-3)"/><text x="600" y="106">Rippe 0,7 mm</text>
+              <line x1="681" y1="174" x2="700" y2="140" stroke="var(--ink-3)"/><text x="670" y="134">0,35 mm</text>
+              <text x="24" y="270">Druckbett</text>
+            </g>
+          </svg>
+          <div class="legend">
+            <span><i style="background:var(--support)"></i>Rot: braucht Stütze</span>
+            <span><i style="background:var(--bridge)"></i>Gelb: Brücke, kurz genug</span>
+            <span><i style="background:var(--thin)"></i>Lila: dünn, unter zwei Düsenbreiten</span>
+            <span><i style="background:var(--too-thin)"></i>Rosa: zu dünn, unter einer</span>
+          </div>
+          <figcaption><b>Abb. 4</b>Schnitt durch ein Halteteil, so gefärbt, wie die Druckprüfung es zeigt. Bei 0,4-mm-Düse. Die Prüfung sagt außerdem, wie man das Teil besser hinlegt und ob es im Vasenmodus geht.</figcaption>
+        </figure>
+        <dl class="rules">
+          <dt>Überhänge bis etwa 45°</dt><dd>Steiler wird es nur mit Stütze. Die Vorlagen bleiben darunter.</dd>
+          <dt>Kurze Brücken</dt><dd>Eine flache Decke darf zwischen zwei Wänden frei hängen, wenn die Spanne kurz ist.</dd>
+          <dt>Fase statt Rundung unten</dt><dd>An Kanten, die zum Druckbett zeigen, druckt eine Fase sauber, eine Rundung nicht.</dd>
+          <dt>Löcher als Tropfen</dt><dd>Waagerechte Bohrungen bekommen eine Spitze oder ein flaches Dach.</dd>
+          <dt>Eine ebene Standfläche</dt><dd>Fehlt sie, meldet die Prüfung, dass keine flache Fläche auf dem Bett liegt.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="part" id="claude">
+      <h2>Mit Claude</h2>
+      <div class="body">
+        <div class="prose">
+          <p>cadler lässt sich von Claude bedienen, über MCP aus Claude Code oder Claude Desktop. Claude bekommt dieselben Werkzeuge wie du, liest die Referenz der Modellsprache, legt einen Entwurf an, prüft ihn auf Druckbarkeit und gibt ihn dir dann zur Durchsicht. Der Entwurf ist eine gewöhnliche Modelldatei.</p>
+        </div>
+        <pre class="log"><span class="you">&gt; Stifthalter, 90 mm hoch, sechseckig, leicht verdreht</span>
+
+<span class="tool">list_templates</span>       Hexagonal pen holder
+<span class="tool">begin_draft</span>          stifthalter.ts
+<span class="tool">check_printability</span>   prints without support
+<span class="tool">hand_over</span>            wartet auf deine Durchsicht</pre>
+        <div class="prose">
+          <p class="quiet">Eine eigene KI im Programm gibt es nicht, und jede Funktion ist ohne KI erreichbar. Wer Claude nicht nutzt, verpasst nichts außer einer weiteren Hand am Modell.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="formate">
+      <h2>Ein und aus</h2>
+      <div class="body">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Format</th><th scope="col">Geht an</th><th scope="col">Anmerkung</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">STEP</th><td>CAD-Programme, CNC</td><td>Exakte NURBS-Flächen nach AP214, von cadler selbst geschrieben. Auch einlesbar.</td></tr>
+              <tr><th scope="row">3MF</th><td>Slicer</td><td>Ohne druckerspezifische Einstellungen, damit jeder Slicer es nimmt.</td></tr>
+              <tr><th scope="row">STL</th><td>Slicer, ältere Programme</td><td>Auch einlesbar. Offene Netze werden so weit wie möglich geschlossen.</td></tr>
+              <tr><th scope="row">SVG</th><td>Laser</td><td class="dim">Der Laser-Export wird gerade neu gebaut. Einlesen geht schon, als Skizze.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="vorlagen">
+      <h2>Vorlagen</h2>
+      <div class="body">
+        <div class="prose">
+          <p>Vierzehn Vorlagen liegen bei. Jede ist ein vollständiges Modell mit Reglern und hält sich an die Druckregeln. Wer will, baut sie um, bis nichts mehr vom Original übrig ist.</p>
+        </div>
+        <div class="contact">
+          <figure><img src="../public/templates/ribbed-vase.png" alt="" width="400" height="300" loading="lazy"><figcaption>Rippenvase<code>ribbed-vase.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/pen-holder.png" alt="" width="400" height="300" loading="lazy"><figcaption>Sechseckiger Stifthalter<code>pen-holder.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/phone-stand.png" alt="" width="400" height="300" loading="lazy"><figcaption>Handyständer<code>phone-stand.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/box-with-lid.png" alt="" width="400" height="300" loading="lazy"><figcaption>Box mit Deckel<code>box-with-lid.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/lamp-shade.png" alt="" width="400" height="300" loading="lazy"><figcaption>Lampenschirm<code>lamp-shade.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/plant-pot.png" alt="" width="400" height="300" loading="lazy"><figcaption>Blumentopf mit Untersetzer<code>plant-pot.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/wall-hook.png" alt="" width="400" height="300" loading="lazy"><figcaption>Wandhaken<code>wall-hook.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/name-cup.png" alt="" width="400" height="300" loading="lazy"><figcaption>Becher mit erhabenem Namen<code>name-cup.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/name-money-box.png" alt="" width="400" height="300" loading="lazy"><figcaption>Spardose mit Namen<code>name-money-box.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/name-sign.png" alt="" width="400" height="300" loading="lazy"><figcaption>Namensschild<code>name-sign.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/coaster.png" alt="" width="400" height="300" loading="lazy"><figcaption>Untersetzer mit Namen<code>coaster.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/keychain.png" alt="" width="400" height="300" loading="lazy"><figcaption>Schlüsselanhänger<code>keychain.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/svg-coin.png" alt="" width="400" height="300" loading="lazy"><figcaption>Münze aus einer SVG<code>svg-coin.ts</code></figcaption></figure>
+          <figure><img src="../public/templates/svg-paint.png" alt="" width="400" height="300" loading="lazy"><figcaption>Bemalte Münze aus einer SVG<code>svg-paint.ts</code></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="zuletzt">
+      <h2>Zuletzt geändert</h2>
+      <div class="body">
+        <ul class="changes">
+          <li><time datetime="2026-11-08">8. Nov.</time><span>Der Windows-Installer ist 17 MB groß statt 43. cadler bringt kein Python mehr mit, der Geometriekern ist ein eigenes Programm.</span></li>
+          <li><time datetime="2026-11-07">7. Nov.</time><span>Modelle bauen auf allen Kernen, bei einem Namen jeder Buchstabe auf seinem eigenen. Die Spardose mit Namen öffnet in unter zwei Sekunden statt in fast vier.</span></li>
+          <li><time datetime="2026-11-07">7. Nov.</time><span>Ein Regler bewegt das Modell etwa doppelt so oft pro Sekunde, ein getippter Buchstabe erscheint nach einer Viertelsekunde.</span></li>
+          <li><time datetime="2026-11-07">7. Nov.</time><span>Ändert ein anderes Programm oder eine KI eine Datei, die das Modell liest, rechnet cadler innerhalb einer Sekunde neu.</span></li>
+          <li><time datetime="2026-11-05">5. Nov.</time><span>STEP-Baugruppen mit mehreren hundert Megabyte und STL-Dateien mit 700 MB lassen sich öffnen.</span></li>
+          <li><time datetime="2026-11-04">4. Nov.</time><span>Die Tutorials dunkeln den Rest ab und zeigen, wohin man klicken muss, bis hin zur Kante am Modell.</span></li>
+          <li><time datetime="2026-11-03">3. Nov.</time><span>Formschräge und Fläche löschen, auch an STEP-Teilen, die keine Konstruktionsschritte mitbringen.</span></li>
+        </ul>
+        <div class="prose"><p class="quiet">Jede der 711 Versionen steht mit ihrer Änderung im <a href="#zuletzt">Changelog</a>.</p></div>
+      </div>
+    </section>
+
+    <section class="part" id="nicht">
+      <h2>Was cadler nicht macht</h2>
+      <div class="body">
+        <ul class="nots">
+          <li><b>Keine Zeit-, Material- oder Preisschätzung.</b><span>Die hängen an Maschine und Material, und cadler ist für keine bestimmte Maschine eingerichtet.</span></li>
+          <li><b>Keine Drucker-, Filament- oder Laserprofile.</b><span>Schrumpfung gehört in den Slicer, Schnittbreite und Passungen gehören ins Modell.</span></li>
+          <li><b>Kein USD- oder OBJ-Export.</b><span>Kein Drucker und kein Laser liest das. Für den Austausch zwischen CAD-Programmen gibt es STEP.</span></li>
+          <li><b>Kein Chat im Programm.</b><span>Dasselbe Modell und dieselben Werkzeuge erreicht Claude über Claude Code und Claude Desktop.</span></li>
+          <li><b>Keine Festigkeitsberechnung, vorerst.</b><span>Viel Aufwand bei unsicherem Ergebnis.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="part" id="herunterladen">
+      <h2>Herunterladen</h2>
+      <div class="body">
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">System</th><th scope="col">Paket</th><th scope="col"></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Windows</th><td><a href="#herunterladen">Installer</a>, 17 MB</td><td class="dim"></td></tr>
+              <tr><th scope="row">Windows</th><td><a href="#herunterladen">Portable .exe</a></td><td class="dim">Läuft ohne Installation</td></tr>
+              <tr><th scope="row">macOS</th><td><a href="#herunterladen">cadler.app</a></td><td class="dim"></td></tr>
+              <tr><th scope="row">Linux</th><td><a href="#herunterladen">AppImage</a> und <a href="#herunterladen">.deb</a></td><td class="dim">x86_64</td></tr>
+              <tr><th scope="row">Browser</th><td><code>cadler serve</code></td><td class="dim">Der Kern läuft auf einem Rechner, bedient wird im Browser</td></tr>
+              <tr><th scope="row">iPad</th><td class="dim">in Arbeit</td><td class="dim"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose">
+          <p class="quiet">Der Quellcode ist offen und liegt auf <a href="#herunterladen">GitHub</a>. Unter welcher Lizenz er steht, wird gerade entschieden. Der Geometriekern baut auf SMLib auf, über NVIDIAs quelloffenes USD BRep.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="title-block" aria-label="Schriftfeld">
+    <div class="name"><small>Benennung</small><span><svg aria-hidden="true"><use href="#logo"/></svg>cadler</span></div>
+    <div><small>Version</small><span>0.1.711</span></div>
+    <div><small>Stand</small><span>08.11.2026</span></div>
+    <div><small>Maßstab</small><span>1 : 1</span></div>
+    <div><small>Einheiten</small><span>mm, Grad</span></div>
+    <div><small>Ausrichtung</small><span>Z nach oben</span></div>
+    <div><small>Blatt</small><span>1 / 1</span></div>
+    <div><small>Kern</small><span>SMLib, Rust</span></div>
+    <div><small>Quellcode</small><a href="#herunterladen">GitHub</a></div>
+    <div><small>Rechtliches</small><a href="#oben">Impressum</a></div>
+    <div><small>Sprache</small><span>Deutsch · <a href="#oben">English</a></span></div>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("vase");
+  const context = canvas.getContext("2d");
+  const values = { height: 140, width: 90, ribs: 36, depth: 2, twist: 90 };
+  const units = { height: " mm", width: " mm", ribs: "", depth: " mm", twist: "°" };
+  const elevation = 20 * Math.PI / 180;
+  const cosE = Math.cos(elevation), sinE = Math.sin(elevation);
+  const light = (() => { const v = [-0.5, 0.72, 0.5]; const length = Math.hypot(...v); return v.map((c) => c / length); })();
+  const baseColor = [122, 162, 200];
+  let frameRequested = false;
+
+  function profileRadius(z) {
+    const { height, width } = values;
+    const r = width / 2;
+    const points = [[0, r * 0.7], [height * 0.35, r], [height * 0.8, r * 0.66], [height, r * 0.75]];
+    let segment = 0;
+    while (segment < points.length - 2 && z > points[segment + 1][0]) segment++;
+    const p0 = points[Math.max(0, segment - 1)], p1 = points[segment], p2 = points[segment + 1], p3 = points[Math.min(points.length - 1, segment + 2)];
+    const t = (z - p1[0]) / (p2[0] - p1[0] || 1);
+    const t2 = t * t, t3 = t2 * t;
+    return 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+  }
+
+  function surfacePoint(z, angle) {
+    const { height, ribs, depth, twist } = values;
+    const turned = angle - (twist * Math.PI / 180) * (z / height);
+    const rib = ribs > 0 ? depth * (0.5 + 0.5 * Math.cos(ribs * turned)) : 0;
+    const radius = profileRadius(z) + rib;
+    return [radius * Math.cos(angle), radius * Math.sin(angle), z];
+  }
+
+  function draw() {
+    frameRequested = false;
+    const ratio = window.devicePixelRatio || 1;
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.clearRect(0, 0, width, height);
+
+    const scale = Math.min((height * 0.8) / (260 * cosE + 90 * sinE), width / 230);
+    const centerX = width / 2, baseY = height * 0.86;
+    const project = ([x, y, z]) => [centerX + x * scale, baseY + y * sinE * scale - z * cosE * scale];
+
+    context.lineWidth = 1;
+    for (let line = -100; line <= 100; line += 10) {
+      context.strokeStyle = line === 0 ? "rgba(255,255,255,0.11)" : "rgba(255,255,255,0.045)";
+      let [ax, ay] = project([line, -100, 0]), [bx, by] = project([line, 100, 0]);
+      context.beginPath(); context.moveTo(ax, ay); context.lineTo(bx, by); context.stroke();
+      [ax, ay] = project([-100, line, 0]); [bx, by] = project([100, line, 0]);
+      context.beginPath(); context.moveTo(ax, ay); context.lineTo(bx, by); context.stroke();
+    }
+
+    const rows = 70;
+    const columns = Math.max(180, Math.min(540, values.ribs * 9));
+    const grid = [];
+    for (let row = 0; row <= rows; row++) {
+      const z = (row / rows) * values.height;
+      const ring = [];
+      for (let column = 0; column < columns; column++) ring.push(surfacePoint(z, (column / columns) * Math.PI * 2));
+      grid.push(ring);
+    }
+
+    const quads = [];
+    for (let row = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++) {
+        const next = (column + 1) % columns;
+        const a = grid[row][column], b = grid[row][next], c = grid[row + 1][next], d = grid[row + 1][column];
+        const ua = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const uz = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+        let normal = [ua[1] * uz[2] - ua[2] * uz[1], ua[2] * uz[0] - ua[0] * uz[2], ua[0] * uz[1] - ua[1] * uz[0]];
+        const length = Math.hypot(...normal) || 1;
+        normal = normal.map((component) => component / length);
+        const facing = normal[1] * cosE + normal[2] * sinE;
+        if (facing <= 0) continue;
+        const diffuse = Math.max(0, normal[0] * light[0] + normal[1] * light[1] + normal[2] * light[2]);
+        const shade = 0.3 + 0.7 * diffuse;
+        const depthKey = (a[1] + c[1]) * cosE + (a[2] + c[2]) * sinE;
+        quads.push([depthKey, shade, a, b, c, d]);
+      }
+    }
+    quads.sort((first, second) => first[0] - second[0]);
+    for (const [, shade, ...corners] of quads) {
+      const color = `rgb(${Math.round(baseColor[0] * shade)},${Math.round(baseColor[1] * shade)},${Math.round(baseColor[2] * shade)})`;
+      context.fillStyle = color; context.strokeStyle = color; context.lineWidth = 0.6;
+      context.beginPath();
+      corners.forEach((corner, index) => { const [x, y] = project(corner); index ? context.lineTo(x, y) : context.moveTo(x, y); });
+      context.closePath(); context.fill(); context.stroke();
+    }
+
+    const top = grid[rows];
+    context.beginPath();
+    top.forEach((point, index) => { const [x, y] = project(point); index ? context.lineTo(x, y) : context.moveTo(x, y); });
+    context.closePath();
+    context.fillStyle = "rgb(150,186,220)"; context.fill();
+    context.strokeStyle = "rgba(220,235,250,0.55)"; context.lineWidth = 0.8; context.stroke();
+
+    const [axisX, axisY] = [24, height - 24];
+    const axes = [[[1, 0, 0], "#d9584f"], [[0, -1, 0], "#5fae6a"], [[0, 0, 1], "#5b8fd9"]];
+    for (const [[x, y, z], color] of axes) {
+      context.strokeStyle = color; context.lineWidth = 2;
+      context.beginPath(); context.moveTo(axisX, axisY);
+      context.lineTo(axisX + x * 16, axisY + (y * sinE - z * cosE) * 16 + 0); context.stroke();
+    }
+    context.fillStyle = "rgba(232,231,228,0.42)";
+    context.font = "11px 'JetBrains Mono', monospace";
+    context.fillText(`${values.height} × Ø ${values.width} mm`, 52, height - 18);
+  }
+
+  function requestDraw() {
+    if (!frameRequested) { frameRequested = true; requestAnimationFrame(draw); }
+  }
+
+  const codeNumbers = {};
+  document.querySelectorAll(".nu.pv").forEach((element) => { codeNumbers[element.dataset.for] = element; });
+  const timers = {};
+  document.querySelectorAll("input[data-param]").forEach((input) => {
+    input.addEventListener("input", () => {
+      const name = input.dataset.param;
+      values[name] = Number(input.value);
+      const shown = String(values[name]).replace(".", ",");
+      document.querySelector(`[data-out="${name}"]`).textContent = shown + units[name];
+      const codeNumber = codeNumbers[name];
+      codeNumber.textContent = String(values[name]);
+      codeNumber.classList.add("touched");
+      clearTimeout(timers[name]);
+      timers[name] = setTimeout(() => codeNumber.classList.remove("touched"), 700);
+      requestDraw();
+    });
+  });
+  new ResizeObserver(requestDraw).observe(canvas);
+  requestDraw();
+})();
+</script>
+</body>
+</html>

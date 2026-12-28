@@ -1,0 +1,27 @@
+{
+  "stamp": "Version {version}",
+  "title": "What is new in cadler",
+  "titlePage": "What is new in cadler, page {page}",
+  "lead": "These are the highlights, the newest first. The full changelog with every change will be on GitHub as soon as the repository is public.",
+  "groundwork": {
+    "title": "The groundwork",
+    "time": "<from>October</from> to <to>December 2026</to>",
+    "text": "Before the fresh start there was a proof of concept. It was never released, but it showed what is possible, and cadler builds on that today.",
+    "analysis": "Analysis: what a CAD can do in which a part is its code, and where the limits are.",
+    "kernel": "The geometry kernel: SMLib, which NVIDIA released as open source, and bindings of our own to Rust for it, <toSmlib>smlib-rs</toSmlib>.",
+    "mouse": "Mouse and code on the same part: what you do in the 3D view then stands in the code.",
+    "ai": "An AI that builds along by MCP.",
+    "browser": "The kernel as WebAssembly, so that cadler runs in the browser too."
+  },
+  "pagination": {
+    "label": "Pages of the changelog",
+    "page": "Page {page}",
+    "newer": "Newer",
+    "older": "Older"
+  },
+  "next": {
+    "gettingStarted": "Build cadler and begin your first part.",
+    "examplesTitle": "See the examples",
+    "examples": "What can be built with it."
+  }
+}

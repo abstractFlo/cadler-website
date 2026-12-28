@@ -1,0 +1,9 @@
+{
+  "table": "Comparison table",
+  "caption": "Features of cadler, Zoo Design Studio, OpenSCAD, CadQuery and replicad compared",
+  "feature": "Feature",
+  "legend": "Legend",
+  "ratings": { "good": "available", "partial": "partly", "none": "missing" },
+  "note": "cadler in version {version}, the others as documented on {date}, not tried out ourselves. “Unclear” and “?” mean that the documentation does not say. Something wrong or out of date? Write to <mail></mail>.",
+  "sources": "Sources"
+}

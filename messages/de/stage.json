@@ -1,0 +1,49 @@
+{
+  "title": "Beschreib dein Teil, statt es zu zeichnen.",
+  "lead": "In cadler ist jedes Teil ein kurzer, lesbarer Code. Du schreibst ihn selbst, oder du arbeitest mit der Maus und cadler schreibt ihn für dich.",
+  "start": "So fängst du an",
+  "seeExamples": "Beispiele ansehen",
+  "width": "Breite des Teils in Millimetern",
+  "hint": "Zieh hier oder dreh am Knopf des Teils.",
+  "picture": "Ein Lautstärkeregler auf seiner technischen Zeichnung: dunkles Gehäuse mit Luftschlitzen, heller Deckel mit dem Schriftzug cadler, orangefarbener Drehknopf",
+  "code": {
+    "title": "Ein Teil ist sein Code",
+    "text": "Skizze, hochziehen, aushöhlen, fertig. JavaScript oder TypeScript mit cadlers eigenen Befehlen, und eine Zeile mit <code>param()</code> wird zum Regler.",
+    "picture": "Das fertige Teil, das dieser Code beschreibt"
+  },
+  "assemblies": {
+    "title": "Drei Körper, ein Teil",
+    "text": "Die Explosionsansicht zeigt jeden für sich. Beim Export als 3MF bleibt jeder Körper unter seinem Namen und mit seinen Farben.",
+    "table": "Stückliste des Lautstärkereglers",
+    "position": "Pos.",
+    "name": "Benennung",
+    "inCode": "Im Code",
+    "colour": "Farbe",
+    "knob": "Knopf",
+    "lid": "Deckel",
+    "housing": "Gehäuse",
+    "picture": "Gehäuse, Deckel und Knopf auseinandergezogen"
+  },
+  "section": {
+    "title": "Hineinschauen, bevor du druckst",
+    "text": "Die Schnittansicht öffnet das Teil an jeder Ebene und in jeder Tiefe. Hier sind es 2,4 mm Wand und 4 mm Deckel, so wie es in Zeile 5 und 14 steht.",
+    "picture": "Das Teil aufgeschnitten, die Schnittflächen schraffiert"
+  },
+  "step": {
+    "title": "Exakt bis zum STEP",
+    "text": "Der Kern rechnet mit exakten Flächen statt mit Dreiecken. Eine Bohrung ist wirklich rund, auch im nächsten CAD-Programm.",
+    "note": "Körper und Kanten auf dieser Seite hat cadlers Kern gerechnet. Die Zeichnung setzt die Seite daraus zusammen; cadler selbst gibt STEP, STL und 3MF aus.",
+    "picture": "Das Teil als technische Zeichnung in drei Ansichten mit Maßen"
+  },
+  "drawing": {
+    "name": "Benennung",
+    "part": "Lautstärkeregler",
+    "scale": "Maßstab",
+    "units": "Einheit",
+    "madeWith": "Erstellt mit",
+    "size": "Format",
+    "sheet": "Blatt",
+    "wall": "Wand 2,4",
+    "lid": "Deckel 4"
+  }
+}

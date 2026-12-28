@@ -1,0 +1,10 @@
+model | script | eval | mesh | view | faces | triangles | print check | 3mf | stl | step | rerun
+bracket | 1 | 71 | 60 | 157 | 44 | 2572 | 58 | 427 | 273 | 14 | 42
+circles-overlapping | 1 | 165 | 206 | 376 | 322 | 5120 | 105 | 1157 | 868 | 22 | 3
+gear | 1 | 2267 | 206 | 2477 | 321 | 2696 | 102 | 292 | 359 | 96 | 2
+heatsink | 0 | 451 | 162 | 616 | 278 | 4148 | 93 | 434 | 264 | 17 | 2
+housing: union produced a broken body (not a closed solid). Make the bodies overlap clearly (a face just touching, or a sliver of overlap, often fails), or make them meshes first with .mesh().
+perforated-mesh | 1 | 862 | 149 | 1077 | 309884 | 309884 | 218 | 679 | 32 | – | 50
+perforated-sketch | 1 | 2006 | 3043 | 5067 | 614 | 79356 | 2055 | 13163 | 9984 | 51 | 13
+perforated | 0 | 7867 | 3279 | 11169 | 614 | 79356 | 2045 | 12607 | 9393 | 51 | 9
+vase | 52 | 329 | 497 | 948 | 1009563 | 1101912 | 1065 | 2958 | 201 | – | 206

@@ -1,0 +1,57 @@
+{
+  "skipToContent": "Zum Inhalt",
+  "toHome": ", zur Startseite",
+  "home": "Start",
+  "mainNavigation": "Hauptnavigation",
+  "menu": "Menü",
+  "breadcrumbs": "Brotkrumen",
+  "next": "Weiter",
+  "figure": "Abb. {number}",
+  "sections": {
+    "code": "Das Teil",
+    "codeAndMouse": "Code und Maus",
+    "features": "Was damit geht",
+    "measurements": "Messwerte",
+    "comparison": "Vergleich",
+    "examples": "Beispiele",
+    "ai": "Mit KI",
+    "getStarted": "Loslegen"
+  },
+  "pages": {
+    "gettingStarted": "Erste Schritte",
+    "examples": "Beispiele",
+    "printing": "3D-Druck",
+    "ai": "Mit KI",
+    "openscad": "OpenSCAD-Alternative",
+    "changelog": "Changelog",
+    "legalNotice": "Impressum",
+    "privacy": "Datenschutz"
+  },
+  "otherLanguage": {
+    "short": "EN",
+    "name": "English",
+    "label": "This page in English"
+  },
+  "footer": {
+    "label": "Schriftfeld",
+    "allPages": "Alle Seiten",
+    "name": "Benennung",
+    "version": "Version",
+    "date": "Stand",
+    "scale": "Maßstab",
+    "units": "Einheiten",
+    "unitsValue": "mm, Grad",
+    "orientation": "Ausrichtung",
+    "orientationValue": "Z nach oben",
+    "sheet": "Blatt",
+    "kernel": "Kern",
+    "licence": "Lizenz",
+    "licenceValue": "MIT oder Apache 2.0",
+    "source": "Quellcode",
+    "sourceValue": "Repository folgt",
+    "legal": "Rechtliches",
+    "and": "und",
+    "language": "Sprache",
+    "languageValue": "Deutsch"
+  }
+}

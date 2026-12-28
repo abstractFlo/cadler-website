@@ -1,0 +1,10 @@
+// A screw with a real M8 thread
+const head = sketch(ground);
+head.polygon(0, 0, 6, 13);
+const bolt = extrude(head, 5.3);
+
+const stem = sketch(bolt.top);
+stem.circle(0, 0, 8);
+const post = extrude(stem, 30);
+
+thread(post.round, "M8");

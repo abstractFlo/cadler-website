@@ -1,0 +1,20 @@
+{
+  "stamp": "Angaben nach § 5 DDG",
+  "title": "Impressum",
+  "provider": {
+    "title": "Anbieter",
+    "name": "Name",
+    "address": "Anschrift",
+    "country": "Deutschland",
+    "email": "E-Mail",
+    "vatId": "Umsatzsteuer-ID"
+  },
+  "responsible": {
+    "title": "Verantwortlich für den Inhalt",
+    "text": "Nach § 18 Abs. 2 MStV: {name}, {address}."
+  },
+  "disputes": {
+    "title": "Streitbeilegung",
+    "text": "Zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle sind wir weder verpflichtet noch bereit."
+  }
+}

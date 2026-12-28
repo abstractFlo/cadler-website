@@ -1,0 +1,76 @@
+{
+  "stamp": "An honest comparison",
+  "title": "cadler as an alternative to OpenSCAD",
+  "lead": "If you like OpenSCAD, you already know the idea: a part is code, and dimensions are variables. cadler goes the same way, but works with exact geometry and also writes what you do with the mouse as code. In return, OpenSCAD is far more mature.",
+  "code": {
+    "title": "The same part, twice",
+    "text": "A plate with four holes and its width on a slider. In OpenSCAD you put solids together and work out where they lie. In cadler you draw on faces that have a name: if the plate gets thicker, <code>plate.top</code> simply lies higher, and the holes still go through.",
+    "caption": "In OpenSCAD you subtract cylinders from a cube, in cadler you draw circles on the top and cut them through."
+  },
+  "same": {
+    "title": "What is the same",
+    "code": {
+      "title": "Parts from code",
+      "text": "Change a number, and the part is computed again. Both have loops and functions."
+    },
+    "sliders": {
+      "title": "Parameters as sliders",
+      "text": "OpenSCAD has the Customizer; in cadler, <code>param()</code> becomes a slider, a choice or a text field."
+    },
+    "local": {
+      "title": "On your computer",
+      "text": "Both run without an account and without a cloud."
+    }
+  },
+  "different": {
+    "title": "What cadler does differently",
+    "exact": {
+      "title": "Exact geometry",
+      "text": "cadler works with exact faces instead of triangles. A hole is round without any <code>$fn</code>, and rounding or bevelling edges is a command of its own."
+    },
+    "step": {
+      "title": "STEP",
+      "text": "The exact part goes to other CAD programs as STEP, and you can load STEP files from elsewhere and build around them. OpenSCAD exports meshes."
+    },
+    "mouse": {
+      "title": "Mouse and code",
+      "text": "What you do in the 3D view then stands as a line in the code. In OpenSCAD the view only shows the result."
+    },
+    "sketches": {
+      "title": "Sketches with rules",
+      "text": "Two lines parallel, a circle 20 mm from the edge: you tell the sketch instead of working it out."
+    },
+    "javascript": {
+      "title": "JavaScript or TypeScript",
+      "text": "Instead of a language of its own, you write JavaScript or TypeScript with cadler’s commands. The editor knows them and explains them."
+    }
+  },
+  "ahead": {
+    "title": "Where OpenSCAD is ahead",
+    "maturity": {
+      "title": "Maturity",
+      "text": "OpenSCAD has been in use for many years and is very mature. cadler is still far from version 1."
+    },
+    "download": {
+      "title": "Ready to download",
+      "text": "OpenSCAD comes ready-made for Windows, macOS and Linux. cadler you still have to build yourself."
+    },
+    "spread": {
+      "title": "Reach",
+      "text": "The customizers on Thingiverse and MakerWorld run on OpenSCAD. That is why many ready-made models to adapt are OpenSCAD files."
+    },
+    "note": "cadler does not read OpenSCAD files or STL meshes. You build such a part anew, but then it is exact."
+  },
+  "table": {
+    "title": "At a glance",
+    "caption": "From the comparison on the home page: cadler in version {version}, OpenSCAD as documented on {date}. cadler is ahead in {better} points, OpenSCAD in {worse}.",
+    "feature": "Feature"
+  },
+  "next": {
+    "comparisonTitle": "Comparison with more programs",
+    "comparison": "Zoo Design Studio, CadQuery, replicad and OpenSCAD.",
+    "examplesTitle": "See the examples",
+    "examples": "What parts look like in cadler.",
+    "gettingStarted": "From the start screen to the export."
+  }
+}

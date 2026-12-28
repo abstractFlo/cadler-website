@@ -1,0 +1,13 @@
+// A tag for a key ring: change the name and the width in the parameters
+const name = param("Anna", { label: "Name" });
+const width = param(78, { min: 40, max: 160, label: "Width" });
+
+const base = sketch(ground);
+const frame = base.rectangle(0, 0, width, 26);
+base.fillet(6, frame);
+base.circle(7, 13, 5);
+const plate = extrude(base, 3);
+
+const top = sketch(plate.top);
+top.text(name, width / 2 + 5, 8, 11, { align: "middle", font: "Pacifico" });
+extrude(top, 1.6);

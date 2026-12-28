@@ -1,0 +1,31 @@
+{
+  "stamp": "Nach DSGVO und TDDDG",
+  "title": "Datenschutz",
+  "summary": {
+    "title": "Kurz gesagt",
+    "text": "Diese Website setzt keine Cookies, speichert auch sonst nichts in deinem Browser, nutzt keine Analyse- oder Werbedienste und lädt nichts von fremden Servern, auch keine Schriften. Verarbeitet wird nur, was der Server braucht, um dir die Seiten auszuliefern, und was du uns selbst per E-Mail schickst."
+  },
+  "responsible": {
+    "title": "Verantwortlich",
+    "email": "E-Mail:"
+  },
+  "hosting": {
+    "title": "Server und Logdateien",
+    "server": "Die Website läuft auf einem Cloud-Server, den wir bei {host}, {hostAddress}, gemietet haben. Der Server steht in einem Rechenzentrum in Nürnberg; eine Übermittlung in Drittländer findet nicht statt. Mit Hetzner haben wir einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO geschlossen; mehr in der <toHost>Datenschutzerklärung von Hetzner</toHost>.",
+    "logs": "Damit dir die Seite angezeigt werden kann, muss der Server deine IP-Adresse beim Aufruf technisch verarbeiten. In den Zugriffsprotokollen speichern wir Datum und Uhrzeit, die aufgerufene Adresse mit Statuscode und Datenmenge, die Seite, von der du kommst, und die Angaben deines Browsers. <b>Deine IP-Adresse speichern wir dort nicht.</b>",
+    "purpose": "Das dient dazu, die Seite auszuliefern und den Betrieb sicher zu halten. Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Die Protokolle sind auf höchstens {logLimit} begrenzt; ist das erreicht, werden die ältesten Einträge überschrieben."
+  },
+  "email": {
+    "title": "Kontakt per E-Mail",
+    "text": "Schreibst du uns, verarbeiten wir deine Adresse und deine Nachricht, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag geht, sonst lit. f. Wir löschen die Nachricht, wenn sie erledigt ist und keine Aufbewahrungspflicht entgegensteht."
+  },
+  "links": {
+    "title": "Links zu anderen Seiten",
+    "text": "Auf manchen Seiten verlinken wir andere Websites, etwa die Quellen des Vergleichs. Erst wenn du einen Link anklickst, verbindet sich dein Browser mit der anderen Seite; dann gilt deren Datenschutzerklärung."
+  },
+  "rights": {
+    "title": "Deine Rechte",
+    "text": "Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen eine Verarbeitung aus berechtigtem Interesse (Art. 21). Schreib dafür einfach an <mail></mail>.",
+    "complaint": "Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel beim für uns zuständigen Bayerischen Landesamt für Datenschutzaufsicht, <toAuthority>lda.bayern.de</toAuthority>."
+  }
+}

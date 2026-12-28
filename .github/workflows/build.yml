@@ -1,0 +1,70 @@
+# Every push: the checks, then the image with a look at how it answers. On main the image is kept under the
+# commit's name, and release.yml puts it online.
+#
+# Variables (Settings -> Secrets and variables -> Actions -> Variables):
+#   SITE_URL        https://<domain> of the site, built into canonical URLs, sitemap and social cards.
+#                   Without it the image is only tried out, not kept.
+#   CONTACT_EMAIL   optional, otherwise kontakt@<domain>
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:messages
+      # The types of the routes, which the type check needs, exist only after this
+      - run: pnpm exec next typegen
+      - run: pnpm typecheck
+      - run: pnpm lint
+
+  image:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/abstractflo/cadler-website:${{ github.sha }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://cadler.example' }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: |
+          docker build \
+            --build-arg SITE_URL="$SITE_URL" \
+            --build-arg CONTACT_EMAIL="$CONTACT_EMAIL" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t "$IMAGE" .
+      - name: Pages, 404 and redirects answer as they should
+        run: sh scripts/check-image.sh "$IMAGE" "$SITE_URL"
+      - name: Keep the image
+        if: github.ref == 'refs/heads/main' && vars.SITE_URL != ''
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
+      - name: Say that it was not kept
+        if: github.ref == 'refs/heads/main' && vars.SITE_URL == ''
+        run: echo "::warning::The variable SITE_URL is not set, so this image was only tried out and cannot be released."

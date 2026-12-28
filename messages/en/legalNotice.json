@@ -1,0 +1,20 @@
+{
+  "stamp": "Information under § 5 DDG (Germany)",
+  "title": "Legal notice",
+  "provider": {
+    "title": "Provider",
+    "name": "Name",
+    "address": "Address",
+    "country": "Germany",
+    "email": "Email",
+    "vatId": "VAT ID"
+  },
+  "responsible": {
+    "title": "Responsible for the content",
+    "text": "Under § 18 (2) MStV: {name}, {address}, Germany."
+  },
+  "disputes": {
+    "title": "Dispute resolution",
+    "text": "We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board."
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Gehäuse mit 735 Flächen",
+    "about": "Hohles Gehäuse mit Lochfeldern, Rippen und Rundungen. Eine Zahl wird geändert, das ganze Teil neu gerechnet.",
+    "date": "2026-12-26",
+    "commit": "b44032e8",
+    "changes": [
+      {
+        "name": "Wandstärke",
+        "ms": 356.5
+      },
+      {
+        "name": "Höhe",
+        "ms": 350.5
+      },
+      {
+        "name": "Durchmesser der Löcher",
+        "ms": 322
+      },
+      {
+        "name": "Radius der Rundung",
+        "ms": 261.5
+      }
+    ]
+  },
+  {
+    "name": "Flansch mit Gewinde",
+    "about": "Flansch mit Rippen, Rundungen und Schraubgewinde.",
+    "date": "2026-12-26",
+    "commit": "b44032e8",
+    "changes": [
+      {
+        "name": "Rippen",
+        "ms": 962.5
+      },
+      {
+        "name": "Dicke der Scheibe",
+        "ms": 997
+      },
+      {
+        "name": "Radius der Rundung",
+        "ms": 624.5
+      }
+    ]
+  },
+  {
+    "name": "Lochplatte mit 320 Löchern",
+    "about": "Platte mit 20 × 16 Löchern, alle oberen Kanten verrundet (650 Flächen).",
+    "date": "2026-12-26",
+    "commit": "b44032e8",
+    "changes": [
+      {
+        "name": "Alle oberen Kanten verrunden",
+        "ms": 337
+      },
+      {
+        "name": "Radius ändern",
+        "ms": 330.5
+      }
+    ]
+  },
+  {
+    "name": "Block mit 54 Löchern, ausgehöhlt",
+    "about": "Block mit 54 Löchern, Wand 2 mm, unten offen (181 Flächen).",
+    "date": "2026-12-26",
+    "commit": "b44032e8",
+    "changes": [
+      {
+        "name": "Aushöhlen",
+        "ms": 190
+      },
+      {
+        "name": "Wandstärke ändern",
+        "ms": 163
+      }
+    ]
+  },
+  {
+    "name": "Platte mit 80 Löchern",
+    "about": "Platte 210 × 170 mm mit 10 × 8 Löchern von 5 mm, oben verrundet (170 Flächen).",
+    "date": "2026-12-26",
+    "commit": "b44032e8",
+    "changes": [
+      {
+        "name": "Radius aller Ränder",
+        "ms": 87
+      },
+      {
+        "name": "Höhe der Platte",
+        "ms": 146
+      },
+      {
+        "name": "Eine Kante verrunden",
+        "ms": 58
+      }
+    ]
+  }
+]

@@ -1,0 +1,126 @@
+# Puts main online, by hand: Actions -> Release -> Run workflow.
+#
+#   release   works out the next version from the commits since the last one (Conventional Commits, see
+#             scripts/next-version.sh), gives it to the image that build.yml made of this commit, and
+#             creates the tag and the GitHub release with its notes
+#   deploy    starts that image on the server, as a stack behind its reverse proxy
+#
+# If only the deploy fails: "Re-run failed jobs" repeats it with the same version.
+#
+# Variables (Settings -> Secrets and variables -> Actions -> Variables):
+#   SITE_URL          https://<domain> of the site, the same that build.yml uses
+#   ALIAS_DOMAIN      second domain, redirects to SITE_URL with the same path (cadler.app)
+# Secrets (same page, Secrets):
+#   SSH_DEPLOY_KEY    private deploy key for the server, the whole file
+#   SSH_KNOWN_HOSTS   the server's host key (ssh-keyscan <server>)
+#   DEPLOY_HOST       ssh://<user>@<server>
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version (vX.Y.Z), empty for the next one"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/abstractflo/cadler-website
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      packages: write
+    outputs:
+      version: ${{ steps.version.outputs.RELEASE_VERSION }}
+    steps:
+      - name: Everything the deploy needs is set
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ALIAS_DOMAIN: ${{ vars.ALIAS_DOMAIN }}
+          SSH_DEPLOY_KEY: ${{ secrets.SSH_DEPLOY_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          missing=""
+          for name in SITE_URL ALIAS_DOMAIN SSH_DEPLOY_KEY SSH_KNOWN_HOSTS DEPLOY_HOST; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          [ -z "$missing" ] || { echo "::error::Not set:$missing"; exit 1; }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The next version
+        id: version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          sh scripts/next-version.sh
+          cat release.env >> "$GITHUB_OUTPUT"
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Give the image its version
+        env:
+          TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.RELEASE_VERSION }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker pull "$IMAGE:$GITHUB_SHA" || { echo "::error::No image of this commit. Did its Build run finish?"; exit 1; }
+          docker tag "$IMAGE:$GITHUB_SHA" "$IMAGE:$VERSION"
+          docker push "$IMAGE:$VERSION"
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.RELEASE_VERSION }}
+        run: gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --notes-file release-notes.md
+
+  deploy:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: read
+    env:
+      # The server's Docker over SSH, so that it needs no open Docker port
+      DOCKER_HOST: ${{ secrets.DEPLOY_HOST }}
+      RELEASE_VERSION: ${{ needs.release.outputs.version }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      ALIAS_DOMAIN: ${{ vars.ALIAS_DOMAIN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The way to the server
+        env:
+          SSH_DEPLOY_KEY: ${{ secrets.SSH_DEPLOY_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          # OpenSSH wants Unix line ends and one at the end of the key
+          printf '%s\n' "$SSH_DEPLOY_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+      - name: Start the version on the server
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          # The network shared with the reverse proxy; created once if it is missing
+          docker network inspect proxy >/dev/null 2>&1 || docker network create --driver overlay --attachable proxy
+          # The domain for the Traefik labels (https://www.example.org/ -> example.org)
+          SITE_DOMAIN="${SITE_URL#*://}"; SITE_DOMAIN="${SITE_DOMAIN%%/*}"; export SITE_DOMAIN="${SITE_DOMAIN#www.}"
+          # Waits until the new version runs: the token that the server pulls with ends with this job
+          docker stack deploy --compose-file docker/stacks/production/docker-compose.yml \
+            --with-registry-auth --prune --detach=false cadler-landingpage
+          echo "$RELEASE_VERSION runs at $SITE_URL" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,78 @@
+{
+  "stamp": "In fünf Schritten",
+  "title": "Dein erstes Teil in cadler",
+  "lead": "Fang mit einem Beispiel an und zieh an den Reglern. Danach baust du etwas Eigenes, mit der Maus oder als Code. Beides ändert denselben Text, du kannst also jederzeit wechseln.",
+  "steps": {
+    "title": "Die Schritte",
+    "build": {
+      "title": "cadler bauen",
+      "text": "Installer gibt es noch nicht. Du brauchst Node.js 24, pnpm, Rust und einen C++17-Compiler, für die Fassung im Browser auch Emscripten. Das Repository ist noch nicht öffentlich. Sobald es so weit ist, steht der Link <toGetStarted>auf der Startseite</toGetStarted>."
+    },
+    "setUp": {
+      "title": "Einrichten",
+      "text": "Beim ersten Start fragt cadler in vier Schritten, wie es aussehen und sich bewegen soll. Du probierst alles gleich an einem Beispiel aus. Oder du überspringst es und änderst es später in den Einstellungen."
+    },
+    "open": {
+      "title": "Ein Beispiel öffnen",
+      "text": "Auf dem Startbildschirm liegen <toExamples>sechs Beispiele</toExamples>. Nimm die Dose mit Deckel und zieh unter „Parameter“ an Width, Depth oder Height, also Breite, Tiefe oder Höhe. Das Teil rechnet sich neu, und die Zahl im Code ändert sich mit."
+    },
+    "own": {
+      "title": "Ein eigenes Teil anfangen",
+      "text": "Mit der Maus: eine Skizze anlegen, ein Rechteck zeichnen, es hochziehen, Kanten anklicken und runden. Der Code schreibt sich dabei von selbst. Oder du tippst ihn, wie im Beispiel unten."
+    },
+    "print": {
+      "title": "Drucken",
+      "text": "Am Desktop schickt <kbd>Strg</kbd>+<kbd>E</kbd> das Teil an deinen Slicer. Als Datei gibt es 3MF, STL und für andere CAD-Programme STEP. <toPrinting>Mehr zum 3D-Druck</toPrinting>"
+    }
+  },
+  "lessons": {
+    "title": "Ein Teil in neun Zeilen",
+    "intro": "Eine Platte zum Anschrauben. Tipp die drei Stücke nacheinander in den Code, das Teil wächst daneben mit.",
+    "file": "platte.cdlr",
+    "widthLabel": "Breite",
+    "plate": {
+      "title": "Eine Platte",
+      "text": "Zeichne auf den Boden und zieh die Zeichnung 6 mm hoch. Die Breite ist ein Parameter und bekommt deshalb einen Regler."
+    },
+    "holes": {
+      "title": "Vier Löcher",
+      "text": "<code>plate.top</code> ist die Oberseite. Darauf kommt ein Punkt, der sich zwei mal zwei wiederholt, und an jeden Punkt ein Loch für eine M4 mit Senkkopf. Weil der Abstand mit <code>width</code> rechnet, bleiben die Löcher in den Ecken."
+    },
+    "corners": {
+      "title": "Runde Ecken",
+      "text": "Eine Kante nennst du mit den zwei Flächen, zwischen denen sie liegt. Klickst du sie stattdessen an, schreibt cadler die Zeile für dich."
+    },
+    "after": "Zieh jetzt an der Breite: Platte, Löcher und Rundungen gehen mit. Geht einmal etwas nicht, sagt cadler, in welcher Zeile und warum."
+  },
+  "faq": {
+    "title": "Häufige Fragen",
+    "programming": {
+      "question": "Muss ich programmieren können?",
+      "answer": "Nein. Du kannst mit der Maus zeichnen, ziehen und runden, und cadler schreibt den Code dazu. Er ist da, wenn du ihn brauchst, zum Beispiel für eine Schleife oder eine Rechnung."
+    },
+    "ai": {
+      "question": "Brauche ich eine KI?",
+      "answer": "Nein. Wenn du willst, baut deine KI über MCP mit, zum Beispiel Claude. Eine eigene hat cadler nicht, und jede Funktion erreichst du auch ohne."
+    },
+    "account": {
+      "question": "Brauche ich ein Konto oder eine Cloud?",
+      "answer": "Nein. cadler läuft auf deinem Rechner, und deine Teile sind Dateien bei dir."
+    },
+    "browser": {
+      "question": "Was unterscheidet Desktop und Browser?",
+      "answer": "Bauen kannst du in beiden. Nur am Desktop geht das Teil direkt in den Slicer, und nur dort kann eine KI mitbauen."
+    },
+    "licence": {
+      "question": "Unter welcher Lizenz steht cadler?",
+      "answer": "Unter der MIT-Lizenz oder der Apache-Lizenz 2.0, was dir lieber ist. Name, Logo und App-Icon haben eine eigene Lizenz."
+    }
+  },
+  "next": {
+    "examplesTitle": "Beispiele ansehen",
+    "examples": "Such dir einen Startpunkt aus.",
+    "aiTitle": "Mit deiner KI arbeiten",
+    "ai": "Wenn du dir helfen lassen willst.",
+    "openscadTitle": "Von OpenSCAD kommend",
+    "openscad": "Was gleich ist und was anders."
+  }
+}

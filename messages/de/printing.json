@@ -1,0 +1,84 @@
+{
+  "stamp": "3MF und STL",
+  "title": "Vom Teil direkt in deinen Slicer",
+  "lead": "Am Desktop geht dein Teil mit <kbd>Strg</kbd>+<kbd>E</kbd> an den Slicer, ohne den Umweg über eine Datei, die du erst suchen musst. Und was gedruckte Teile brauchen, etwa Spiel, Gewinde und Löcher für Schrauben, ist in cadler je eine Zeile.",
+  "slicer": {
+    "title": "In den Slicer",
+    "found": {
+      "title": "Gefunden",
+      "text": "cadler sucht Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura und Creality Print auf deinem Rechner. Ein anderes Programm wählst du selbst aus."
+    },
+    "window": {
+      "title": "Im offenen Fenster",
+      "text": "Läuft Bambu Studio oder OrcaSlicer unter Windows schon, landet das Teil dort und nicht in einem zweiten Fenster."
+    },
+    "colours": {
+      "title": "Mit Farben",
+      "text": "Hat dein Teil Farben, schlägt cadler bei OrcaSlicer und seinen Verwandten für jede das ähnlichste geladene Filament vor. Du bestätigst oder wählst ein anderes."
+    },
+    "names": {
+      "title": "Mit Namen",
+      "text": "Im 3MF ist jeder Körper ein eigenes Objekt und heißt wie im Code. Deckel und Dose findest du also wieder."
+    }
+  },
+  "files": {
+    "title": "Als Datei",
+    "caption": "Bei 3MF und STL wählst du, wie fein runde Flächen werden. cadler zeigt vorher, wie groß die Datei wird.",
+    "level": "Stufe",
+    "deviation": "Abweichung",
+    "purpose": "Wofür",
+    "atMost": "höchstens {value} mm",
+    "small": { "name": "Kleine Datei", "purpose": "zum schnellen Ausprobieren" },
+    "fine": { "name": "Fein", "purpose": "feiner, als ein Drucker druckt" },
+    "finest": { "name": "Sehr fein", "purpose": "für große, glänzende Rundungen" }
+  },
+  "threads": {
+    "title": "Gewinde und Schrauben",
+    "code": "Gewinde für einen Schraubdeckel",
+    "printed": {
+      "title": "Zum Drucken",
+      "text": "<code>profile: \"print\"</code> macht die Flanken flacher. So druckt das Gewinde ohne Stützen."
+    },
+    "play": {
+      "title": "Mit Spiel",
+      "text": "<code>play</code> ist die Luft zwischen Schraube und Mutter, ohne Angabe 0,2 mm."
+    },
+    "screws": {
+      "title": "Für echte Schrauben",
+      "text": "<code>hole(places, \"M4\")</code> bohrt ein Loch, durch das eine M4 passt, von M2 bis M20. Auf Wunsch mit Platz für einen Senk- oder Zylinderkopf."
+    }
+  },
+  "rules": {
+    "title": "Worauf du selbst achtest",
+    "intro": "Eine Druckprüfung hat cadler nicht. Wo ein Teil Stützmaterial braucht, zeigt dir die Vorschau im Slicer. Mit diesen Regeln kommst du bei einem gewöhnlichen FDM-Drucker meist ohne aus:",
+    "overhangs": {
+      "title": "Überhänge",
+      "text": "Bis etwa 45° druckt es sauber, steiler geht es nur mit Stützmaterial."
+    },
+    "bottomEdges": {
+      "title": "Untere Kanten",
+      "text": "Fase statt Rundung, zum Beispiel <code>bevel(0.6, [plate.bottom, plate.front])</code>. Das gleicht auch die breitere erste Schicht aus."
+    },
+    "play": {
+      "title": "Spiel",
+      "text": "0,2 bis 0,3 mm je Seite zwischen zwei Teilen. Gib der Zahl einen Namen, wie bei der <toBox>Dose mit Deckel</toBox>, dann stellst du sie an einer Stelle ein."
+    },
+    "walls": {
+      "title": "Wände",
+      "text": "Mindestens zwei Düsenbreiten, bei einer 0,4-mm-Düse also 0,8 mm."
+    },
+    "horizontalHoles": {
+      "title": "Waagerechte Löcher",
+      "text": "Größere als Tropfen zeichnen, dann hält die Decke ohne Stützmaterial."
+    }
+  },
+  "variants": {
+    "title": "Ein Teil, viele Größen",
+    "text": "Im Konfigurator stellst du die Parameter ein, die du dafür freigibst, und speicherst jede Einstellung als Variante. Der Code bleibt dabei, wie er ist. Beim Export steht der Name der Variante im Dateinamen, du verwechselst also keine."
+  },
+  "next": {
+    "examplesTitle": "Beispiele ansehen",
+    "examples": "Teile mit ihrem ganzen Code.",
+    "gettingStarted": "Vom Startbildschirm bis zum Export."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "home": {
+    "title": "cadler – parametric code CAD for 3D printing",
+    "description": "Open-source CAD where every part is readable code and every click writes it. Exact geometry, dimensions on sliders, export to 3MF, STL and STEP."
+  },
+  "gettingStarted": {
+    "title": "Getting started: your first part in cadler",
+    "description": "How to begin with cadler: open an example, pull its sliders, build a part of your own and send it to the slicer. With the mouse or as code."
+  },
+  "examples": {
+    "title": "CAD examples: parts in a few lines of code",
+    "description": "Twisted vase, pen holder, M8 screw, spring, name tag and a box with a lid: six parts with their full code and ideas for changing them."
+  },
+  "printing": {
+    "title": "CAD for 3D printing: straight into your slicer",
+    "description": "Your part goes to Bambu Studio, OrcaSlicer, PrusaSlicer or Cura as 3MF, with its colours and names. Plus threads that print without support."
+  },
+  "ai": {
+    "title": "CAD with AI: let your AI build in cadler",
+    "description": "Claude, ChatGPT, Gemini and others build parts in cadler through MCP. They write the same code as you do, and one undo takes it all back."
+  },
+  "openscad": {
+    "title": "OpenSCAD alternative with exact geometry and STEP",
+    "description": "An honest comparison of cadler and OpenSCAD: both build parts from code. cadler is exact and reads and writes STEP, OpenSCAD is far more mature."
+  },
+  "changelog": {
+    "title": "Changelog: what is new in cadler",
+    "description": "The highlights of cadler, day by day: threads, loading STEP, the configurator, colours, slicers and more."
+  },
+  "changelogPage": {
+    "title": "Changelog, page {page}",
+    "description": "Older highlights of cadler, page {page} of {count}."
+  },
+  "example": {
+    "title": "{title}: CAD example with code",
+    "description": "{summary} The full code of this cadler example, explained and with ideas for changing it."
+  },
+  "legalNotice": {
+    "title": "Legal notice",
+    "description": "Who runs the cadler website: Florian Uhlrich, Flowcreate, Bachhagel, Germany."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "description": "What data is processed when you visit the cadler website: no cookies, no tracking, only what the server needs to deliver the pages."
+  }
+}

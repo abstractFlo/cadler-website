@@ -1,0 +1,9 @@
+{
+  "table": "Vergleichstabelle",
+  "caption": "Funktionen von cadler, Zoo Design Studio, OpenSCAD, CadQuery und replicad im Vergleich",
+  "feature": "Merkmal",
+  "legend": "Legende",
+  "ratings": { "good": "vorhanden", "partial": "teilweise", "none": "fehlt" },
+  "note": "cadler in Version {version}, die anderen nach dem Stand ihrer Dokumentation vom {date}, nicht selbst ausprobiert. „Unklar“ und „?“ heißt: Die Dokumentation sagt es nicht. Etwas falsch oder veraltet? Schreib an <mail></mail>.",
+  "sources": "Quellen"
+}

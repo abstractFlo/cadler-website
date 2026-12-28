@@ -1,0 +1,31 @@
+{
+  "stamp": "Under the GDPR and the German TDDDG",
+  "title": "Privacy policy",
+  "summary": {
+    "title": "In short",
+    "text": "This website sets no cookies, stores nothing else in your browser either, uses no analytics or advertising services and loads nothing from other servers, not even fonts. The only data processed is what the server needs to deliver the pages to you, and what you send us yourself by email."
+  },
+  "responsible": {
+    "title": "Controller",
+    "email": "Email:"
+  },
+  "hosting": {
+    "title": "Server and log files",
+    "server": "The website runs on a cloud server that we rent from {host}, {hostAddress}, Germany. The server is in a data centre in Nuremberg; no data is transferred to third countries. We have concluded a data processing agreement with Hetzner under Art. 28 GDPR; more in <toHost>Hetzner’s privacy policy</toHost>.",
+    "logs": "To show you the page, the server technically has to process your IP address when you open it. In the access logs we store date and time, the address requested with its status code and amount of data, the page you came from, and what your browser says about itself. <b>We do not store your IP address there.</b>",
+    "purpose": "This serves to deliver the site and to keep it running securely. The legal basis is our legitimate interest under Art. 6 (1) (f) GDPR. The logs are limited to at most {logLimit}; once that is reached, the oldest entries are overwritten."
+  },
+  "email": {
+    "title": "Contact by email",
+    "text": "If you write to us, we process your address and your message in order to answer you. The legal basis is Art. 6 (1) (b) GDPR if a contract is concerned, otherwise point (f). We delete the message once the matter is settled and no duty to retain it applies."
+  },
+  "links": {
+    "title": "Links to other sites",
+    "text": "On some pages we link to other websites, such as the sources of the comparison. Only when you click a link does your browser connect to the other site; its privacy policy then applies."
+  },
+  "rights": {
+    "title": "Your rights",
+    "text": "You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). Simply write to <mail></mail>.",
+    "complaint": "You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example with the one responsible for us, the Bavarian State Office for Data Protection Supervision, <toAuthority>lda.bayern.de</toAuthority>."
+  }
+}

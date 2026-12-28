@@ -1,0 +1,46 @@
+{
+  "home": {
+    "title": "cadler – parametrisches Code-CAD für den 3D-Druck",
+    "description": "Quelloffenes CAD, in dem jedes Teil lesbarer Code ist und jeder Mausklick ihn schreibt. Exakte Geometrie, Maße als Regler, Export als 3MF, STL und STEP."
+  },
+  "gettingStarted": {
+    "title": "Erste Schritte: dein erstes Teil in cadler",
+    "description": "So fängst du mit cadler an: ein Beispiel öffnen, an den Reglern ziehen, ein eigenes Teil bauen und an den Slicer schicken. Mit der Maus oder als Code."
+  },
+  "examples": {
+    "title": "CAD-Beispiele: Teile aus wenigen Zeilen Code",
+    "description": "Gedrehte Vase, Stifthalter, M8-Schraube, Feder, Namensschild und Dose mit Deckel: sechs Teile mit ihrem ganzen Code und Ideen zum Umbauen."
+  },
+  "printing": {
+    "title": "CAD für den 3D-Druck: vom Teil direkt in den Slicer",
+    "description": "Dein Teil geht als 3MF direkt an Bambu Studio, OrcaSlicer, PrusaSlicer oder Cura, mit Farben und Namen. Dazu Gewinde, die ohne Stützen drucken."
+  },
+  "ai": {
+    "title": "CAD mit KI: deine KI baut in cadler mit",
+    "description": "Claude, ChatGPT, Gemini und andere bauen über MCP Teile in cadler. Sie schreiben denselben Code wie du, und ein Schritt zurück nimmt alles wieder weg."
+  },
+  "openscad": {
+    "title": "OpenSCAD-Alternative mit exakter Geometrie und STEP",
+    "description": "cadler und OpenSCAD im ehrlichen Vergleich: Beide bauen Teile aus Code. cadler rechnet exakt und liest und schreibt STEP, OpenSCAD ist viel reifer."
+  },
+  "changelog": {
+    "title": "Changelog: was es in cadler Neues gibt",
+    "description": "Die Highlights aus cadler, Tag für Tag: Gewinde, STEP laden, Konfigurator, Farben, Slicer und mehr."
+  },
+  "changelogPage": {
+    "title": "Changelog, Seite {page}",
+    "description": "Ältere Highlights aus cadler, Seite {page} von {count}."
+  },
+  "example": {
+    "title": "{title}: CAD-Beispiel mit Code",
+    "description": "{summary} Der ganze Code des Beispiels aus cadler, erklärt und mit Ideen zum Umbauen."
+  },
+  "legalNotice": {
+    "title": "Impressum",
+    "description": "Anbieter der cadler-Website: Florian Uhlrich, Flowcreate, Bachhagel."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "description": "Welche Daten beim Besuch der cadler-Website verarbeitet werden: keine Cookies, kein Tracking, nur was der Server zum Ausliefern braucht."
+  }
+}

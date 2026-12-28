@@ -1,0 +1,8 @@
+{
+  "caption": "Zeit vom Ändern einer Zahl bis zum fertigen Bild",
+  "part": "Teil",
+  "change": "Was sich ändert",
+  "line": "Maßlinie",
+  "time": "Zeit",
+  "note": "Vom Ändern der Zahl bis zum fertigen Bild, jeweils der Median aus 3 bis 9 Läufen. Gemessen am <date></date> mit der Desktop-App (Commit <commits></commits>) auf {machine}. Auf einem anderen Rechner sind die Zeiten andere."
+}

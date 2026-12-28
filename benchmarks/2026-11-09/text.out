@@ -1,0 +1,12 @@
+change | exact | quick | follow | cold | print | KB exact/quick | preview
+name-sign {"Font":"Script"} Lena → Florian | 764 | 14 | 781 | 783 | 72 | 217/131 | quick
+name-sign {"Font":"Script"} Florian → Maximilian | 304 | 17 | 304 | 341 | 96 | 336/194 | quick
+name-sign {"Font":"Sans Bold"} Lena → Florian | 210 | 11 | 256 | 239 | 36 | 107/75 | quick
+name-sign {"Font":"Sans Bold"} Florian → Maximilian | 404 | 13 | 407 | 439 | 61 | 172/99 | quick
+name-sign {"Font":"Stencil"} Lena → Florian | 254 | 11 | 259 | 277 | 37 | 108/78 | quick
+name-sign {"Font":"Stencil"} Florian → Maximilian | 394 | 13 | 390 | 421 | 52 | 159/101 | quick
+keychain {} Lena → Florian | 268 | 10 | 269 | 276 | 32 | 121/63 | quick
+keychain {} Florian → Maximilian | 457 | 12 | 451 | 466 | 48 | 187/95 | quick
+name-cup {} Anna → Florian | 42 | 31 | 41 | 110 | 78 | 974/277 | quick
+name-cup {} Florian → Maximilian | 44 | 31 | 41 | 108 | 84 | 1077/324 | quick
+name-money-box {} Lena → Florian | 1958 | 97 | 2000 | 1978 | 1012 | 806/1834 | quick

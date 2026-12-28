@@ -1,0 +1,469 @@
+/*
+ * The stage of the home page. Live, it is a window-high picture that stays
+ * while the page scrolls past, with the texts of the scenes beside it (below it
+ * in high windows). Without `data-live` on <html> the same scenes are pictures
+ * below each other. The way and its scenes are in way.ts.
+ */
+
+.stage {
+  --column: clamp(340px, 33vw, 560px);
+  position: relative;
+  /* The masthead lies on the stage. */
+  margin-top: calc(var(--masthead) * -1);
+
+  h1,
+  h2 {
+    font-family: var(--font-lettering);
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(2.75rem, min(6.6vw, 11.6vh), 7rem);
+    line-height: 0.94;
+    letter-spacing: -0.022em;
+    max-width: 10.4em;
+    margin-left: -0.03em;
+  }
+  h2 {
+    font-size: clamp(2.25rem, min(4vw, 7vh), 4rem);
+    line-height: 1;
+    letter-spacing: -0.018em;
+  }
+  p {
+    max-width: 40ch;
+  }
+  .lead {
+    font-size: clamp(1.0625rem, 2.1vh, 1.4375rem);
+    line-height: 1.48;
+    max-width: 44ch;
+  }
+  .fine {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    font-weight: 500;
+  }
+
+  table {
+    width: 100%;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+  th,
+  td {
+    padding: 9px 20px 9px 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    padding-top: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  th,
+  td:first-child {
+    font: 600 1.125rem / 1.4 var(--font-lettering);
+  }
+}
+
+/* What points at the part, drawn over the picture */
+.stage .marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+  }
+  .halo {
+    stroke: var(--paper);
+    stroke-width: 4.5;
+    opacity: 0.7;
+  }
+  circle {
+    fill: var(--ink);
+  }
+  .ring {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+  .plate {
+    fill: var(--paper);
+  }
+  text {
+    font: 600 19px var(--font-lettering);
+    fill: var(--ink);
+  }
+  .ring + text {
+    text-anchor: middle;
+  }
+}
+
+/* The parameter of the part: a line of its code, and a slider that looks like the size it sets */
+.stage .size {
+  display: grid;
+  gap: 4px;
+  width: min(300px, 100%);
+  font: 0.9375rem / 1.5 var(--font-mono);
+
+  b {
+    font-weight: 700;
+    color: var(--link);
+  }
+  span {
+    font: 1rem / 1.45 var(--font-sans);
+    color: var(--ink-2);
+  }
+  input {
+    --line: linear-gradient(var(--ink), var(--ink));
+    appearance: none;
+    width: 100%;
+    height: 30px;
+    margin: 0;
+    cursor: pointer;
+    background:
+      var(--line) 0 50% / 100% 1.5px no-repeat,
+      var(--line) 0 50% / 1.5px 13px no-repeat,
+      var(--line) 100% 50% / 1.5px 13px no-repeat;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  input::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  input:is(:hover, :active)::-webkit-slider-thumb {
+    background: var(--ink);
+  }
+  input:is(:hover, :active)::-moz-range-thumb {
+    background: var(--ink);
+  }
+}
+
+/* The code beside the part that it makes */
+.stage .run {
+  overflow: hidden;
+  font: 0.78rem / 1.72 var(--font-mono);
+
+  ol {
+    position: relative;
+    counter-reset: line;
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  li {
+    position: relative;
+    min-height: 1.72em;
+    padding-left: 56px;
+    text-indent: -16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #98979a;
+    transition: color 0.2s;
+  }
+  li::before {
+    counter-increment: line;
+    content: counter(line);
+    position: absolute;
+    left: 0;
+    width: 24px;
+    text-indent: 0;
+    text-align: right;
+  }
+  li.done {
+    color: var(--ink);
+  }
+  li.now {
+    color: var(--link);
+    background: #29292d;
+  }
+  b {
+    font-weight: 700;
+  }
+  /* A colour of the code, as a small field before it */
+  i {
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-right: 5px;
+    border: 1px solid #77777c;
+    vertical-align: -0.1em;
+  }
+}
+
+/* --- Live: the picture stays, the texts change ------------------------------------- */
+
+[data-live] .stage {
+  height: calc((var(--way) + 1) * 100vh);
+
+  .still {
+    display: none;
+  }
+  .target {
+    position: absolute;
+    top: calc(var(--at) * 100vh);
+  }
+  .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 540px;
+    overflow: clip;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s;
+    touch-action: pan-y;
+  }
+  canvas.ready {
+    opacity: 1;
+  }
+
+  /* The texts stand on a panel of their own, as the code does in cadler. */
+  .panel {
+    --away: 1;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--side) + var(--column) + 40px);
+    background: var(--paper);
+    border-right: 1px solid var(--rule);
+    transform: translateX(calc(var(--away) * -101%));
+    will-change: transform;
+  }
+  .say {
+    position: absolute;
+    left: var(--side);
+    top: 0;
+    bottom: 0;
+    width: var(--column);
+    display: grid;
+    align-content: center;
+    gap: 22px;
+    padding-block: var(--masthead) 40px;
+    pointer-events: none;
+    will-change: opacity, transform;
+  }
+  .say > * {
+    pointer-events: auto;
+  }
+  .say.off {
+    visibility: hidden;
+  }
+
+  /* The opening lies on the picture itself: only its links and the slider can be hit. */
+  .hero {
+    right: var(--side);
+    width: auto;
+    align-content: start;
+    gap: clamp(18px, 2.8vh, 34px);
+    padding-top: max(96px, 13.5vh);
+  }
+  .hero > * {
+    pointer-events: none;
+  }
+  .hero :is(a, .size) {
+    pointer-events: auto;
+  }
+  .size {
+    position: absolute;
+    right: 0;
+    top: max(102px, 14.6vh);
+  }
+  .run {
+    height: round(down, min(calc(1.72em * 30), calc(100svh - 400px)), 1.72em);
+    min-height: calc(1.72em * 9);
+  }
+}
+
+@media (max-width: 900px) {
+  [data-live] .stage .size {
+    position: static;
+  }
+}
+
+/* High windows: the picture above, the texts below */
+@media (max-aspect-ratio: 95 / 100) {
+  .stage {
+    h1 {
+      font-size: clamp(2.5rem, min(11.4vw, 7.6svh), 6rem);
+    }
+    h2 {
+      font-size: clamp(1.875rem, 7vw, 3.25rem);
+    }
+    p {
+      max-width: 56ch;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+    .lead {
+      font-size: clamp(1.0625rem, 2.4vw, 1.375rem);
+      max-width: 48ch;
+    }
+  }
+  [data-live] .stage {
+    .panel {
+      inset: auto 0 0;
+      width: auto;
+      height: calc(47svh + 24px);
+      border: 0;
+      border-top: 1px solid var(--rule);
+      transform: translateY(calc(var(--away) * 101%));
+    }
+    .say {
+      right: var(--side);
+      top: auto;
+      width: auto;
+      height: 47svh;
+      align-content: start;
+      gap: 14px;
+      padding-block: 0 22px;
+    }
+    .hero {
+      top: 0;
+      bottom: auto;
+      height: auto;
+      gap: 18px;
+      padding-top: calc(var(--masthead) + 8px);
+    }
+    .size {
+      position: static;
+    }
+    .run {
+      height: round(down, calc(47svh - 176px), 1.72em);
+      min-height: calc(1.72em * 5);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    .fine {
+      font-size: 0.9375rem;
+    }
+    th,
+    td {
+      padding-block: 6px;
+      font-size: 1rem;
+    }
+    td code {
+      font-size: 0.8125rem;
+    }
+    .run {
+      font-size: 0.75rem;
+    }
+    .marks text {
+      font-size: 16px;
+    }
+  }
+}
+
+/* --- Without 3D: every scene as a picture below its text ---------------------------- */
+
+:root:not([data-live]) .stage {
+  display: grid;
+  gap: 88px;
+  padding: calc(var(--masthead) + 32px) var(--side) 72px;
+
+  .pin {
+    display: contents;
+  }
+  .say {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+  .still {
+    width: auto;
+    max-width: min(100%, 1100px);
+    height: auto;
+  }
+  :is(.panel, .marks, .size) {
+    display: none;
+  }
+  /* Each target lies in the row of its section. */
+  .target {
+    grid-area: var(--row) / 1;
+    align-self: start;
+    margin-top: -24px;
+  }
+  .hero {
+    grid-area: 1 / 1;
+  }
+  [data-scene="1"] {
+    grid-area: 2 / 1;
+  }
+  [data-scene="3"] {
+    grid-area: 3 / 1;
+  }
+  [data-scene="4"] {
+    grid-area: 4 / 1;
+  }
+  [data-scene="5"] {
+    grid-area: 5 / 1;
+  }
+}
+
+/* Beside each other in wide windows; the pictures run to the edge of the window, as the paper on them does. */
+@media (min-width: 1000px) {
+  :root:not([data-live]) .stage {
+    .say {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-rows: repeat(3, auto) 1fr;
+      column-gap: 48px;
+    }
+    .say > * {
+      grid-column: 1;
+    }
+    .still {
+      grid-area: 1 / 2 / -1 / 3;
+      justify-self: end;
+      max-width: calc(100% + var(--side));
+      margin-right: calc(var(--side) * -1);
+    }
+    [data-scene="5"] .still {
+      justify-self: center;
+      max-width: 100%;
+      margin-right: 0;
+    }
+    .hero {
+      isolation: isolate;
+      grid-template-rows: none;
+    }
+    .hero > * {
+      grid-column: 1 / -1;
+    }
+    .hero .still {
+      grid-area: auto / 1 / auto / -1;
+      z-index: -1;
+      margin-top: -150px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .run ol {
+    transition: none;
+  }
+}

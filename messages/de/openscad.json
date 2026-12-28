@@ -1,0 +1,76 @@
+{
+  "stamp": "Ein ehrlicher Vergleich",
+  "title": "cadler als Alternative zu OpenSCAD",
+  "lead": "Wenn du OpenSCAD magst, kennst du die Idee schon: Ein Teil ist Code, und Maße sind Variablen. cadler geht denselben Weg, rechnet aber mit exakter Geometrie und schreibt auch die Arbeit mit der Maus als Code. Dafür ist OpenSCAD deutlich reifer.",
+  "code": {
+    "title": "Dasselbe Teil, zweimal",
+    "text": "Eine Platte mit vier Löchern und einer Breite am Regler. In OpenSCAD setzt du Körper zusammen und rechnest aus, wo sie liegen. In cadler zeichnest du auf Flächen, die einen Namen haben: Wird die Platte dicker, liegt <code>plate.top</code> eben höher, und die Löcher gehen immer noch durch.",
+    "caption": "In OpenSCAD ziehst du Zylinder von einem Quader ab, in cadler zeichnest du Kreise auf die Oberseite und schneidest sie durch."
+  },
+  "same": {
+    "title": "Was gleich ist",
+    "code": {
+      "title": "Teil aus Code",
+      "text": "Ändert sich eine Zahl, rechnet sich das Teil neu. Schleifen und Funktionen gibt es in beiden."
+    },
+    "sliders": {
+      "title": "Parameter als Regler",
+      "text": "OpenSCAD hat den Customizer, in cadler wird aus <code>param()</code> ein Regler, eine Auswahl oder ein Textfeld."
+    },
+    "local": {
+      "title": "Auf deinem Rechner",
+      "text": "Beide laufen ohne Konto und ohne Cloud."
+    }
+  },
+  "different": {
+    "title": "Was cadler anders macht",
+    "exact": {
+      "title": "Exakte Geometrie",
+      "text": "cadler rechnet mit exakten Flächen statt mit Dreiecken. Ein Loch ist rund, ganz ohne <code>$fn</code>, und Kanten zu runden oder zu fasen ist ein eigener Befehl."
+    },
+    "step": {
+      "title": "STEP",
+      "text": "Das exakte Teil geht als STEP an andere CAD-Programme, und fremde STEP-Dateien kannst du laden und darum herum bauen. OpenSCAD exportiert Netze."
+    },
+    "mouse": {
+      "title": "Maus und Code",
+      "text": "Was du in der 3D-Ansicht machst, steht danach als Zeile im Code. In OpenSCAD zeigt die Ansicht nur das Ergebnis."
+    },
+    "sketches": {
+      "title": "Skizzen mit Regeln",
+      "text": "Zwei Linien parallel, ein Kreis 20 mm vom Rand: Das sagst du der Skizze, statt es auszurechnen."
+    },
+    "javascript": {
+      "title": "JavaScript oder TypeScript",
+      "text": "Statt einer eigenen Sprache schreibst du JavaScript oder TypeScript mit cadlers Befehlen. Der Editor kennt sie und erklärt sie."
+    }
+  },
+  "ahead": {
+    "title": "Wo OpenSCAD vorne liegt",
+    "maturity": {
+      "title": "Reife",
+      "text": "OpenSCAD ist seit vielen Jahren im Einsatz und sehr ausgereift. cadler ist noch weit vor Version 1."
+    },
+    "download": {
+      "title": "Zum Herunterladen",
+      "text": "OpenSCAD gibt es fertig für Windows, macOS und Linux. cadler musst du bisher selbst bauen."
+    },
+    "spread": {
+      "title": "Verbreitung",
+      "text": "Auf Thingiverse und MakerWorld laufen Customizer mit OpenSCAD. Viele fertige Modelle zum Anpassen sind deshalb OpenSCAD-Dateien."
+    },
+    "note": "OpenSCAD-Dateien und STL-Netze liest cadler nicht. Ein Teil von dort baust du neu, dafür ist es danach exakt."
+  },
+  "table": {
+    "title": "Auf einen Blick",
+    "caption": "Aus dem Vergleich auf der Startseite: cadler in Version {version}, OpenSCAD nach dem Stand seiner Dokumentation vom {date}. cadler liegt in {better} Punkten vorne, OpenSCAD in {worse}.",
+    "feature": "Merkmal"
+  },
+  "next": {
+    "comparisonTitle": "Vergleich mit weiteren Programmen",
+    "comparison": "Zoo Design Studio, CadQuery, replicad und OpenSCAD.",
+    "examplesTitle": "Beispiele ansehen",
+    "examples": "Wie Teile in cadler aussehen.",
+    "gettingStarted": "Vom Startbildschirm bis zum Export."
+  }
+}

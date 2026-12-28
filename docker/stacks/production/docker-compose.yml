@@ -1,0 +1,56 @@
+# The cadler website as a Docker stack.
+#
+#   IMAGE=ghcr.io/abstractflo/cadler-website RELEASE_VERSION=v1.0.0 \
+#   SITE_DOMAIN=cadler.de ALIAS_DOMAIN=cadler.app docker stack deploy \
+#     --compose-file docker/stacks/production/docker-compose.yml \
+#     cadler-landingpage --with-registry-auth --prune
+#
+# No published ports: a reverse proxy (Traefik) does TLS and routes SITE_DOMAIN
+# here over the external network "proxy". www redirects to the bare domain, and
+# ALIAS_DOMAIN (with www) redirects to SITE_DOMAIN with the same path, so every
+# page has one URL.
+
+services:
+  web:
+    image: ${IMAGE}:${RELEASE_VERSION}
+    environment:
+      TZ: Europe/Berlin
+    networks:
+      - proxy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    deploy:
+      replicas: 1
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+      resources:
+        limits:
+          memory: 64M
+      labels:
+        traefik.enable: "true"
+        traefik.http.routers.cadler.rule: Host(`${SITE_DOMAIN}`) || Host(`www.${SITE_DOMAIN}`)
+        traefik.http.routers.cadler.entrypoints: websecure
+        traefik.http.routers.cadler.tls.certresolver: le
+        traefik.http.routers.cadler.middlewares: cadler-www
+        traefik.http.middlewares.cadler-www.redirectregex.regex: ^https://www\.(.+)
+        traefik.http.middlewares.cadler-www.redirectregex.replacement: https://$${1}
+        traefik.http.middlewares.cadler-www.redirectregex.permanent: "true"
+        traefik.http.services.cadler.loadbalancer.server.port: "80"
+        # The second domain: own certificate, every request 301 to SITE_DOMAIN, same path
+        traefik.http.routers.cadler-alias.rule: Host(`${ALIAS_DOMAIN}`) || Host(`www.${ALIAS_DOMAIN}`)
+        traefik.http.routers.cadler-alias.entrypoints: websecure
+        traefik.http.routers.cadler-alias.tls.certresolver: le
+        traefik.http.routers.cadler-alias.middlewares: cadler-alias
+        traefik.http.routers.cadler-alias.service: cadler
+        traefik.http.middlewares.cadler-alias.redirectregex.regex: ^https://[^/]+(.*)
+        traefik.http.middlewares.cadler-alias.redirectregex.replacement: https://${SITE_DOMAIN}$${1}
+        traefik.http.middlewares.cadler-alias.redirectregex.permanent: "true"
+
+networks:
+  proxy:
+    external: true

@@ -1,0 +1,78 @@
+{
+  "stamp": "In five steps",
+  "title": "Your first part in cadler",
+  "lead": "Begin with an example and pull its sliders. Then build something of your own, with the mouse or as code. Both change the same text, so you can switch at any time.",
+  "steps": {
+    "title": "The steps",
+    "build": {
+      "title": "Build cadler",
+      "text": "There are no installers yet. You need Node.js 24, pnpm, Rust and a C++17 compiler, and Emscripten as well for the browser version. The repository is not public yet. As soon as it is, the link will be <toGetStarted>on the home page</toGetStarted>."
+    },
+    "setUp": {
+      "title": "Set it up",
+      "text": "On the first start, cadler asks in four steps how it should look and move. You try everything on an example right away. Or you skip it and change it later in the settings."
+    },
+    "open": {
+      "title": "Open an example",
+      "text": "There are <toExamples>six examples</toExamples> on the start screen. Take the box with a lid and pull Width, Depth or Height under “Parameters”. The part is computed again, and the number in the code changes with it."
+    },
+    "own": {
+      "title": "Begin a part of your own",
+      "text": "With the mouse: start a sketch, draw a rectangle, extrude it, click edges and round them. The code writes itself meanwhile. Or you type it, as in the example below."
+    },
+    "print": {
+      "title": "Print it",
+      "text": "On the desktop, <kbd>Ctrl</kbd>+<kbd>E</kbd> sends the part to your slicer. As a file there are 3MF, STL and, for other CAD programs, STEP. <toPrinting>More on 3D printing</toPrinting>"
+    }
+  },
+  "lessons": {
+    "title": "A part in nine lines",
+    "intro": "A plate to screw on. Type the three pieces into the code one after the other, and the part grows beside it.",
+    "file": "plate.cdlr",
+    "widthLabel": "Width",
+    "plate": {
+      "title": "A plate",
+      "text": "Draw on the ground and pull the drawing up by 6 mm. The width is a parameter, so it gets a slider."
+    },
+    "holes": {
+      "title": "Four holes",
+      "text": "<code>plate.top</code> is the top. A point goes on it, repeated two by two, and at each point a hole for an M4 with a countersunk head. As the spacing is worked out from <code>width</code>, the holes stay in the corners."
+    },
+    "corners": {
+      "title": "Round corners",
+      "text": "You name an edge by the two faces that it lies between. Click it instead, and cadler writes the line for you."
+    },
+    "after": "Now pull the width: plate, holes and rounds go along. If something ever does not work, cadler says in which line and why."
+  },
+  "faq": {
+    "title": "Common questions",
+    "programming": {
+      "question": "Do I have to know how to program?",
+      "answer": "No. You can draw, pull and round with the mouse, and cadler writes the code for it. It is there when you need it, for a loop or a calculation for example."
+    },
+    "ai": {
+      "question": "Do I need an AI?",
+      "answer": "No. If you like, your AI builds along by MCP, Claude for example. cadler has none of its own, and you reach every function without one."
+    },
+    "account": {
+      "question": "Do I need an account or a cloud?",
+      "answer": "No. cadler runs on your computer, and your parts are files that stay with you."
+    },
+    "browser": {
+      "question": "How do the desktop and the browser differ?",
+      "answer": "You can build in both. Only on the desktop does the part go straight into the slicer, and only there can an AI build along."
+    },
+    "licence": {
+      "question": "Which licence does cadler have?",
+      "answer": "MIT or Apache 2.0, whichever you prefer. Name, logo and app icon have a licence of their own."
+    }
+  },
+  "next": {
+    "examplesTitle": "See the examples",
+    "examples": "Pick a place to start from.",
+    "aiTitle": "Work with your AI",
+    "ai": "If you would like some help.",
+    "openscadTitle": "Coming from OpenSCAD",
+    "openscad": "What is the same and what is different."
+  }
+}
