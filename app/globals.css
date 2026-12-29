@@ -3,8 +3,8 @@
 /*
  * Design tokens of the drawing sheet (design/draft-e.html). There is one theme,
  * the dark one of cadler. The interface stays neutral: colour comes only from
- * the part on the stage, the logo, the pictures of the app and code, which has
- * the colours of cadler's editor.
+ * the logo, the pictures of the app and code, which has the colours of cadler's
+ * editor.
  * @theme maps the tokens to Tailwind utilities (bg-paper, text-ink-2,
  * font-lettering ...). Build new pages from these, not from hex values.
  */
@@ -36,7 +36,7 @@
   --masthead: 84px;
   /* The masthead while it floats over the page */
   --bar: 64px;
-  /* Space at the sides of what lies outside the frame: masthead and stage */
+  /* Space at the sides of the masthead, which lies outside the frame */
   --side: max(clamp(20px, 4.4vw, 72px), calc((100vw - 1760px) / 2));
 
   color-scheme: dark;
@@ -153,8 +153,7 @@
 
   /*
    * It takes no part in the frame and stays at the top of the window, a little
-   * lower than at the top of the page. On the home page it lies on the stage,
-   * scrolls away with it and comes back below (components/floating.tsx).
+   * lower than at the top of the page (components/floating.tsx).
    */
   .masthead {
     position: sticky;
@@ -166,11 +165,10 @@
     height: var(--masthead);
     padding-inline: var(--side);
     border-bottom: 1px solid transparent;
+    background: var(--paper);
     transition:
-      top 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
       height 0.2s,
       margin-bottom 0.2s,
-      background-color 0.2s,
       border-color 0.2s;
 
     :is(nav a, .language) {
@@ -187,19 +185,11 @@
     height: var(--bar);
     /* The page below keeps its place. */
     margin-bottom: calc(var(--masthead) - var(--bar));
-    background: var(--paper);
     border-color: var(--rule);
-  }
-  body:not(:has(.stage)) .masthead {
-    background: var(--paper);
   }
   /* Its margins stay its own and do not merge with that of the masthead. */
   .masthead + main {
     display: flow-root;
-  }
-  /* Whoever is in it, by keyboard or in its menu, keeps it. */
-  body:has(.stage) .masthead:not(.floating, :has(:focus-visible, .menu[open])) {
-    top: calc(var(--masthead) * -1);
   }
   .masthead > nav {
     margin-left: auto;
@@ -389,6 +379,46 @@
     column-gap: var(--gutter);
     padding: 56px var(--inset) 72px;
   }
+  /* The opening of the home page: title and lead side by side, cadler itself below them */
+  .home-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 44px var(--gutter);
+    padding: 52px var(--inset) 72px;
+
+    h1 {
+      max-width: 14em;
+      font: 600 var(--text-title) / 0.98 var(--font-lettering);
+      letter-spacing: -0.018em;
+    }
+    .lead {
+      display: grid;
+      justify-items: start;
+      gap: 22px;
+      font-size: var(--text-m);
+    }
+    figure {
+      grid-column: 1 / -1;
+    }
+    .shot {
+      display: block;
+    }
+  }
+  @media (max-width: 1000px) {
+    .home-opening {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 26px;
+      padding-block: 36px 52px;
+
+      .lead {
+        max-width: 58ch;
+      }
+      figure {
+        margin-top: 10px;
+      }
+    }
+  }
   .stamp {
     padding-top: 10px;
     font: 500 1rem/1.5 var(--font-lettering);
@@ -476,7 +506,7 @@
       height: 0.92em;
     }
     .law {
-      grid-column: span 2;
+      grid-column: span 3;
     }
   }
 
@@ -508,6 +538,10 @@
       grid-column: 1 / -1;
       grid-row: auto;
       gap: 10px;
+    }
+    /* No cell stays empty in two columns. */
+    .title-block :is(.date, .law) {
+      grid-column: 1 / -1;
     }
   }
   @media (max-width: 600px) {

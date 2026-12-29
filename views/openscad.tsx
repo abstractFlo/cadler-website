@@ -1,9 +1,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Breadcrumbs, CodeBlock, NextSteps } from "@/components/page-parts";
 import { Lead, Opening, Part, Sheet, Terms } from "@/components/sheet";
-import { comparisonDate, comparisonRows, inLanguage } from "@/lib/comparison";
+import { comparisonDate, comparisonRows, comparisonVersion, inLanguage } from "@/lib/comparison";
 import { formatDate } from "@/lib/format";
-import { release } from "@/lib/release";
 import { rich } from "@/lib/rich";
 
 /** cadler (column 0) and OpenSCAD (column 2) from the comparison table. */
@@ -100,7 +99,7 @@ export function OpenScadView() {
           <table className="sheet-table">
             <caption>
               {t("table.caption", {
-                version: release.version,
+                version: comparisonVersion,
                 date: formatDate(locale, comparisonDate),
                 better: better.length,
                 worse: worse.length,

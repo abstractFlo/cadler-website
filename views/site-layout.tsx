@@ -6,7 +6,6 @@ import { LogoSprite } from "@/components/logo";
 import { Masthead } from "@/components/masthead";
 import { TitleBlock } from "@/components/title-block";
 import type { Locale } from "@/i18n/routing";
-import { liveScript } from "@/lib/live";
 import "@/app/globals.css";
 
 /** The page around every page, from <html> on. Both languages have it as their root layout. */
@@ -14,10 +13,8 @@ export function SiteLayout({ locale, children }: { locale: Locale; children: Rea
   setRequestLocale(locale);
   const t = useTranslations("common");
   return (
-    // The script marks browsers with 3D before React hydrates, hence the warning off.
-    <html lang={locale} className={fontVariables} suppressHydrationWarning>
+    <html lang={locale} className={fontVariables}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: liveScript }} />
         <LogoSprite />
         <a
           href="#content"

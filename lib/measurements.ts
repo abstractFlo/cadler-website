@@ -3,7 +3,7 @@ import parts from "@/content/measurements.json";
 
 /**
  * How long cadler takes until a changed part is on the screen again. Copied by
- * `pnpm sync:cadler` from comparison/values.json in the cadler repo: the
+ * `pnpm sync:cadler` from checks/comparison/values.json in the cadler repo: the
  * desktop app on Windows, up to the finished picture, median of 3 to 9 runs.
  */
 export const measuredParts = parts;

@@ -25,8 +25,8 @@ export async function renderOgImage(locale: Locale) {
   const t = await getTranslations({ locale, namespace: "socialCard" });
   const [barlow, part] = await Promise.all([
     file("node_modules/@fontsource/barlow-semi-condensed/files/barlow-semi-condensed-latin-600-normal.woff"),
-    // The first picture of the stage (public/stage/<locale>/still-0.webp) as PNG: Satori does not read WebP.
-    file(`lib/og-part-${locale}.png`),
+    // cadler with a part and its code, from `pnpm sync:cadler`. As PNG: Satori does not read WebP.
+    file("lib/og-part.png"),
   ]);
   const picture = `data:image/png;base64,${part.toString("base64")}`;
   const logo = `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString("base64")}`;
@@ -47,7 +47,7 @@ export async function renderOgImage(locale: Locale) {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
-        <img src={picture} width={860} height={383} alt="" style={{ position: "absolute", right: 0, bottom: 0 }} />
+        <img src={picture} width={716} height={428} alt="" style={{ position: "absolute", right: -36, bottom: -132, border: "2px solid #3d3d42" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori, not the browser */}
