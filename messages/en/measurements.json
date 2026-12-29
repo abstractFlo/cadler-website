@@ -4,5 +4,5 @@
   "change": "What changes",
   "line": "Dimension line",
   "time": "Time",
-  "note": "From changing the number to the finished picture, each the median of 3 to 9 runs. Measured on <date></date> with the desktop app (commit <commits></commits>) on {machine}. On another computer the times will differ."
+  "note": "Each time is the median of 3 to 9 runs. Measured on <date></date> with the desktop app (commit <commits></commits>) on {machine}. On another computer the times will differ."
 }

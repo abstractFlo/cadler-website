@@ -26,7 +26,7 @@
     "title": "Why cadler",
     "oneText": {
       "title": "One text for both",
-      "text": "Every click changes the code. You can undo each one, and the 3D view always shows what the text says."
+      "text": "Every click changes the code. You can undo steps one at a time, and the 3D view always shows the current state."
     },
     "readable": {
       "title": "Faces have names",
@@ -107,7 +107,7 @@
   },
   "measurements": {
     "title": "Measurements",
-    "text": "What is measured is the time from a changed number to the new picture. The test parts are demanding on purpose."
+    "text": "We measured the time from a changed number to the new picture. The test parts are demanding on purpose."
   },
   "comparison": {
     "title": "How it compares",
