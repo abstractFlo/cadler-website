@@ -114,7 +114,7 @@ export const comparisonRows: { label: Text; cells: [Cell, Cell, Cell, Cell, Cell
   {
     label: { de: "Quellcode", en: "Source code" },
     cells: [
-      [{ de: "MIT oder Apache 2.0, Repository folgt", en: "MIT or Apache 2.0, repo not public yet" }, "partial"],
+      [{ de: "MIT oder Apache 2.0, Repository folgt", en: "MIT or Apache 2.0, repository not public yet" }, "partial"],
       [{ de: "Kern geschlossen", en: "closed-source kernel" }, "partial"],
       ["GPL", "good"],
       ["Apache 2.0", "good"],
