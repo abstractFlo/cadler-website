@@ -10,7 +10,7 @@
   "webApp": {
     "name": "Web app",
     "open": "Open the web app",
-    "note": "Right in the browser, nothing to install."
+    "note": "Runs in your browser, nothing to install."
   },
   "sections": {
     "code": "The part",
@@ -47,10 +47,10 @@
     "orientationValue": "Z up",
     "sheet": "Sheet",
     "kernel": "Kernel",
-    "licence": "Licence",
+    "licence": "License",
     "licenceValue": "MIT or Apache 2.0",
     "source": "Source code",
-    "sourceValue": "Repository to follow",
+    "sourceValue": "Not public yet",
     "legal": "Legal",
     "and": "and",
     "language": "Language",

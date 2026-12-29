@@ -7,7 +7,7 @@ as a static site.
 Every page is a drawing sheet: a frame with fields, parts with their titles in
 a margin column, and a title block as the footer. The home page opens with a
 part in cadler, beside its code. There is one theme, cadler's own dark
-one, and the interface is neutral on purpose: colour comes only from the logo,
+one, and the interface is neutral on purpose: color comes only from the logo,
 the pictures of the app and code, which looks as in cadler's editor
 (`components/code.tsx`).
 
@@ -85,7 +85,7 @@ page in the other language and keeps the section.
   and the language link follow from that.
 - **Client components** get their words as props, so the messages are not sent to visitors.
 - **Section ids** (`#comparison`) are English and the same in both languages.
-- English is British (licence, colour) and names buttons as cadler's English interface does.
+- English is American (license, color). Buttons are named as in cadler's English interface.
 
 ## Masthead and links within a page
 
