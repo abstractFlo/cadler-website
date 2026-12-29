@@ -1,7 +1,6 @@
 /**
  * The highlights of cadler v2, for /changelog: only what people notice, written
- * by hand from the `feat` commits of its git log, up to the commit in
- * content/release.json. The full changelog belongs to cadler's GitHub
+ * by hand from the `feat` commits of its git log, up to the newest day here. The full changelog belongs to cadler's GitHub
  * repository. Newest day first; the pages follow from the length of the list.
  */
 import type { Route } from "@/i18n/navigation";

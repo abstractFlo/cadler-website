@@ -1,30 +1,57 @@
 {
+  "opening": {
+    "title": "Parts, written as code.",
+    "lead": "A part in cadler is a text file. You can type it yourself. If you work with the mouse, cadler writes every step into the same file. cadler was first made for 3D printing, and you can build other things with it too.",
+    "preview": "The web app is still a preview, not for production use. It does not work properly on phones.",
+    "alt": "A volume control in cadler, with a dark housing, a light lid and an orange knob, its code beside it",
+    "caption": "A volume control in cadler. Housing, lid and knob are all made from a single text."
+  },
+  "code": {
+    "title": "Every part is code",
+    "text": "The housing takes three steps: draw the outline, extrude it, hollow it out. You write JavaScript or TypeScript with cadler’s commands.",
+    "sliders": "Every value with <code>param()</code> gets a slider. Make the housing wider, and everything built on it follows.",
+    "label": "The housing of the volume control",
+    "exploded": {
+      "title": "Exploded view",
+      "text": "Housing, lid and knob are bodies of their own. In the 3MF, each keeps its name and colours.",
+      "alt": "Housing, lid and knob of the volume control drawn apart"
+    },
+    "section": {
+      "title": "Section view",
+      "text": "You cut at a plane, a face or an edge. Here the cut runs through two screw holes.",
+      "alt": "The volume control cut open at the front, the cut faces in green"
+    }
+  },
   "why": {
     "title": "Why cadler",
     "oneText": {
-      "title": "Code and mouse, one part",
-      "text": "Every click changes the code, and you can undo each one. The code and the 3D view always match."
+      "title": "One text for both",
+      "text": "Every click changes the code. You can undo each one, and the 3D view always shows what the text says."
     },
     "readable": {
-      "title": "Readable",
-      "text": "Faces have names. <code>plate.top</code> is the top of the plate, even if you make the plate wider later."
+      "title": "Faces have names",
+      "text": "<code>plate.top</code> is the top. It stays that way when you make the plate wider later."
     },
     "noGuessing": {
-      "title": "Clear error messages",
-      "text": "If something can’t be built, cadler tells you which line is the problem and why."
+      "title": "Error messages",
+      "text": "cadler names the line and the reason."
     },
     "fast": {
-      "title": "Fast enough to try things",
-      "text": "Change a number, and even an enclosure with 735 faces is recomputed in about {time}."
+      "title": "Computing time",
+      "text": "You change a number. Even an enclosure with 735 faces is recomputed in about {time} in the desktop app."
+    },
+    "exact": {
+      "title": "Exact surfaces",
+      "text": "cadler works with exact surfaces. So a hole is a true cylinder, and stays one when you open the STEP file in another CAD program."
     },
     "local": {
-      "title": "Local and free",
-      "text": "No account, no cloud. Your part is a text file, and cadler is open source under MIT or Apache 2.0."
+      "title": "Your files",
+      "text": "No account. Your files stay on your computer. The code is under MIT or Apache 2.0, the repository will follow."
     }
   },
   "codeAndMouse": {
     "title": "Code and mouse",
-    "text": "You don’t need to know how to program. cadler turns everything you do with the mouse into code. Drag until it looks about right, then type the exact value.",
+    "text": "You don’t need to program for this. cadler writes down what you do with the mouse. I usually drag until it’s roughly right. Then I type the exact value into the code.",
     "film": {
       "label": "Film: a rectangle is drawn with the mouse and pulled up, a round knob is put on it and the edges are rounded, while the code writes itself beside it",
       "caption": "Drawing, extruding, rounding, all with the mouse. cadler writes the code on the right as you go.",
@@ -80,17 +107,17 @@
   },
   "measurements": {
     "title": "Measurements",
-    "text": "Nobody wants to wait while trying things out. So we measured how long cadler takes to show a part again after a number changes, using especially demanding parts."
+    "text": "What is measured is the time from a changed number to the new picture. The test parts are demanding on purpose."
   },
   "comparison": {
     "title": "How it compares",
-    "text": "There are several CAD programs where you write parts as code. In cadler you use code and mouse on the same part, the geometry is exact, and everything runs on your computer. On the other hand, cadler is younger than the others. <toOpenscad>cadler and OpenSCAD in detail</toOpenscad>"
+    "text": "There is more than one code CAD. In cadler, code and mouse change the same part, the geometry is exact, and the computing happens on your computer. It is still young, though: version 1 is yet to come. <toOpenscad>cadler and OpenSCAD in detail</toOpenscad>"
   },
   "ai": {
     "title": "With AI",
-    "text": "Later you’ll be able to connect your own AI to cadler, Claude for example. It will build parts in the same code as you. This needs the desktop app, which isn’t available for download yet. It doesn’t work in the web app.",
+    "text": "Later you’ll be able to connect your own AI to cadler, Claude for example. It will build parts in the same code as you. This only works with the desktop app, which isn’t available for download yet.",
     "prompt": "Pen holder, 90 mm tall, hexagonal, slightly twisted",
-    "note": "Until then, you can build everything yourself, with the mouse or in code. <toAi>How it will work</toAi>"
+    "note": "Until then you build yourself, with the mouse or in code. <toAi>How it will work</toAi>"
   },
   "formats": {
     "title": "Import and export",
@@ -110,11 +137,11 @@
   },
   "origin": {
     "title": "Where it comes from",
-    "text1": "I am a software architect, not a mechanical designer. When I need a part, I do not think in lines but in dimensions: 80 mm wide, a 2 mm wall, the holes 10 mm from the edge. Classic CAD programs want me to draw that. It works, but to me it feels the wrong way round. So I built the tool that I wanted to have myself.",
-    "text2": "In cadler you write a part down the way you would explain it to someone, and every number that may change becomes a slider. As a model is an ordinary text file, I can treat it like the rest of my code: compare it, version it, change three values for a variant instead of copying the drawing.",
-    "text3": "It began with the orders in my workshop, <toFlowcreate>Flowcreate</toFlowcreate>. Today cadler is meant for everyone who would rather describe parts than draw them.",
+    "text1": "I am a software architect. I am no mechanical designer. When I need a part, the first thing in my head is dimensions: 80 mm wide, a 2 mm wall, the holes 10 mm from the edge. Classic CAD programs want me to draw that. It works, but to me it feels the wrong way round. So I built the tool that I wanted to have myself.",
+    "text2": "In cadler I write a part down the way I would explain it to someone. Every number that may change becomes a slider. As a model is an ordinary text file, I treat it like the rest of my code: I compare and version it. For a variant I change three values.",
+    "text3": "It began with the orders in my workshop, <toFlowcreate>Flowcreate</toFlowcreate>. By now it is meant for anyone who wants to describe a part by its dimensions.",
     "quote1": "“Claude writes most of cadler’s code. I take care of what comes before and after: how everything fits together, and whether a change is really right before it stays. When something is to get faster, we measure before and after.",
-    "quote2": "For me, that is the difference from vibe coding: I want to understand why something works, not just see that it works. I can judge that because of my profession. Reading code, weighing up architectures and justifying decisions is what I do every day.”",
+    "quote2": "To me this has little to do with vibe coding. I want to understand why something works. I can judge that because of my profession. Reading code, weighing up architectures and justifying decisions is what I do every day.”",
     "author": "Florian Uhlrich, software architect",
     "withClaude": "cadler is made with Claude"
   },
@@ -134,7 +161,7 @@
     },
     "chat": {
       "title": "Chat in the program",
-      "text": "cadler has no chat of its own. With the desktop app you’ll be able to connect your own AI."
+      "text": "cadler has no chat of its own. You chat in your AI program."
     },
     "strength": {
       "title": "Strength analysis",

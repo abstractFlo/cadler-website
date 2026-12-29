@@ -54,7 +54,7 @@
     }
   },
   "without": {
-    "title": "And until then?",
+    "title": "Until then",
     "text": "Until then, you can build everything yourself, with the mouse or in code. To use an AI later, you’ll need its program on your computer and, depending on the provider, an account.",
     "origin": "By the way, cadler itself is made with Claude too. There’s more about that on the <toOrigin>home page</toOrigin>."
   },

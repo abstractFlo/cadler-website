@@ -5,7 +5,6 @@ import printing from "./printing.json";
 import ai from "./ai.json";
 import openscad from "./openscad.json";
 import changelog from "./changelog.json";
-import stage from "./stage.json";
 import measurements from "./measurements.json";
 import comparison from "./comparison.json";
 import legalNotice from "./legalNotice.json";
@@ -23,7 +22,6 @@ const messages = {
   ai,
   openscad,
   changelog,
-  stage,
   measurements,
   comparison,
   legalNotice,

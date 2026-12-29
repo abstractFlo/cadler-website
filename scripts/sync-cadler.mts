@@ -2,16 +2,16 @@
  * Copies what the site shows about cadler (v2) from a cadler checkout, so the
  * site never carries hand-copied numbers:
  *
- *   content/release.json        version, commit, commit date
- *   content/measurements.json   cadler's own times from comparison/values.json
- *   public/pictures/*.webp      the pictures of cadler's readme
+ *   content/measurements.json   cadler's own times from checks/comparison/values.json
+ *   public/pictures/*.webp      the pictures of cadler's readme, some of them cut to the part
+ *   lib/og-part.png             the picture on the social cards
  *
  *   CADLER_REPO=/path/to/cadler pnpm sync:cadler
  *
  * The outputs are committed, so a build needs no cadler checkout. The film
  * public/pictures/by-mouse (.webm, and its last picture as .webp) is made from a
- * GIF of the readme by hand and is not touched here. The part on the stage of
- * the home page has a script of its own: scripts/build-stage-part.mts.
+ * GIF of the readme by hand and is not touched here. The version has a script of
+ * its own: scripts/sync-version.mts.
  *
  * Written by hand from what cadler says, so read it again after a sync:
  * lib/changelog.ts.
@@ -19,9 +19,10 @@
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import sharp, { type Region } from "sharp";
 
 const repo = resolve(process.env.CADLER_REPO ?? "../app");
-if (!existsSync(join(repo, "comparison/values.json"))) {
+if (!existsSync(join(repo, "checks/comparison/values.json"))) {
   console.error(`No cadler v2 checkout at ${repo}. Set CADLER_REPO.`);
   process.exit(1);
 }
@@ -34,22 +35,44 @@ if (git("status", "--porcelain")) {
 const readJson = (path: string) => JSON.parse(readFileSync(join(repo, path), "utf8"));
 const writeJson = (path: string, value: unknown) => writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 
-// --- Version -------------------------------------------------------------------
-
-const release = {
-  version: readJson("package.json").version as string,
-  commit: git("rev-parse", "--short", "HEAD"),
-  date: git("log", "-1", "--format=%cs"),
-};
-mkdirSync("content", { recursive: true });
-writeJson("content/release.json", release);
-
 // --- Pictures ------------------------------------------------------------------
 
-const pictures = ["theme-blueprint", "threaded-screw", "twisted-vase"];
+const readmePicture = (name: string) => join(repo, "docs/pictures", `${name}.webp`);
 mkdirSync("public/pictures", { recursive: true });
-for (const picture of pictures) {
-  copyFileSync(join(repo, "docs/pictures", `${picture}.webp`), join("public/pictures", `${picture}.webp`));
+
+/** The pictures by their name here, with the one of the readme that they are. */
+const pictures = {
+  "volume-control": "panels-docked",
+  "theme-blueprint": "theme-blueprint",
+  "threaded-screw": "threaded-screw",
+  "twisted-vase": "twisted-vase",
+};
+for (const [name, from] of Object.entries(pictures)) {
+  copyFileSync(readmePicture(from), join("public/pictures", `${name}.webp`));
+}
+
+/** Pieces of the pictures: only the part, without the panels around it. */
+const pieces: { file: string; from: string; region: Region }[] = [
+  {
+    file: "public/pictures/volume-control-part.webp",
+    from: "panels-docked",
+    region: { left: 361, top: 147, width: 760, height: 740 },
+  },
+  {
+    file: "public/pictures/exploded-view.webp",
+    from: "exploded-view",
+    region: { left: 580, top: 170, width: 1000, height: 700 },
+  },
+  {
+    file: "public/pictures/section-view.webp",
+    from: "section-view",
+    region: { left: 580, top: 170, width: 1000, height: 700 },
+  },
+  { file: "lib/og-part.png", from: "panels-docked", region: { left: 361, top: 147, width: 1239, height: 740 } },
+];
+for (const { file, from, region } of pieces) {
+  const piece = sharp(readmePicture(from)).extract(region);
+  await (file.endsWith(".png") ? piece.png({ palette: true }) : piece.webp({ quality: 88 })).toFile(file);
 }
 
 // --- Measurements ----------------------------------------------------------------
@@ -70,7 +93,7 @@ const median = (values: number[]) => {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
 
-const measurements = (readJson("comparison/values.json").models as Model[]).map((model) => {
+const measurements = (readJson("checks/comparison/values.json").models as Model[]).map((model) => {
   const newest = model.comparisons.reduce((latest, next) => (next.date > latest.date ? next : latest));
   return {
     name: model.name,
@@ -85,5 +108,5 @@ const measurements = (readJson("comparison/values.json").models as Model[]).map(
 writeJson("content/measurements.json", measurements);
 
 console.log(
-  `cadler ${release.version} (${release.commit}, ${release.date}): ${pictures.length} pictures, ${measurements.length} measured parts.`,
+  `cadler ${git("rev-parse", "--short", "HEAD")}: ${Object.keys(pictures).length + pieces.length} pictures, ${measurements.length} measured parts.`,
 );

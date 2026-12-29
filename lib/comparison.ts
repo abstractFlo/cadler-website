@@ -4,13 +4,16 @@ import type { Locale, Localized } from "@/i18n/routing";
  * Feature comparison with other code-CAD tools, for the "Im Vergleich"
  * section. Source: research of 2026-10-30 from the projects' own
  * documentation, none of it tried out. "?" marks what the documentation does not say. cadler's own
- * column is v2, as of content/release.json.
+ * column is v2, as of `comparisonVersion`.
  *
  * Do not turn this into a claim of being the only one: Zoo Design Studio
  * also writes code from work in the 3D view.
  */
 
 export const comparisonDate = "2026-10-30";
+
+/** The version of cadler that its column was checked against. By hand: a new release does not check it again. */
+export const comparisonVersion = "0.2.0";
 
 export const comparisonTools = ["cadler", "Zoo Design Studio", "OpenSCAD", "CadQuery / build123d", "replicad"] as const;
 

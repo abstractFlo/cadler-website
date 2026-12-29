@@ -5,10 +5,9 @@ import type { ComponentProps } from "react";
 import { glideTo } from "./glide";
 
 /**
- * next/link, which goes to a section of the page it is on by itself: the way
- * there may lead across the whole stage of the home page (see glide.ts). Next.js
- * would also leave a visitor who came with `?utm_source=...` or `?gclid=...`
- * standing, as for it that is another address of the same page.
+ * next/link, which glides to a section of the page it is on by itself
+ * (glide.ts). Next.js would leave a visitor who came with `?utm_source=...` or
+ * `?gclid=...` standing, as for it that is another address of the same page.
  */
 export function RouterLink({ href, ...props }: Omit<ComponentProps<typeof NextLink>, "href"> & { href: string }) {
   return (
