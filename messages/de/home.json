@@ -26,7 +26,7 @@
     "title": "Warum cadler",
     "oneText": {
       "title": "Ein Text für beides",
-      "text": "Jeder Klick ändert den Code. Du kannst jeden einzeln zurücknehmen, und die 3D-Ansicht zeigt immer, was gerade im Text steht."
+      "text": "Jeder Klick ändert den Code. Du kannst Schritte einzeln zurücknehmen, und die 3D-Ansicht zeigt immer den aktuellen Stand."
     },
     "readable": {
       "title": "Flächen haben Namen",
@@ -107,7 +107,7 @@
   },
   "measurements": {
     "title": "Messwerte",
-    "text": "Gemessen ist die Zeit von der geänderten Zahl bis zum neuen Bild. Die Testteile sind absichtlich aufwendig."
+    "text": "Gemessen wurde die Zeit von der geänderten Zahl bis zum neuen Bild. Die Testteile sind absichtlich aufwendig."
   },
   "comparison": {
     "title": "Im Vergleich",

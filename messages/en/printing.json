@@ -1,26 +1,26 @@
 {
   "stamp": "3MF and STL",
   "title": "From the part into your slicer",
-  "lead": "Export your part as 3MF or STL and open the file in your slicer. Play, threads and screw holes take just one line each in cadler.",
+  "lead": "Export your part as 3MF or STL and open the file in your slicer. Play, threads, and screw holes take just one line each in cadler.",
   "slicer": {
     "title": "Straight into the slicer",
     "plan": "With the desktop app you’ll be able to send your part straight to the slicer. The feature is ready, but the app isn’t available for download yet. It isn’t possible from the browser.",
     "found": {
       "title": "Found for you",
-      "text": "The desktop app looks for Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura and Creality Print on your computer. Any other program you choose yourself."
+      "text": "The desktop app looks for Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura, and Creality Print on your computer. Any other program you choose yourself."
     },
     "window": {
       "title": "In the open window",
       "text": "If Bambu Studio or OrcaSlicer is already running on Windows, the part lands there and not in a second window."
     },
     "colours": {
-      "title": "With colours",
-      "text": "If your part has colours, cadler proposes the most similar loaded filament for each, in OrcaSlicer and its relatives. You confirm it or choose another."
+      "title": "With colors",
+      "text": "If your part has colors, cadler proposes the most similar loaded filament for each, in OrcaSlicer and its relatives. You confirm it or choose another."
     }
   },
   "files": {
     "title": "As a file",
-    "text": "In a 3MF file, every body stays a separate object with its name and colours. In an STL file, all bodies become one.",
+    "text": "In a 3MF file, every body stays a separate object with its name and colors. In an STL file, all bodies become one.",
     "caption": "For 3MF and STL you choose how fine round faces become. cadler shows beforehand how large the file will be.",
     "level": "Level",
     "deviation": "Deviation",

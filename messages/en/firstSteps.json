@@ -14,11 +14,11 @@
     },
     "open": {
       "title": "Open an example",
-      "text": "You’ll find six examples on the start screen. Take the box with a lid and change Width, Depth or Height under “Parameters”. The part adjusts right away, and the number in the code changes with it."
+      "text": "You’ll find six examples on the start screen. Take the box with a lid and change Width, Depth, or Height under “Parameters”. The part adjusts right away, and the number in the code changes with it."
     },
     "own": {
       "title": "Build your own part",
-      "text": "With the mouse, you start a sketch, draw a rectangle, extrude it and round the edges. cadler writes the code as you go. Or you type it yourself, as in the example below."
+      "text": "With the mouse, you start a sketch, draw a rectangle, extrude it, and round the edges. cadler writes the code as you go. Or you type it yourself, as in the example below."
     },
     "print": {
       "title": "Print it",
@@ -42,7 +42,7 @@
       "title": "Round corners",
       "text": "You specify an edge by the two faces that meet there. Or click it and cadler writes the line."
     },
-    "after": "Now change the width: plate, holes and corners all adjust. If something doesn’t work, cadler shows you the line and the reason."
+    "after": "Now change the width: plate, holes, and corners all adjust. If something doesn’t work, cadler shows you the line and the reason."
   },
   "faq": {
     "title": "Common questions",
@@ -63,8 +63,8 @@
       "answer": "Right now there is only the web app. The desktop app will send parts straight to your slicer and connect to your AI."
     },
     "licence": {
-      "question": "Which licence does cadler have?",
-      "answer": "MIT or Apache 2.0, whichever you prefer. Name, logo and app icon have a licence of their own. The kernel builds on SMLib, which NVIDIA released as open source. cadler is not affiliated with NVIDIA."
+      "question": "Which license does cadler have?",
+      "answer": "MIT or Apache 2.0, whichever you prefer. Name, logo, and app icon have a license of their own. The kernel builds on SMLib, which NVIDIA released as open source. cadler is not affiliated with NVIDIA."
     }
   },
   "next": {

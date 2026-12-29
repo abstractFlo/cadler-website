@@ -3,7 +3,7 @@
   "title": "Privacy policy",
   "summary": {
     "title": "In short",
-    "text": "This website sets no cookies, stores nothing else in your browser either, uses no analytics or advertising services and loads nothing from other servers, not even fonts. The only data processed is what the server needs to deliver the pages to you, and what you send us yourself by email."
+    "text": "This website sets no cookies, stores nothing else in your browser either, uses no analytics or advertising services, and loads nothing from other servers, not even fonts. The only data processed is what the server needs to deliver the pages to you, and what you send us yourself by email."
   },
   "responsible": {
     "title": "Controller",
@@ -11,7 +11,7 @@
   },
   "hosting": {
     "title": "Server and log files",
-    "server": "The website runs on a cloud server that we rent from {host}, {hostAddress}, Germany. The server is in a data centre in Nuremberg; no data is transferred to third countries. We have concluded a data processing agreement with Hetzner under Art. 28 GDPR; more in <toHost>Hetzner’s privacy policy</toHost>.",
+    "server": "The website runs on a cloud server that we rent from {host}, {hostAddress}, Germany. The server is in a data center in Nuremberg; no data is transferred to third countries. We have concluded a data processing agreement with Hetzner under Art. 28 GDPR; more in <toHost>Hetzner’s privacy policy</toHost>.",
     "logs": "To show you the page, the server technically has to process your IP address when you open it. In the access logs we store date and time, the address requested with its status code and amount of data, the page you came from, and what your browser says about itself. <b>We do not store your IP address there.</b>",
     "purpose": "This serves to deliver the site and to keep it running securely. The legal basis is our legitimate interest under Art. 6 (1) (f) GDPR. The logs are limited to at most {logLimit}; once that is reached, the oldest entries are overwritten."
   },

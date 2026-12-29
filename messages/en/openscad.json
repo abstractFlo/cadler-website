@@ -15,7 +15,7 @@
     },
     "sliders": {
       "title": "Parameters as sliders",
-      "text": "OpenSCAD has the Customizer; in cadler, <code>param()</code> becomes a slider, a choice or a text field."
+      "text": "OpenSCAD has the Customizer; in cadler, <code>param()</code> becomes a slider, a choice, or a text field."
     },
     "local": {
       "title": "On your computer",
@@ -53,7 +53,7 @@
     },
     "download": {
       "title": "Ready to download",
-      "text": "OpenSCAD is available as a finished app for Windows, macOS and Linux. For now, cadler only runs in the browser."
+      "text": "OpenSCAD is available as a finished app for Windows, macOS, and Linux. For now, cadler only runs in the browser."
     },
     "spread": {
       "title": "Reach",
@@ -68,7 +68,7 @@
   },
   "next": {
     "comparisonTitle": "Comparison with more programs",
-    "comparison": "Zoo Design Studio, CadQuery, replicad and OpenSCAD.",
+    "comparison": "Zoo Design Studio, CadQuery, replicad, and OpenSCAD.",
     "gettingStarted": "Build your first part and export it."
   }
 }

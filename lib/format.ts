@@ -1,7 +1,7 @@
 import type { Locale, Localized } from "@/i18n/routing";
 
-/** How each language writes dates and numbers. English follows cadler's own, British texts. */
-const tags: Localized<string> = { de: "de-DE", en: "en-GB" };
+/** How each language writes dates and numbers. English is American. */
+const tags: Localized<string> = { de: "de-DE", en: "en-US" };
 
 /** "28. Dezember 2026" */
 export const formatDate = (locale: Locale, date: string) =>
