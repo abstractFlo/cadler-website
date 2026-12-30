@@ -2,7 +2,7 @@
 #
 #   IMAGE=ghcr.io/abstractflo/cadler-website/web RELEASE_VERSION=v1.0.0 \
 #   SITE_DOMAIN=cadler.de ALIAS_DOMAIN=cadler.app \
-#   SMTP_HOST=... SMTP_PORT=465 SMTP_USER=... SMTP_PASSWORD=... docker stack deploy \
+#   SMTP_HOST=... SMTP_PORT=587 SMTP_USER=... SMTP_PASSWORD=... docker stack deploy \
 #     --compose-file docker/stacks/production/docker-compose.yml \
 #     cadler-landingpage --with-registry-auth --prune
 #

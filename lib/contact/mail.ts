@@ -8,7 +8,7 @@ export function sendContactMail({ replyTo, text }: ContactMail) {
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) {
     return Promise.reject(Object.assign(new Error("No mail server is set"), { code: "SMTP_HOST, SMTP_USER or SMTP_PASSWORD is not set" }));
   }
-  const port = Number(SMTP_PORT || 465);
+  const port = Number(SMTP_PORT || 587);
   const transport = createTransport({
     host: SMTP_HOST,
     port,

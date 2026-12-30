@@ -15,7 +15,7 @@
 #   SITE_URL          https://<domain> of the site, the same that build.yml uses
 #   ALIAS_DOMAIN      second domain, redirects to SITE_URL with the same path (cadler.app)
 #   SMTP_HOST         mail server that takes the form's messages
-#   SMTP_PORT         optional, otherwise 465
+#   SMTP_PORT         optional, otherwise 587: the server does not get out to 465
 #   SMTP_USER         user of that mailbox
 # Secrets (same page, Secrets):
 #   SSH_DEPLOY_KEY    private deploy key for the server, the whole file
@@ -143,7 +143,7 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL }}
       ALIAS_DOMAIN: ${{ vars.ALIAS_DOMAIN }}
       SMTP_HOST: ${{ vars.SMTP_HOST }}
-      SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+      SMTP_PORT: ${{ vars.SMTP_PORT || '587' }}
       SMTP_USER: ${{ vars.SMTP_USER }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
