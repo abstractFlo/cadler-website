@@ -1,25 +1,20 @@
 import assert from "node:assert/strict";
-import { once } from "node:events";
-import type { AddressInfo } from "node:net";
 import { test } from "node:test";
-import { type ContactMail, createContactServer } from "./server.mts";
+import { answerContactForm, type ContactMail } from "./answer.ts";
+import { makeLimit } from "./limit.ts";
 
-/** Sends a form to a service of its own; says how it answered and which mails went out. */
-async function sendForm(fields: Record<string, string>, { isMailServerDown = false, path = "/api/contact" } = {}) {
+/** Sends a form; says how it was answered and which mails went out. */
+async function sendForm(fields: Record<string, string>, { isMailServerDown = false, isTooOften = false } = {}) {
   const mails: ContactMail[] = [];
-  const server = createContactServer(async (mail) => {
-    if (isMailServerDown) throw new Error("down");
-    mails.push(mail);
+  const request = new Request("https://cadler.example/api/contact", { method: "POST", body: new URLSearchParams(fields) });
+  const { status } = await answerContactForm(request, {
+    maySend: () => !isTooOften,
+    send: async (mail) => {
+      if (isMailServerDown) throw new Error("down");
+      mails.push(mail);
+    },
   });
-  server.listen(0, "127.0.0.1");
-  await once(server, "listening");
-  try {
-    const { port } = server.address() as AddressInfo;
-    const answer = await fetch(`http://127.0.0.1:${port}${path}`, { method: "POST", body: new URLSearchParams(fields) });
-    return { status: answer.status, mails };
-  } finally {
-    server.close();
-  }
+  return { status, mails };
 }
 
 const message = { email: "ada@example.org", message: "Hallo!\nZweite Zeile", website: "" };
@@ -54,6 +49,16 @@ test("a mail server that does not answer is not told as a success", async () => 
   assert.equal((await sendForm(message, { isMailServerDown: true })).status, 502);
 });
 
-test("no other address answers", async () => {
-  assert.equal((await sendForm(message, { path: "/" })).status, 404);
+test("who sends too often is refused", async () => {
+  const { status, mails } = await sendForm(message, { isTooOften: true });
+  assert.equal(status, 429);
+  assert.deepEqual(mails, []);
+});
+
+test("the limit counts each visitor alone, and forgets", () => {
+  let time = 0;
+  const maySend = makeLimit(2, 1000, () => time);
+  assert.deepEqual([maySend("a"), maySend("a"), maySend("a"), maySend("b")], [true, true, false, true]);
+  time = 1001;
+  assert.equal(maySend("a"), true);
 });

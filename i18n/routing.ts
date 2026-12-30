@@ -4,9 +4,8 @@ import { defineRouting } from "next-intl/routing";
  * The languages and the address of every page in each. German is the default
  * and has no prefix, English lives under /en.
  *
- * The site is a static export, so nothing rewrites addresses: each one is a
- * folder in app/(de) or app/(en)/en. A new page needs its line here, a folder
- * in both, and its texts in messages/.
+ * Nothing rewrites addresses: each one is a folder in app/(de) or app/(en)/en.
+ * A new page needs its line here, a folder in both, and its texts in messages/.
  */
 export const routing = defineRouting({
   locales: ["de", "en"],

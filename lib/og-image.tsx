@@ -19,7 +19,8 @@ export async function ogImageOf(locale: Locale) {
   };
 }
 
-const file = (path: string) => readFile(join(process.cwd(), path));
+// Read while building only, so the server needs none of it: without the mark the whole project would be packed with it
+const file = (path: string) => readFile(/* turbopackIgnore: true */ join(/* turbopackIgnore: true */ process.cwd(), path));
 
 export async function renderOgImage(locale: Locale) {
   const t = await getTranslations({ locale, namespace: "socialCard" });

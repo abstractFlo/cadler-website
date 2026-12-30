@@ -14,7 +14,6 @@
 # Variables (Settings -> Secrets and variables -> Actions -> Variables):
 #   SITE_URL          https://<domain> of the site, the same that build.yml uses
 #   ALIAS_DOMAIN      second domain, redirects to SITE_URL with the same path (cadler.app)
-#   CONTACT_EMAIL     optional, the mailbox that the contact form writes to, otherwise hello@<domain>
 #   SMTP_HOST         mail server that takes the form's messages
 #   SMTP_PORT         optional, otherwise 465
 #   SMTP_USER         user of that mailbox
@@ -143,7 +142,6 @@ jobs:
       RELEASE_VERSION: ${{ needs.release.outputs.version }}
       SITE_URL: ${{ vars.SITE_URL }}
       ALIAS_DOMAIN: ${{ vars.ALIAS_DOMAIN }}
-      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
       SMTP_HOST: ${{ vars.SMTP_HOST }}
       SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
       SMTP_USER: ${{ vars.SMTP_USER }}
@@ -173,7 +171,6 @@ jobs:
         run: |
           SITE_DOMAIN="${SITE_URL#*://}"; SITE_DOMAIN="${SITE_DOMAIN%%/*}"
           echo "SITE_DOMAIN=${SITE_DOMAIN#www.}" >> "$GITHUB_ENV"
-          echo "CONTACT_EMAIL=${CONTACT_EMAIL:-hello@${SITE_DOMAIN#www.}}" >> "$GITHUB_ENV"
       - name: What would start on the server (dry run)
         if: inputs.dry_run
         # The stack is shown, so the password stays out of it

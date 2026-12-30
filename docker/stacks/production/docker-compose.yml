@@ -1,7 +1,7 @@
 # The cadler website as a Docker stack.
 #
 #   IMAGE=ghcr.io/abstractflo/cadler-website/web RELEASE_VERSION=v1.0.0 \
-#   SITE_DOMAIN=cadler.de ALIAS_DOMAIN=cadler.app CONTACT_EMAIL=hello@cadler.de \
+#   SITE_DOMAIN=cadler.de ALIAS_DOMAIN=cadler.app \
 #   SMTP_HOST=... SMTP_PORT=465 SMTP_USER=... SMTP_PASSWORD=... docker stack deploy \
 #     --compose-file docker/stacks/production/docker-compose.yml \
 #     cadler-landingpage --with-registry-auth --prune
@@ -16,9 +16,13 @@ services:
     image: ${IMAGE}:${RELEASE_VERSION}
     environment:
       TZ: Europe/Berlin
+      # The mailbox that sends what the contact form takes (lib/contact/mail.ts)
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
     networks:
       - proxy
-      - default
     logging:
       driver: json-file
       options:
@@ -32,7 +36,7 @@ services:
         order: start-first
       resources:
         limits:
-          memory: 64M
+          memory: 512M
       labels:
         traefik.enable: "true"
         traefik.http.routers.cadler.rule: Host(`${SITE_DOMAIN}`) || Host(`www.${SITE_DOMAIN}`)
@@ -42,7 +46,7 @@ services:
         traefik.http.middlewares.cadler-www.redirectregex.regex: ^https://www\.(.+)
         traefik.http.middlewares.cadler-www.redirectregex.replacement: https://$${1}
         traefik.http.middlewares.cadler-www.redirectregex.permanent: "true"
-        traefik.http.services.cadler.loadbalancer.server.port: "80"
+        traefik.http.services.cadler.loadbalancer.server.port: "3000"
         # The second domain: own certificate, every request 301 to SITE_DOMAIN, same path
         traefik.http.routers.cadler-alias.rule: Host(`${ALIAS_DOMAIN}`) || Host(`www.${ALIAS_DOMAIN}`)
         traefik.http.routers.cadler-alias.entrypoints: websecure
@@ -52,31 +56,6 @@ services:
         traefik.http.middlewares.cadler-alias.redirectregex.regex: ^https://[^/]+(.*)
         traefik.http.middlewares.cadler-alias.redirectregex.replacement: https://${SITE_DOMAIN}$${1}
         traefik.http.middlewares.cadler-alias.redirectregex.permanent: "true"
-
-  # Passes on what the contact form sends as an email. Only web reaches it, over the stack's own network.
-  contact:
-    image: ${IMAGE}:${RELEASE_VERSION}
-    command: ["node", "/contact/main.mts"]
-    user: nginx
-    environment:
-      TZ: Europe/Berlin
-      CONTACT_EMAIL: ${CONTACT_EMAIL}
-      SMTP_HOST: ${SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT}
-      SMTP_USER: ${SMTP_USER}
-      SMTP_PASSWORD: ${SMTP_PASSWORD}
-    networks:
-      - default
-    logging:
-      driver: json-file
-      options:
-        max-size: 1m
-        max-file: '3'
-    deploy:
-      replicas: 1
-      resources:
-        limits:
-          memory: 128M
 
 networks:
   proxy:

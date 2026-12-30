@@ -133,7 +133,7 @@ function Still({ scene, alt }: { scene: keyof typeof stillSizes; alt: string }) 
   const [wide, high] = stillSizes[scene];
   const locale = useLocale();
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- static export, pictures are pre-sized
+    // eslint-disable-next-line @next/next/no-img-element -- pictures are pre-sized
     <img className="still" src={`/stage/${locale}/still-${scene}.webp`} alt={alt} width={wide} height={high} loading="lazy" />
   );
 }

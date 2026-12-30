@@ -5,11 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "serve out",
+    "start": "cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/ && node .next/standalone/server.js",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check:messages": "node scripts/check-messages.mts",
-    "check:contact": "node --test contact/server.test.mts",
+    "check:contact": "node --test lib/contact/contact.test.mts",
     "icons": "node scripts/generate-icons.mts",
     "sync:cadler": "node scripts/sync-cadler.mts",
     "build:stage": "node scripts/build-stage-part.mts"
@@ -32,7 +32,6 @@
     "@types/three": "^0.187.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
-    "serve": "^14.2.7",
     "sharp": "^0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5"

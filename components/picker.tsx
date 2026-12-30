@@ -28,7 +28,7 @@ export function Picker({ choices }: { choices: Choice[] }) {
         {choices.map(({ file, alt, size: [width, height], caption }, index) => (
           <figure key={file} className={index === picked ? "shown" : undefined}>
             <div className="shot">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static export, pictures are pre-sized */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- pictures are pre-sized */}
               <img
                 src={`/pictures/${file}.webp`}
                 alt={alt}

@@ -1,9 +1,6 @@
 import { renderOgImage } from "@/lib/og-image";
 
-// Rendered once at build time and written to out/og.png. A route handler
-// instead of the opengraph-image convention, because the static export
-// writes that one without a file extension, and static hosts then serve
-// it without an image content type.
+// Rendered once at build time. A route handler, so that the picture keeps one plain address (lib/og-image.tsx).
 export const dynamic = "force-static";
 
 export const GET = () => renderOgImage("de");

@@ -1,8 +1,8 @@
 # cadler website
 
 The website of cadler, the open-source code-CAD app, in German and English.
-Built with Next.js (App Router), next-intl, Tailwind CSS and three.js, exported
-as a static site.
+Built with Next.js (App Router), next-intl, Tailwind CSS and three.js, and run
+by the Next.js server.
 
 Every page is a drawing sheet: a frame with fields, parts with their titles in
 a margin column, and a title block as the footer. The home page opens with a
@@ -23,12 +23,12 @@ pnpm dev          # http://localhost:3000
 | Script | What it does |
 | --- | --- |
 | `pnpm dev` | Development server with hot reload |
-| `pnpm build` | Static export into `out/` |
-| `pnpm start` | Serves `out/` |
+| `pnpm build` | Builds the server into `.next/standalone` |
+| `pnpm start` | Starts what `pnpm build` made |
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript without emitting; needs a build or `pnpm exec next typegen` before the first run |
 | `pnpm check:messages` | Checks that both languages have the same texts, tags and values |
-| `pnpm check:contact` | Tests the service of the contact form |
+| `pnpm check:contact` | Tests how the contact form is answered |
 | `pnpm icons` | Makes favicon and app icons from `lib/logo.ts` |
 | `pnpm sync:cadler` | Copies version, pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
 | `pnpm build:stage` | Builds the part of the 3D opening with cadler's kernel (same checkout) |
@@ -38,20 +38,20 @@ pnpm dev          # http://localhost:3000
 | `NEXT_PUBLIC_SITE_URL` | `https://cadler.example` | Canonical URLs, social cards, sitemap, robots.txt |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@<host of NEXT_PUBLIC_SITE_URL>` | Contact address on the pages |
 
-Both are built into the static files, so a change needs a new build.
+Both are built into the pages, so a change needs a new build.
 
-The contact form (`/kontakt`) is the one thing that needs more than static files: `contact/` is a small service that
-passes each message on as an email and stores nothing. A hidden field, the honeypot, keeps out programs that send
-spam. It runs beside nginx from the same image and takes its mailbox from `CONTACT_EMAIL`, `SMTP_HOST`, `SMTP_PORT`,
-`SMTP_USER` and `SMTP_PASSWORD`, set on GitHub (`.github/workflows/release.yml`). With `pnpm dev` there is no service,
-so the form says that it could not send.
+The contact form (`/kontakt`) posts to `app/api/contact`, which passes each message on as an email and stores nothing.
+A hidden field, the honeypot, keeps out programs that send spam, and nobody can send more than five times a minute.
+The server takes its mail server from `SMTP_HOST`, `SMTP_PORT` (465 where it is not set), `SMTP_USER` and
+`SMTP_PASSWORD` when it runs; for `pnpm dev` they can stand in `.env.local`. Without them the form says that it could
+not send.
 
 Every push is checked on GitHub: texts, types, lint, and the built site in a
 container with its pages, redirects and 404s (`scripts/check-image.sh`). To try
 the container yourself:
 
 ```bash
-docker build --build-arg SITE_URL=https://cadler.example -t cadler-website . && docker run --rm -p 8080:80 cadler-website
+docker build --build-arg SITE_URL=https://cadler.example -t cadler-website . && docker run --rm -p 8080:3000 cadler-website
 ```
 
 ## Project layout
@@ -67,9 +67,8 @@ messages/de/ en/      the texts, one file per page or part of a page; meta.json 
 i18n/                 languages, addresses and links
 components/           sheet building blocks, masthead, title block, stage/ (the 3D opening)
 lib/                  pages and navigation, metadata, and texts that come with facts (changelog, comparison)
-contact/              the service that sends the contact form as an email
 content/              what `pnpm sync:cadler` copied from cadler
-docker/               nginx configuration of the container
+docker/               the stack that runs on the server
 ```
 
 Build new pages from the Tailwind theme in [`app/globals.css`](app/globals.css)
@@ -81,7 +80,7 @@ Build new pages from the Tailwind theme in [`app/globals.css`](app/globals.css)
 
 [next-intl](https://next-intl.dev) with German as the default (no prefix) and
 English under `/en`, each with addresses of its own (`/3d-druck`,
-`/en/3d-printing`). Every address is a real folder of the static export. Nobody
+`/en/3d-printing`). Every address is a real folder. Nobody
 is redirected by browser language; the link in the masthead leads to the same
 page in the other language and keeps the section.
 

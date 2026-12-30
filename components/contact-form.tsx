@@ -5,7 +5,7 @@ import { type FormEvent, type ReactNode, useState } from "react";
 type Words = { email: string; message: string; honeypot: string; send: string; sending: string; sent: string };
 
 /**
- * Writes to us without an email program. The service behind it is contact/server.mts. Without JavaScript the browser
+ * Writes to us without an email program. The service behind it is app/api/contact. Without JavaScript the browser
  * sends the form itself and shows the service's answer.
  */
 export function ContactForm({ words, failure }: { words: Words; failure: ReactNode }) {

@@ -13,8 +13,7 @@ import "./globals.css";
 
 export { viewport } from "@/lib/metadata";
 
-// Rendered for every unknown URL. The static export writes it to 404.html, one
-// file for both languages; the host has to serve it with status 404.
+// Answers every unknown URL with status 404. One page for both languages, made once at build time.
 // Next.js adds <meta name="robots" content="noindex"> to it by itself.
 export async function generateMetadata(): Promise<Metadata> {
   const titles = await Promise.all(
