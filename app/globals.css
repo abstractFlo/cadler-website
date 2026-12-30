@@ -18,6 +18,8 @@
   --ink-3: #a3a29e;
   --rule: #3d3d42;
   --link: #ffffff;
+  /* Only for what went wrong in a form */
+  --problem: #ff9385;
 
   /* Code, as in the editor of cadler (its tokens.css) */
   --code-number: #a4e07c;
@@ -610,10 +612,12 @@
     gap: 24px;
     max-width: 66ch;
 
-    label {
+    .field {
       display: grid;
       gap: 8px;
       width: 100%;
+    }
+    label {
       font: 600 1.1875rem/1.35 var(--font-lettering);
     }
     :is(input, textarea) {
@@ -623,9 +627,17 @@
       background: var(--paper-2);
       color: var(--ink);
       font: 400 var(--text-m)/1.55 var(--font-sans);
+      /* So that the masthead leaves the label in view when the field with a problem gets the focus */
+      scroll-margin-top: 64px;
     }
     textarea {
       resize: vertical;
+    }
+    [aria-invalid="true"] {
+      border-color: var(--problem);
+    }
+    .problem {
+      color: var(--problem);
     }
     /* Not `display: none`, which programs look for */
     .honeypot {

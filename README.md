@@ -42,7 +42,8 @@ Both are built into the pages, so a change needs a new build.
 
 The contact form (`/kontakt`) posts to `app/api/contact`, which passes each message on as an email and stores nothing.
 A hidden field, the honeypot, keeps out programs that send spam, and nobody can send more than five times a minute.
-The server takes its mail server from `SMTP_HOST`, `SMTP_PORT` (465 where it is not set), `SMTP_USER` and
+What a message has to be stands in `lib/contact/schema.ts` (Zod), for the browser and the server alike.
+The server takes its mail server from `SMTP_HOST`, `SMTP_PORT` (587 where it is not set), `SMTP_USER` and
 `SMTP_PASSWORD` when it runs; for `pnpm dev` they can stand in `.env.local`. Without them the form says that it could
 not send.
 

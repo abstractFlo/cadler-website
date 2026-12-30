@@ -11,6 +11,13 @@
     "sending": "Sending …",
     "sent": "Thank you, your message has arrived. We will answer you by email.",
     "failed": "The message could not be sent. Try again in a moment or write to <mail></mail>.",
+    "tooOften": "Too many messages at once. Wait a minute, then send it again.",
+    "problems": {
+      "emailMissing": "Enter your email address so that we can answer you.",
+      "emailInvalid": "This is not a valid email address. It looks like this: name@example.com",
+      "messageMissing": "Write us a message.",
+      "messageTooLong": "The message is too long. Up to 10,000 characters fit."
+    },
     "privacy": "What happens to your details is explained under <toPrivacy>Privacy</toPrivacy>."
   }
 }

@@ -26,8 +26,14 @@ export function ContactView() {
             send: t("form.send"),
             sending: t("form.sending"),
             sent: t("form.sent"),
+            problems: {
+              emailMissing: t("form.problems.emailMissing"),
+              emailInvalid: t("form.problems.emailInvalid"),
+              messageMissing: t("form.problems.messageMissing"),
+              messageTooLong: t("form.problems.messageTooLong"),
+            },
           }}
-          failure={t.rich("form.failed", { mail })}
+          failures={{ failed: t.rich("form.failed", { mail }), tooOften: t("form.tooOften") }}
         />
         <p className="mt-6 text-s text-ink-2">
           {t.rich("form.privacy", { toPrivacy: (children) => <Link href="/privacy" hash="email">{children}</Link> })}

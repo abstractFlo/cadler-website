@@ -11,6 +11,13 @@
     "sending": "Wird gesendet …",
     "sent": "Danke, deine Nachricht ist angekommen. Wir antworten dir per E-Mail.",
     "failed": "Die Nachricht konnte nicht gesendet werden. Versuch es gleich noch einmal oder schreib an <mail></mail>.",
+    "tooOften": "Das waren zu viele Nachrichten auf einmal. Warte eine Minute und sende sie dann noch einmal.",
+    "problems": {
+      "emailMissing": "Gib deine E-Mail-Adresse an, damit wir dir antworten können.",
+      "emailInvalid": "Das ist keine gültige E-Mail-Adresse. Sie sieht so aus: name@beispiel.de",
+      "messageMissing": "Schreib uns eine Nachricht.",
+      "messageTooLong": "Die Nachricht ist zu lang. Höchstens 10.000 Zeichen passen hinein."
+    },
     "privacy": "Was mit deinen Angaben geschieht, steht unter <toPrivacy>Datenschutz</toPrivacy>."
   }
 }

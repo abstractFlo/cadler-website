@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { answerContactForm, type ContactMail } from "./answer.ts";
 import { makeLimit } from "./limit.ts";
+import { findProblems } from "./schema.ts";
 
 /** Sends a form; says how it was answered and which mails went out. */
 async function sendForm(fields: Record<string, string>, { isMailServerDown = false, isTooOften = false } = {}) {
@@ -41,8 +42,18 @@ test("an address that could add a header or a recipient is refused", async () =>
 
 test("an empty message is refused, and one that is too long", async () => {
   assert.equal((await sendForm({ ...message, message: "  " })).status, 400);
-  assert.equal((await sendForm({ ...message, message: "a".repeat(10_001) })).status, 413);
-  assert.equal((await sendForm({ ...message, message: "a".repeat(40_000) })).status, 413);
+  assert.equal((await sendForm({ ...message, message: "a".repeat(10_001) })).status, 400);
+  assert.equal((await sendForm({ ...message, message: "a".repeat(200_000) })).status, 413);
+});
+
+test("the longest message goes out in any script", async () => {
+  assert.equal((await sendForm({ ...message, message: "ж".repeat(10_000) })).status, 200);
+});
+
+test("each field has its own problem, and an address with umlauts none", () => {
+  assert.deepEqual(findProblems({ email: "", message: " " }), { email: "emailMissing", message: "messageMissing" });
+  assert.deepEqual(findProblems({ email: "ada@", message: "a".repeat(10_001) }), { email: "emailInvalid", message: "messageTooLong" });
+  assert.deepEqual(findProblems({ email: " ada@müller.de ", message: "Hi" }), {});
 });
 
 test("a mail server that does not answer is not told as a success", async () => {
