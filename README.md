@@ -50,8 +50,8 @@ not send.
 
 cadler sends its reports of bugs and wishes to `app/api/report`, which passes them on to `no-reply@cadler.de` with
 their pictures and code, and stores nothing. It takes PNG, JPEG and WebP by what is in the file, at most 8 and 10 MB
-together, 5 reports an hour from one visitor and 100 a day from all, and from no page but the web app. That mailbox is
-on the same mail server, with `REPORT_SMTP_USER` and `REPORT_SMTP_PASSWORD`.
+together, 5 reports an hour from one visitor and 100 a day from all, and from no page but the web app and the window of
+the desktop app. That mailbox is on the same mail server, with `REPORT_SMTP_USER` and `REPORT_SMTP_PASSWORD`.
 
 Every push is checked on GitHub: texts, types, lint, and the built site in a
 container with its pages, redirects and 404s (`scripts/check-image.sh`). To try

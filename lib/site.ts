@@ -15,6 +15,9 @@ export const siteUrl = (
 /** cadler in the browser. */
 export const webAppUrl = "https://app.cadler.de";
 
+/** How the window of the desktop app names itself: on Linux and macOS, and on Windows. */
+export const desktopOrigins = ["tauri://localhost", "http://tauri.localhost"];
+
 /** The mailbox that reports from cadler come from and go to. */
 export const reportEmail = "no-reply@cadler.de";
 
