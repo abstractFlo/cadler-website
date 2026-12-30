@@ -65,6 +65,13 @@ test("only the kind and the title are needed", async () => {
   assert.equal((await sendReport({ kind: "other", title: "Threads" })).status, 400);
 });
 
+test("a line break counts as one letter, and the code stays as it was written", async () => {
+  const code = "const a = 1;\nconst b = 2;\n";
+  const { status, reports } = await sendReport({ ...fields, text: `${"a\n".repeat(4999)}ab`, code });
+  assert.equal(status, 200);
+  assert.equal(reports[0]?.code, code);
+});
+
 test("what is no picture is refused, whatever it is called", async () => {
   const zip = Buffer.from("PK\x03\x04 and more", "latin1");
   for (const file of [zip, Buffer.from("%PDF-1.7"), Buffer.from("<svg/>"), Buffer.alloc(0), "text"]) {
