@@ -15,6 +15,9 @@ export const siteUrl = (
 /** cadler in the browser. */
 export const webAppUrl = "https://app.cadler.de";
 
+/** The mailbox that reports from cadler come from and go to. */
+export const reportEmail = "no-reply@cadler.de";
+
 export const site = {
   name: "cadler",
   /** The paper of the site (--paper in globals.css), for the browser UI and the manifest. */

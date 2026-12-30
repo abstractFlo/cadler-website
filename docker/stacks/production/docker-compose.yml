@@ -2,7 +2,8 @@
 #
 #   IMAGE=ghcr.io/abstractflo/cadler-website/web RELEASE_VERSION=v1.0.0 \
 #   SITE_DOMAIN=cadler.de ALIAS_DOMAIN=cadler.app \
-#   SMTP_HOST=... SMTP_PORT=587 SMTP_USER=... SMTP_PASSWORD=... docker stack deploy \
+#   SMTP_HOST=... SMTP_PORT=587 SMTP_USER=... SMTP_PASSWORD=... \
+#   REPORT_SMTP_USER=... REPORT_SMTP_PASSWORD=... docker stack deploy \
 #     --compose-file docker/stacks/production/docker-compose.yml \
 #     cadler-landingpage --with-registry-auth --prune
 #
@@ -21,6 +22,9 @@ services:
       SMTP_PORT: ${SMTP_PORT}
       SMTP_USER: ${SMTP_USER}
       SMTP_PASSWORD: ${SMTP_PASSWORD}
+      # The mailbox of the reports from cadler, on the same mail server (app/api/report)
+      REPORT_SMTP_USER: ${REPORT_SMTP_USER}
+      REPORT_SMTP_PASSWORD: ${REPORT_SMTP_PASSWORD}
     networks:
       - proxy
     logging:

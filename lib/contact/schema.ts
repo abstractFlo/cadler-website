@@ -6,7 +6,7 @@ export type ContactProblem = "emailMissing" | "emailInvalid" | "messageMissing" 
 const problem = (name: ContactProblem) => name;
 
 /** One address and nothing that an email header could read as more than that. Umlauts are allowed, unlike in z.email(). */
-const emailPattern = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]+$/;
+export const emailPattern = /^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]+$/;
 
 /** A message of the contact form, checked alike in the browser and on the server. */
 export const contactSchema = z.object({

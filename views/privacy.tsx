@@ -8,7 +8,7 @@ import { contactEmail, hosting, provider } from "@/lib/site";
 /** The sections after the address, each with its paragraphs, in the order of the page. */
 const sections = [
   { key: "hosting", texts: ["server", "logs", "purpose"] },
-  { key: "webApp", texts: ["storage", "purpose", "report"] },
+  { key: "webApp", texts: ["storage", "purpose", "report", "github"] },
   { key: "email", texts: ["text", "form"] },
   { key: "links", texts: ["text"] },
   { key: "rights", texts: ["text", "complaint"] },

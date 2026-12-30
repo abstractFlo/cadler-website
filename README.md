@@ -29,6 +29,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm typecheck` | TypeScript without emitting; needs a build or `pnpm exec next typegen` before the first run |
 | `pnpm check:messages` | Checks that both languages have the same texts, tags and values |
 | `pnpm check:contact` | Tests how the contact form is answered |
+| `pnpm check:report` | Tests how a report from cadler is answered and what its email holds |
 | `pnpm icons` | Makes favicon and app icons from `lib/logo.ts` |
 | `pnpm sync:version` | Gets cadler's newest version from GitHub |
 | `pnpm sync:cadler` | Copies pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
@@ -46,6 +47,11 @@ What a message has to be stands in `lib/contact/schema.ts` (Zod), for the browse
 The server takes its mail server from `SMTP_HOST`, `SMTP_PORT` (587 where it is not set), `SMTP_USER` and
 `SMTP_PASSWORD` when it runs; for `pnpm dev` they can stand in `.env.local`. Without them the form says that it could
 not send.
+
+cadler sends its reports of bugs and wishes to `app/api/report`, which passes them on to `no-reply@cadler.de` with
+their pictures and code, and stores nothing. It takes PNG, JPEG and WebP by what is in the file, at most 8 and 10 MB
+together, 5 reports an hour from one visitor and 100 a day from all, and from no page but the web app. That mailbox is
+on the same mail server, with `REPORT_SMTP_USER` and `REPORT_SMTP_PASSWORD`.
 
 Every push is checked on GitHub: texts, types, lint, and the built site in a
 container with its pages, redirects and 404s (`scripts/check-image.sh`). To try
