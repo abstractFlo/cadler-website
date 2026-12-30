@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createTransport } from "nodemailer";
+import { readBody } from "../mail/body.ts";
+import { nameVisitor } from "../mail/visitor.ts";
 import { makeReportAnswer, type Report } from "./answer.ts";
 import { writeReportMail } from "./mail.ts";
 
@@ -91,7 +93,7 @@ test("nothing can add a header or a recipient", async () => {
   assert.equal((await sendReport({ ...fields, email: "a@b.example,c@d.example" })).status, 400);
 });
 
-test("another page is refused, and the desktop app is not", async () => {
+test("another page is refused, and what is no page is not", async () => {
   assert.equal((await sendReport(fields, { origin: "https://evil.example" })).status, 403);
   const request = await makeRequest(fields);
   request.headers.delete("origin");
@@ -120,9 +122,15 @@ test("both limits hold, and a mail server that is down is not told as a success"
 test("no more than four reports are taken at once", async () => {
   const { promise, resolve } = Promise.withResolvers<void>();
   const answer = makeReportAnswer({ allowedOrigins: [app], maySend: () => true, mayAllSend: () => true, send: () => promise });
-  const requests = await Promise.all(Array.from({ length: 4 }, () => makeRequest(fields)));
-  const first = requests.map(answer);
-  assert.equal((await answer(await makeRequest(fields))).status, 503);
+  const makeFrom = async (visitor: string) => {
+    const request = await makeRequest(fields);
+    request.headers.set("x-forwarded-for", visitor);
+    return request;
+  };
+  const first = [answer(await makeFrom("192.0.2.1"))];
+  assert.equal((await answer(await makeFrom("192.0.2.1"))).status, 503, "a second one of the same visitor");
+  for (const visitor of ["192.0.2.2", "192.0.2.3", "192.0.2.4"]) first.push(answer(await makeFrom(visitor)));
+  assert.equal((await answer(await makeFrom("192.0.2.5"))).status, 503);
   resolve();
   for (const { status } of await Promise.all(first)) assert.equal(status, 200);
   assert.equal((await answer(await makeRequest(fields))).status, 200);
@@ -142,4 +150,42 @@ test("the email says what it is, whom to answer, and names its files itself", as
   assert.match(source, /filename=part\.cdlr/);
   assert.match(source, /Content-Type: image\/jpeg; name=picture-1\.jpg/);
   assert.equal(writeReportMail({ ...report, kind: "bug", email: "", code: "" }, "x@y.example").replyTo, undefined);
+});
+
+test("a long address that is none is refused at once", async () => {
+  const start = performance.now();
+  assert.equal((await sendReport({ ...fields, email: `a@${".".repeat(200_000)}@` })).status, 400);
+  assert.ok(performance.now() - start < 1000);
+});
+
+test("a form of the other kind is refused before it is read", async () => {
+  let isRead = false;
+  const body = new ReadableStream({
+    pull(controller) {
+      isRead = true;
+      controller.enqueue(new TextEncoder().encode("a&".repeat(1000)));
+      controller.close();
+    },
+  }, { highWaterMark: 0 });
+  const headers = { "content-type": "application/x-www-form-urlencoded" };
+  const init = { method: "POST", body, headers, duplex: "half" };
+  const answer = makeReportAnswer({ allowedOrigins: [], maySend: () => true, mayAllSend: () => true, send: async () => {} });
+  assert.equal((await answer(new Request("https://cadler.example/api/report", init))).status, 400);
+  assert.equal(isRead, false);
+});
+
+test("who sends too slowly is not waited for", async () => {
+  const body = new ReadableStream({ start: (controller) => controller.enqueue(new Uint8Array(1)) });
+  const init = { method: "POST", body, duplex: "half" };
+  assert.equal(await readBody(new Request("https://cadler.example/", init), 100, 20), null);
+});
+
+test("all addresses of one connection are one visitor", () => {
+  const name = (address: string) =>
+    nameVisitor(new Request("https://cadler.example/", { headers: { "x-forwarded-for": address } }));
+  assert.equal(name("2001:db8:1:2:3:4:5:6"), name("2001:DB8:1:2::9"));
+  assert.notEqual(name("2001:db8:1:2::1"), name("2001:db8:1:3::1"));
+  assert.equal(name("2001:db8::1"), "2001:db8:0:0");
+  assert.equal(name("192.0.2.1"), "192.0.2.1");
+  assert.notEqual(name("::ffff:192.0.2.1"), name("::ffff:192.0.2.2"));
 });

@@ -40,6 +40,12 @@ test("an address that could add a header or a recipient is refused", async () =>
   }
 });
 
+test("a long address that is none is refused at once", async () => {
+  const start = performance.now();
+  assert.equal((await sendForm({ ...message, email: `a@${".".repeat(100_000)}@` })).status, 400);
+  assert.ok(performance.now() - start < 1000);
+});
+
 test("an empty message is refused, and one that is too long", async () => {
   assert.equal((await sendForm({ ...message, message: "  " })).status, 400);
   assert.equal((await sendForm({ ...message, message: "a".repeat(10_001) })).status, 400);

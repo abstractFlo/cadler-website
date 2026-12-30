@@ -14,7 +14,8 @@ export const contactSchema = z.object({
     .string()
     .trim()
     .min(1, problem("emailMissing"))
-    .max(254, problem("emailInvalid"))
+    // no further than here with a longer one: the pattern takes hours for some of millions of letters
+    .max(254, { error: problem("emailInvalid"), abort: true })
     .regex(emailPattern, problem("emailInvalid")),
   message: z.string().trim().min(1, problem("messageMissing")).max(10_000, problem("messageTooLong")),
 });

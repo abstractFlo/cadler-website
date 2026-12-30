@@ -3,6 +3,7 @@
  * report reaches the log.
  */
 import { readBody } from "../mail/body.ts";
+import { nameVisitor } from "../mail/visitor.ts";
 import { findPictureType, type PictureType } from "./pictures.ts";
 import { largestPictures, mostPictures, type ReportFields, reportSchema } from "./schema.ts";
 
@@ -61,9 +62,12 @@ async function readReport(form: FormData): Promise<Report | null> {
 }
 
 async function takeReport(request: Request, { mayAllSend, send }: Way): Promise<number> {
+  const type = request.headers.get("content-type") ?? "";
+  // The other kind of form can have millions of fields in as many bytes, and each takes far more memory than that
+  if (!type.startsWith("multipart/form-data")) return 400;
   const body = await readBody(request, largestBody);
   if (body === null) return 413;
-  const form = await readForm(body, request.headers.get("content-type") ?? "");
+  const form = await readForm(body, type);
   if (!form) return 400;
   // The honeypot, as in the contact form
   if (form.get("website")) return 200;
@@ -80,19 +84,20 @@ async function takeReport(request: Request, { mayAllSend, send }: Way): Promise<
 }
 
 export function makeReportAnswer(way: Way) {
-  let open = 0;
+  /** Whose reports are being taken right now: one of each, so that no single visitor fills all places. */
+  const openVisitors = new Set<string>();
 
   const findStatus = async (request: Request, origin: string | null): Promise<number> => {
-    // The desktop app is no page and names none
+    // Only a page names one; what is no page has no visitors that it could have send for it
     if (origin !== null && !way.allowedOrigins.includes(origin)) return 403;
-    if (open >= mostAtOnce) return 503;
-    // The reverse proxy writes the visitor's address there itself, whatever the visitor sent
-    if (!way.maySend(request.headers.get("x-forwarded-for") ?? "")) return 429;
-    open++;
+    const visitor = nameVisitor(request);
+    if (openVisitors.has(visitor) || openVisitors.size >= mostAtOnce) return 503;
+    if (!way.maySend(visitor)) return 429;
+    openVisitors.add(visitor);
     try {
       return await takeReport(request, way);
     } finally {
-      open--;
+      openVisitors.delete(visitor);
     }
   };
 

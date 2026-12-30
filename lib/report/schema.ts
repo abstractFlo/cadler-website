@@ -11,7 +11,8 @@ export const reportSchema = z.object({
   // On one line, as it becomes the subject of an email
   title: z.string().trim().min(1).max(120).regex(/^\P{Cc}*$/u),
   text: z.string().trim().max(10_000).default(""),
-  email: z.union([z.literal(""), z.string().trim().max(254).regex(emailPattern)]).default(""),
+  // no further than its length with a longer one, as in the contact form
+  email: z.union([z.literal(""), z.string().trim().max(254, { abort: true }).regex(emailPattern)]).default(""),
   code: z.string().max(1_000_000).default(""),
   versions: z.string().trim().max(2_000).default(""),
 });

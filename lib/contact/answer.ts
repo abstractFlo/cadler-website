@@ -3,6 +3,7 @@
  * and neither the message nor the address reaches the log.
  */
 import { readBody } from "../mail/body.ts";
+import { nameVisitor } from "../mail/visitor.ts";
 import { contactSchema } from "./schema.ts";
 
 export type ContactMail = { replyTo: string; text: string };
@@ -26,8 +27,7 @@ type Way = {
 };
 
 async function takeMessage(request: Request, { maySend, send }: Way): Promise<keyof typeof answers> {
-  // The reverse proxy writes the visitor's address there itself, whatever the visitor sent
-  if (!maySend(request.headers.get("x-forwarded-for") ?? "")) return 429;
+  if (!maySend(nameVisitor(request))) return 429;
   const body = await readBody(request, longestBody);
   if (body === null) return 413;
   const fields = new URLSearchParams(body.toString("utf8"));
