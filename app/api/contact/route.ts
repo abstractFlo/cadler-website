@@ -1,6 +1,6 @@
 import { answerContactForm } from "@/lib/contact/answer";
-import { makeLimit } from "@/lib/contact/limit";
 import { sendContactMail } from "@/lib/contact/mail";
+import { makeLimit } from "@/lib/mail/limit";
 
 const maySend = makeLimit(5, 60_000);
 

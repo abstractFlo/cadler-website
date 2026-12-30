@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { answerContactForm, type ContactMail } from "./answer.ts";
-import { makeLimit } from "./limit.ts";
+import { makeLimit } from "../mail/limit.ts";
 import { findProblems } from "./schema.ts";
 
 /** Sends a form; says how it was answered and which mails went out. */

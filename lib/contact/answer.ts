@@ -2,28 +2,13 @@
  * Takes what the contact form sends (components/contact-form.tsx) and passes it on as an email. Nothing is stored,
  * and neither the message nor the address reaches the log.
  */
+import { readBody } from "../mail/body.ts";
 import { contactSchema } from "./schema.ts";
 
 export type ContactMail = { replyTo: string; text: string };
 
 /** In bytes: the longest message in a script of which each letter takes six in a form, and more. */
 const longestBody = 128_000;
-
-/** The body, or null where it is longer than any message from the form. */
-async function readBody(request: Request): Promise<string | null> {
-  const parts: Uint8Array[] = [];
-  let length = 0;
-  const reader = request.body?.getReader();
-  for (let part = await reader?.read(); part?.value; part = await reader?.read()) {
-    length += part.value.length;
-    if (length > longestBody) {
-      await reader?.cancel();
-      return null;
-    }
-    parts.push(part.value);
-  }
-  return Buffer.concat(parts).toString("utf8");
-}
 
 /** The answers are read by a person only where the browser runs no JavaScript. */
 const answers = {
@@ -43,9 +28,9 @@ type Way = {
 async function takeMessage(request: Request, { maySend, send }: Way): Promise<keyof typeof answers> {
   // The reverse proxy writes the visitor's address there itself, whatever the visitor sent
   if (!maySend(request.headers.get("x-forwarded-for") ?? "")) return 429;
-  const body = await readBody(request);
+  const body = await readBody(request, longestBody);
   if (body === null) return 413;
-  const fields = new URLSearchParams(body);
+  const fields = new URLSearchParams(body.toString("utf8"));
   // The honeypot: people do not see this field. A program that fills it is told that all went well, so that it does
   // not try again.
   if (fields.get("website")) return 200;
