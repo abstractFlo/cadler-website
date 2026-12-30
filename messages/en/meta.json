@@ -27,12 +27,16 @@
     "title": "Changelog, page {page}",
     "description": "Older highlights of cadler, page {page} of {count}."
   },
+  "contact": {
+    "title": "Contact",
+    "description": "Write to us about cadler: questions, bugs and wishes, with the form or by email."
+  },
   "legalNotice": {
     "title": "Legal notice",
     "description": "Who runs the cadler website: Florian Uhlrich, Flowcreate, Bachhagel, Germany."
   },
   "privacy": {
     "title": "Privacy policy",
-    "description": "What data is processed when you visit the cadler website: no cookies, no tracking, only what the server needs to deliver the pages."
+    "description": "What data is processed when you visit cadler.de and in the web app: no cookies, no tracking, only what the server needs to deliver the pages."
   }
 }

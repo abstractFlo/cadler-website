@@ -7,7 +7,12 @@
     "address": "Address",
     "country": "Germany",
     "email": "Email",
+    "contact": "Contact form",
     "vatId": "VAT ID"
+  },
+  "scope": {
+    "title": "Scope",
+    "text": "This legal notice applies to cadler.de and to the web app at <toWebApp>app.cadler.de</toWebApp>."
   },
   "responsible": {
     "title": "Responsible for the content",

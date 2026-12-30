@@ -3,7 +3,7 @@
   "title": "Privacy policy",
   "summary": {
     "title": "In short",
-    "text": "This website sets no cookies, stores nothing else in your browser either, uses no analytics or advertising services and loads nothing from other servers, not even fonts. The only data processed is what the server needs to deliver the pages to you, and what you send us yourself by email."
+    "text": "cadler.de and the web app set no cookies, use no analytics or advertising services and load nothing from other servers, not even fonts. cadler.de stores nothing else in your browser either; the web app keeps your parts and settings there. The only data processed is what the server needs to deliver the pages to you, and what you send us yourself by email or with the contact form."
   },
   "responsible": {
     "title": "Controller",
@@ -11,13 +11,20 @@
   },
   "hosting": {
     "title": "Server and log files",
-    "server": "The website runs on a cloud server that we rent from {host}, {hostAddress}, Germany. The server is in a data centre in Nuremberg; no data is transferred to third countries. We have concluded a data processing agreement with Hetzner under Art. 28 GDPR; more in <toHost>Hetzner’s privacy policy</toHost>.",
+    "server": "cadler.de and the web app at app.cadler.de run on a cloud server that we rent from {host}, {hostAddress}, Germany. The server is in a data centre in Nuremberg; no data is transferred to third countries. We have concluded a data processing agreement with Hetzner under Art. 28 GDPR; more in <toHost>Hetzner’s privacy policy</toHost>.",
     "logs": "To show you the page, the server technically has to process your IP address when you open it. In the access logs we store date and time, the address requested with its status code and amount of data, the page you came from, and what your browser says about itself. <b>We do not store your IP address there.</b>",
     "purpose": "This serves to deliver the site and to keep it running securely. The legal basis is our legitimate interest under Art. 6 (1) (f) GDPR. The logs are limited to at most {logLimit}; once that is reached, the oldest entries are overwritten."
   },
+  "webApp": {
+    "title": "Web app",
+    "storage": "The web app does its work in your browser. It stores your parts, drafts, loaded fonts and settings only there (local storage and IndexedDB). <b>They are not sent to us.</b>",
+    "purpose": "This is necessary for you to go on where you left off, and therefore needs no consent (§ 25 (2) no. 2 TDDDG). The data stays until you remove it in the web app or delete the site data of app.cadler.de in your browser.",
+    "report": "If you report a bug in the web app, GitHub opens in a new tab, with the prepared report in the address. GitHub therefore receives it as soon as the tab opens; it is published only when you submit it there. GitHub’s privacy policy applies."
+  },
   "email": {
-    "title": "Contact by email",
-    "text": "If you write to us, we process your address and your message in order to answer you. The legal basis is Art. 6 (1) (b) GDPR if a contract is concerned, otherwise point (f). We delete the message once the matter is settled and no duty to retain it applies."
+    "title": "Contact",
+    "text": "If you write to us, we process your address and your message in order to answer you. The legal basis is Art. 6 (1) (b) GDPR if a contract is concerned, otherwise point (f). We delete the message once the matter is settled and no duty to retain it applies.",
+    "form": "The contact form sends us your address and your message as an email; none of it is stored on the web server. To prevent abuse, the server counts in its memory how often messages are sent from your IP address. Our mailbox is hosted by goneo Internet GmbH."
   },
   "links": {
     "title": "Links to other sites",

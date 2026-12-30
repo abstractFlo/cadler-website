@@ -9,6 +9,7 @@ import changelog from "./changelog.json";
 import stage from "./stage.json";
 import measurements from "./measurements.json";
 import comparison from "./comparison.json";
+import contact from "./contact.json";
 import legalNotice from "./legalNotice.json";
 import privacy from "./privacy.json";
 import notFound from "./notFound.json";
@@ -27,6 +28,7 @@ const messages: Messages = {
   stage,
   measurements,
   comparison,
+  contact,
   legalNotice,
   privacy,
   notFound,

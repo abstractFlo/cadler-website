@@ -27,12 +27,16 @@
     "title": "Changelog, Seite {page}",
     "description": "Ältere Highlights aus cadler, Seite {page} von {count}."
   },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Schreib uns zu cadler: Fragen, Fehler und Wünsche, über das Formular oder per E-Mail."
+  },
   "legalNotice": {
     "title": "Impressum",
     "description": "Anbieter der cadler-Website: Florian Uhlrich, Flowcreate, Bachhagel."
   },
   "privacy": {
     "title": "Datenschutz",
-    "description": "Welche Daten beim Besuch der cadler-Website verarbeitet werden: keine Cookies, kein Tracking, nur was der Server zum Ausliefern braucht."
+    "description": "Welche Daten beim Besuch von cadler.de und in der Web-App verarbeitet werden: keine Cookies, kein Tracking, nur was der Server zum Ausliefern braucht."
   }
 }

@@ -1,9 +1,12 @@
 import { useTranslations } from "next-intl";
 import { Opening, Part, Sheet, Terms } from "@/components/sheet";
+import { Link } from "@/i18n/navigation";
+import { rich } from "@/lib/rich";
 import { contactEmail, provider } from "@/lib/site";
 
 export function LegalNoticeView() {
   const t = useTranslations("legalNotice");
+  const common = useTranslations("common");
   return (
     <Sheet>
       <Opening stamp={t("stamp")} title={t("title")} />
@@ -33,9 +36,15 @@ export function LegalNoticeView() {
               ),
             },
             { title: t("provider.email"), text: <a href={`mailto:${contactEmail}`}>{contactEmail}</a> },
+            { title: t("provider.contact"), text: <Link href="/contact">{common("pages.contact")}</Link> },
             { title: t("provider.vatId"), text: `${provider.vatId} (§ 27a UStG)` },
           ]}
         />
+      </Part>
+      <Part id="scope" title={t("scope.title")}>
+        <div className="prose">
+          <p>{t.rich("scope.text", rich)}</p>
+        </div>
       </Part>
       <Part id="responsible" title={t("responsible.title")}>
         <div className="prose">

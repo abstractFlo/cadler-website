@@ -565,6 +565,44 @@
     background: var(--link);
   }
 
+  .button:disabled {
+    background: var(--ink-3);
+  }
+
+  .contact-form {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+    max-width: 66ch;
+
+    label {
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      font: 600 1.1875rem/1.35 var(--font-lettering);
+    }
+    :is(input, textarea) {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--ink-3);
+      background: var(--paper-2);
+      color: var(--ink);
+      font: 400 var(--text-m)/1.55 var(--font-sans);
+    }
+    textarea {
+      resize: vertical;
+    }
+    /* Not `display: none`, which programs look for */
+    .honeypot {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
   /* Terms and what they mean, ruled like a parts list */
   .terms {
     display: grid;

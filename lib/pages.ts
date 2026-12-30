@@ -11,6 +11,7 @@ export const pageRoutes = {
   ai: "/ai",
   openscad: "/openscad-alternative",
   changelog: "/changelog",
+  contact: "/contact",
   legalNotice: "/legal-notice",
   privacy: "/privacy",
 } as const satisfies Record<string, Route>;
@@ -45,6 +46,7 @@ export const footerPages = [
   { name: "ai", href: "/ai" },
   { name: "openscad", href: "/openscad-alternative" },
   { name: "changelog", href: "/changelog" },
+  { name: "contact", href: "/contact" },
   { name: "legalNotice", href: "/legal-notice" },
   { name: "privacy", href: "/privacy" },
 ] as const satisfies NavigationItem[];

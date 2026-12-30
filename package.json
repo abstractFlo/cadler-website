@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "check:messages": "node scripts/check-messages.mts",
+    "check:contact": "node --test contact/server.test.mts",
     "icons": "node scripts/generate-icons.mts",
     "sync:cadler": "node scripts/sync-cadler.mts",
     "build:stage": "node scripts/build-stage-part.mts"
@@ -16,6 +17,7 @@
   "dependencies": {
     "next": "16.4.5",
     "next-intl": "4.17.5",
+    "nodemailer": "11.4.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "three": "0.187.0"
@@ -24,6 +26,7 @@
     "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",

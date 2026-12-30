@@ -28,6 +28,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm lint` | ESLint |
 | `pnpm typecheck` | TypeScript without emitting; needs a build or `pnpm exec next typegen` before the first run |
 | `pnpm check:messages` | Checks that both languages have the same texts, tags and values |
+| `pnpm check:contact` | Tests the service of the contact form |
 | `pnpm icons` | Makes favicon and app icons from `lib/logo.ts` |
 | `pnpm sync:cadler` | Copies version, pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
 | `pnpm build:stage` | Builds the part of the 3D opening with cadler's kernel (same checkout) |
@@ -38,6 +39,12 @@ pnpm dev          # http://localhost:3000
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@<host of NEXT_PUBLIC_SITE_URL>` | Contact address on the pages |
 
 Both are built into the static files, so a change needs a new build.
+
+The contact form (`/kontakt`) is the one thing that needs more than static files: `contact/` is a small service that
+passes each message on as an email and stores nothing. A hidden field, the honeypot, keeps out programs that send
+spam. It runs beside nginx from the same image and takes its mailbox from `CONTACT_EMAIL`, `SMTP_HOST`, `SMTP_PORT`,
+`SMTP_USER` and `SMTP_PASSWORD`, set on GitHub (`.github/workflows/release.yml`). With `pnpm dev` there is no service,
+so the form says that it could not send.
 
 Every push is checked on GitHub: texts, types, lint, and the built site in a
 container with its pages, redirects and 404s (`scripts/check-image.sh`). To try
@@ -60,6 +67,7 @@ messages/de/ en/      the texts, one file per page or part of a page; meta.json 
 i18n/                 languages, addresses and links
 components/           sheet building blocks, masthead, title block, stage/ (the 3D opening)
 lib/                  pages and navigation, metadata, and texts that come with facts (changelog, comparison)
+contact/              the service that sends the contact form as an email
 content/              what `pnpm sync:cadler` copied from cadler
 docker/               nginx configuration of the container
 ```

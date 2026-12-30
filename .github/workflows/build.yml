@@ -28,6 +28,7 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:messages
+      - run: pnpm check:contact
       # The types of the routes, which the type check needs, exist only after this
       - run: pnpm exec next typegen
       - run: pnpm typecheck

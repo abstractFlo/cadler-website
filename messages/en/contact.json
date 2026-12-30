@@ -1,0 +1,16 @@
+{
+  "stamp": "Write to us",
+  "title": "Contact",
+  "lead": "Questions, bugs or wishes about cadler? Write to us here or at <mail></mail>.",
+  "form": {
+    "title": "Message",
+    "email": "Your email address",
+    "message": "Your message",
+    "honeypot": "Website (please leave empty)",
+    "send": "Send message",
+    "sending": "Sending …",
+    "sent": "Thank you, your message has arrived. We will answer you by email.",
+    "failed": "The message could not be sent. Try again in a moment or write to <mail></mail>.",
+    "privacy": "What happens to your details is explained under <toPrivacy>Privacy</toPrivacy>."
+  }
+}

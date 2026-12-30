@@ -1,0 +1,16 @@
+{
+  "stamp": "Schreib uns",
+  "title": "Kontakt",
+  "lead": "Fragen, Fehler oder Wünsche zu cadler? Schreib uns hier oder an <mail></mail>.",
+  "form": {
+    "title": "Nachricht",
+    "email": "Deine E-Mail-Adresse",
+    "message": "Deine Nachricht",
+    "honeypot": "Website (bitte leer lassen)",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet …",
+    "sent": "Danke, deine Nachricht ist angekommen. Wir antworten dir per E-Mail.",
+    "failed": "Die Nachricht konnte nicht gesendet werden. Versuch es gleich noch einmal oder schreib an <mail></mail>.",
+    "privacy": "Was mit deinen Angaben geschieht, steht unter <toPrivacy>Datenschutz</toPrivacy>."
+  }
+}

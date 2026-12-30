@@ -14,10 +14,15 @@
 # Variables (Settings -> Secrets and variables -> Actions -> Variables):
 #   SITE_URL          https://<domain> of the site, the same that build.yml uses
 #   ALIAS_DOMAIN      second domain, redirects to SITE_URL with the same path (cadler.app)
+#   CONTACT_EMAIL     optional, the mailbox that the contact form writes to, otherwise hello@<domain>
+#   SMTP_HOST         mail server that takes the form's messages
+#   SMTP_PORT         optional, otherwise 465
+#   SMTP_USER         user of that mailbox
 # Secrets (same page, Secrets):
 #   SSH_DEPLOY_KEY    private deploy key for the server, the whole file
 #   SSH_KNOWN_HOSTS   the server's host key (ssh-keyscan <server>)
 #   DEPLOY_HOST       ssh://<user>@<server>
+#   SMTP_PASSWORD     password of the mailbox
 name: Release
 
 on:
@@ -138,10 +143,21 @@ jobs:
       RELEASE_VERSION: ${{ needs.release.outputs.version }}
       SITE_URL: ${{ vars.SITE_URL }}
       ALIAS_DOMAIN: ${{ vars.ALIAS_DOMAIN }}
+      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+      SMTP_HOST: ${{ vars.SMTP_HOST }}
+      SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
+      SMTP_USER: ${{ vars.SMTP_USER }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: The mailbox of the contact form is set
+        env:
+          HAS_PASSWORD: ${{ secrets.SMTP_PASSWORD != '' }}
+        run: |
+          if [ -z "$SMTP_HOST" ] || [ -z "$SMTP_USER" ] || [ "$HAS_PASSWORD" != true ]; then
+            echo "::error::SMTP_HOST, SMTP_USER (variables) or SMTP_PASSWORD (secret) is missing"; exit 1
+          fi
       - name: The way to the server
         env:
           SSH_DEPLOY_KEY: ${{ secrets.SSH_DEPLOY_KEY }}
@@ -157,8 +173,12 @@ jobs:
         run: |
           SITE_DOMAIN="${SITE_URL#*://}"; SITE_DOMAIN="${SITE_DOMAIN%%/*}"
           echo "SITE_DOMAIN=${SITE_DOMAIN#www.}" >> "$GITHUB_ENV"
+          echo "CONTACT_EMAIL=${CONTACT_EMAIL:-hello@${SITE_DOMAIN#www.}}" >> "$GITHUB_ENV"
       - name: What would start on the server (dry run)
         if: inputs.dry_run
+        # The stack is shown, so the password stays out of it
+        env:
+          SMTP_PASSWORD: not shown
         run: |
           docker version --format 'Docker {{.Server.Version}} on the server'
           # Says that the server takes stacks. Its name and its other services stay out of the log
@@ -175,6 +195,7 @@ jobs:
         if: ${{ !inputs.dry_run }}
         env:
           TOKEN: ${{ github.token }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: |
           printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           # The network shared with the reverse proxy; created once if it is missing

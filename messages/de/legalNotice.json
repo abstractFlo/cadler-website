@@ -7,7 +7,12 @@
     "address": "Anschrift",
     "country": "Deutschland",
     "email": "E-Mail",
+    "contact": "Kontaktformular",
     "vatId": "Umsatzsteuer-ID"
+  },
+  "scope": {
+    "title": "Geltung",
+    "text": "Dieses Impressum gilt für cadler.de und für die Web-App unter <toWebApp>app.cadler.de</toWebApp>."
   },
   "responsible": {
     "title": "Verantwortlich für den Inhalt",

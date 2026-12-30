@@ -3,7 +3,7 @@
   "title": "Datenschutz",
   "summary": {
     "title": "Kurz gesagt",
-    "text": "Diese Website setzt keine Cookies, speichert auch sonst nichts in deinem Browser, nutzt keine Analyse- oder Werbedienste und lädt nichts von fremden Servern, auch keine Schriften. Verarbeitet wird nur, was der Server braucht, um dir die Seiten auszuliefern, und was du uns selbst per E-Mail schickst."
+    "text": "cadler.de und die Web-App setzen keine Cookies, nutzen keine Analyse- oder Werbedienste und laden nichts von fremden Servern, auch keine Schriften. cadler.de speichert auch sonst nichts in deinem Browser; die Web-App hebt dort deine Teile und Einstellungen auf. Verarbeitet wird nur, was der Server braucht, um dir die Seiten auszuliefern, und was du uns selbst per E-Mail oder über das Kontaktformular schickst."
   },
   "responsible": {
     "title": "Verantwortlich",
@@ -11,13 +11,20 @@
   },
   "hosting": {
     "title": "Server und Logdateien",
-    "server": "Die Website läuft auf einem Cloud-Server, den wir bei {host}, {hostAddress}, gemietet haben. Der Server steht in einem Rechenzentrum in Nürnberg; eine Übermittlung in Drittländer findet nicht statt. Mit Hetzner haben wir einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO geschlossen; mehr in der <toHost>Datenschutzerklärung von Hetzner</toHost>.",
+    "server": "cadler.de und die Web-App unter app.cadler.de laufen auf einem Cloud-Server, den wir bei {host}, {hostAddress}, gemietet haben. Der Server steht in einem Rechenzentrum in Nürnberg; eine Übermittlung in Drittländer findet nicht statt. Mit Hetzner haben wir einen Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO geschlossen; mehr in der <toHost>Datenschutzerklärung von Hetzner</toHost>.",
     "logs": "Damit dir die Seite angezeigt werden kann, muss der Server deine IP-Adresse beim Aufruf technisch verarbeiten. In den Zugriffsprotokollen speichern wir Datum und Uhrzeit, die aufgerufene Adresse mit Statuscode und Datenmenge, die Seite, von der du kommst, und die Angaben deines Browsers. <b>Deine IP-Adresse speichern wir dort nicht.</b>",
     "purpose": "Das dient dazu, die Seite auszuliefern und den Betrieb sicher zu halten. Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Die Protokolle sind auf höchstens {logLimit} begrenzt; ist das erreicht, werden die ältesten Einträge überschrieben."
   },
+  "webApp": {
+    "title": "Web-App",
+    "storage": "Die Web-App rechnet in deinem Browser. Deine Teile, Entwürfe, geladenen Schriften und Einstellungen speichert sie nur dort (Local Storage und IndexedDB). <b>Sie werden nicht an uns übertragen.</b>",
+    "purpose": "Das ist nötig, damit du weiterarbeiten kannst, wo du aufgehört hast, und braucht deshalb keine Einwilligung (§ 25 Abs. 2 Nr. 2 TDDDG). Die Daten bleiben, bis du sie in der Web-App entfernst oder in deinem Browser die Websitedaten von app.cadler.de löschst.",
+    "report": "Meldest du in der Web-App einen Fehler, öffnet sich GitHub in einem neuen Tab, mit dem vorausgefüllten Bericht in der Adresse. GitHub erhält ihn also schon beim Öffnen; veröffentlicht wird er erst, wenn du ihn dort abschickst. Es gilt die Datenschutzerklärung von GitHub."
+  },
   "email": {
-    "title": "Kontakt per E-Mail",
-    "text": "Schreibst du uns, verarbeiten wir deine Adresse und deine Nachricht, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag geht, sonst lit. f. Wir löschen die Nachricht, wenn sie erledigt ist und keine Aufbewahrungspflicht entgegensteht."
+    "title": "Kontakt",
+    "text": "Schreibst du uns, verarbeiten wir deine Adresse und deine Nachricht, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag geht, sonst lit. f. Wir löschen die Nachricht, wenn sie erledigt ist und keine Aufbewahrungspflicht entgegensteht.",
+    "form": "Das Kontaktformular schickt uns deine Adresse und deine Nachricht als E-Mail; auf dem Webserver wird davon nichts gespeichert. Gegen Missbrauch zählt der Server im Arbeitsspeicher, wie oft von deiner IP-Adresse aus gesendet wird. Unser Postfach liegt bei der goneo Internet GmbH."
   },
   "links": {
     "title": "Links zu anderen Seiten",
