@@ -1,19 +1,19 @@
 {
   "home": {
     "title": "cadler – parametric code CAD for 3D printing",
-    "description": "Open-source CAD where every part is readable code. Build with the mouse or in code, change dimensions with sliders and export 3MF, STL and STEP."
+    "description": "Open-source CAD where every part is readable code. Build with the mouse or in code, change dimensions with sliders, and export 3MF, STL, and STEP."
   },
   "gettingStarted": {
     "title": "Getting started: your first part in cadler",
-    "description": "How to start with cadler: open an example, try the sliders, build your own part and export it for your slicer. With the mouse or as code."
+    "description": "How to start with cadler: open an example, try the sliders, build your own part, and export it for your slicer. With the mouse or as code."
   },
   "printing": {
     "title": "CAD for 3D printing: from the part to your slicer",
-    "description": "Your part as 3MF for Bambu Studio, OrcaSlicer, PrusaSlicer or Cura, with its colours and names. Plus threads that print without support."
+    "description": "Your part as 3MF for Bambu Studio, OrcaSlicer, PrusaSlicer, or Cura, with its colors and names. Plus threads that print without support."
   },
   "ai": {
     "title": "CAD with AI: what is planned for cadler",
-    "description": "With the desktop app you’ll be able to connect Claude, ChatGPT, Gemini and others to cadler. How it will work and what you can do today."
+    "description": "With the desktop app you’ll be able to connect Claude, ChatGPT, Gemini, and others to cadler. How it will work and what you can do today."
   },
   "openscad": {
     "title": "OpenSCAD alternative with exact geometry and STEP",
@@ -21,7 +21,7 @@
   },
   "changelog": {
     "title": "Changelog: what is new in cadler",
-    "description": "The highlights of cadler, day by day: threads, loading STEP, the configurator, colours, slicers and more."
+    "description": "The highlights of cadler, day by day: threads, loading STEP, the configurator, colors, slicers, and more."
   },
   "changelogPage": {
     "title": "Changelog, page {page}",

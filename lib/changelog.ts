@@ -1,7 +1,6 @@
 /**
  * The highlights of cadler v2, for /changelog: only what people notice, written
- * by hand from the `feat` commits of its git log, up to the commit in
- * content/release.json. The full changelog belongs to cadler's GitHub
+ * by hand from the `feat` commits of its git log, up to the newest day here. The full changelog belongs to cadler's GitHub
  * repository. Newest day first; the pages follow from the length of the list.
  */
 import type { Route } from "@/i18n/navigation";
@@ -46,8 +45,8 @@ export const changelogDays: ChangelogDay[] = [
       en: {
         title: "Changing faces, matching filaments",
         entries: [
-          "Faces of a finished body can be moved, deleted and replaced, in the code and with the mouse.",
-          "For coloured parts you assign a filament to each colour, and cadler suggests the closest match.",
+          "Faces of a finished body can be moved, deleted, and replaced, in the code and with the mouse.",
+          "For colored parts you assign a filament to each color, and cadler suggests the closest match.",
           "If the slicer is already open, the part arrives in that window.",
           "Mistype a name or an option, and cadler names the one you probably meant.",
         ],
@@ -71,8 +70,8 @@ export const changelogDays: ChangelogDay[] = [
       en: {
         title: "Loading STEP, splitting, tabs",
         entries: [
-          "STEP files can be loaded, with their assemblies, colours and names.",
-          "A body can be split in two at a plane, a face or a line.",
+          "STEP files can be loaded, with their assemblies, colors, and names.",
+          "A body can be split in two at a plane, a face, or a line.",
           "Several parts are open at once, each in a tab of its own.",
           "The exploded view takes the bodies apart without changing the part.",
           "Bodies can be put together in groups.",
@@ -97,15 +96,15 @@ export const changelogDays: ChangelogDay[] = [
         ],
       },
       en: {
-        title: "Colours, SVG and DXF, units",
+        title: "Colors, SVG and DXF, units",
         entries: [
-          "Bodies and faces take a colour, and the 3MF file carries it.",
+          "Bodies and faces take a color, and the 3MF file carries it.",
           "SVG and DXF files can be inserted into a sketch, as a whole or as single shapes.",
-          "For each part you choose millimetres, centimetres or inches.",
+          "For each part you choose millimeters, centimeters, or inches.",
           "Patterns of shapes or bodies follow a path.",
           "Planes and axes can have a name.",
           "Single steps can be switched off and on again while their code stays.",
-          "Panels dock at the left, the right or the bottom.",
+          "Panels dock at the left, the right, or the bottom.",
         ],
       },
     },
@@ -129,9 +128,9 @@ export const changelogDays: ChangelogDay[] = [
         entries: [
           "The configurator changes the values you release without touching the code, and remembers variants.",
           "A part goes straight to the slicer. cadler finds it, or you choose one.",
-          "Five themes, and one of your own made from up to six colours.",
-          "A start screen with recent parts, folders, projects and examples.",
-          "The section view cuts at a plane, a face or an edge.",
+          "Five themes, and one of your own made from up to six colors.",
+          "A start screen with recent parts, folders, projects, and examples.",
+          "The section view cuts at a plane, a face, or an edge.",
           "cadler also runs without a window, as a service or so that an AI can build in a file.",
         ],
       },
@@ -175,11 +174,11 @@ export const changelogDays: ChangelogDay[] = [
         ],
       },
       en: {
-        title: "Several bodies, tubes and springs",
+        title: "Several bodies, tubes, and springs",
         entries: [
-          "A part can have several bodies that you move, turn, mirror and copy.",
+          "A part can have several bodies that you move, turn, mirror, and copy.",
           "Tubes along a path, blends between shapes, and springs.",
-          "Distances, angles and diameters are measured with a click.",
+          "Distances, angles, and diameters are measured with a click.",
           "Every command is explained in English and German.",
         ],
       },
@@ -201,7 +200,7 @@ export const changelogDays: ChangelogDay[] = [
       en: {
         title: "Screws, threads, STEP",
         entries: [
-          "Holes for screws, threads, turned bodies and leaning walls.",
+          "Holes for screws, threads, turned bodies, and leaning walls.",
           "Bodies can be hollowed out, and turned and tapered as they are pulled up.",
           "A number becomes a slider with one click.",
           "Sketches with rules that settle every dimension.",
@@ -225,7 +224,7 @@ export const changelogDays: ChangelogDay[] = [
       en: {
         title: "Rounding, history, two languages",
         entries: [
-          "Edges can be rounded with a click, in the code or by an AI.",
+          "Edges can be rounded with a click, in the code, or by an AI.",
           "Sizes are pulled with an arrow.",
           "A history of the steps, saving and opening files, STL export.",
           "cadler speaks English and German.",
@@ -274,7 +273,7 @@ export const changelogDays: ChangelogDay[] = [
           "cadler starts over: a new app for the desktop and the browser. Everything the proof of concept taught goes into it.",
           "The interface is built anew in React. Before, it was plain TypeScript without a framework.",
           "Speed counts from the start: after a change, the kernel builds on what is already there instead of computing everything again.",
-          "The new geometry kernel builds its first boxes, cylinders, cuts and unions, and every face has a name.",
+          "The new geometry kernel builds its first boxes, cylinders, cuts, and unions, and every face has a name.",
         ],
       },
     },

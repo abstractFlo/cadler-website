@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import {
   comparisonDate,
+  comparisonVersion,
   comparisonRows,
   comparisonSources,
   comparisonTools,
@@ -10,7 +11,6 @@ import {
 } from "@/lib/comparison";
 import { formatDate, formatMs } from "@/lib/format";
 import { measuredCommits, measuredName, measuredOn, measuredParts, measuringMachine } from "@/lib/measurements";
-import { release } from "@/lib/release";
 import { contactEmail } from "@/lib/site";
 
 /** The scale the times are drawn on, in milliseconds. */
@@ -125,7 +125,7 @@ export function ComparisonTable() {
       <div className="mt-3 grid gap-3">
         <p className="note">
           {t.rich("note", {
-            version: release.version,
+            version: comparisonVersion,
             date: formatDate(locale, comparisonDate),
             mail: () => <a href={`mailto:${contactEmail}`}>{contactEmail}</a>,
           })}

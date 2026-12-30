@@ -1,30 +1,57 @@
 {
+  "opening": {
+    "title": "Teile, als Code geschrieben.",
+    "lead": "Ein Teil in cadler ist eine Textdatei. Die kannst du selbst tippen. Arbeitest du mit der Maus, schreibt cadler jeden Schritt in dieselbe Datei. Entstanden ist cadler für den 3D-Druck, bauen kannst du damit auch anderes.",
+    "preview": "Die Web-App ist noch eine Vorschau, nicht für den produktiven Einsatz. Auf dem Smartphone läuft sie nicht richtig.",
+    "alt": "Ein Lautstärkeregler in cadler, mit dunklem Gehäuse, hellem Deckel und orangefarbenem Drehknopf, daneben sein Code",
+    "caption": "Ein Lautstärkeregler in cadler. Gehäuse, Deckel und Knopf entstehen aus einem einzigen Text."
+  },
+  "code": {
+    "title": "Jedes Teil ist Code",
+    "text": "Das Gehäuse braucht drei Schritte: Umriss zeichnen, extrudieren, aushöhlen. Geschrieben wird in JavaScript oder TypeScript, mit den Befehlen von cadler.",
+    "sliders": "Jeder Wert mit <code>param()</code> bekommt einen Regler. Machst du das Gehäuse breiter, passt sich alles an, was darauf aufbaut.",
+    "label": "Das Gehäuse des Lautstärkereglers",
+    "exploded": {
+      "title": "Explosionsansicht",
+      "text": "Gehäuse, Deckel und Knopf sind eigene Körper. Im 3MF behält jeder Namen und Farben.",
+      "alt": "Gehäuse, Deckel und Knopf des Lautstärkereglers auseinandergezogen"
+    },
+    "section": {
+      "title": "Schnittansicht",
+      "text": "Du schneidest an einer Ebene, einer Fläche oder einer Kante. Hier läuft der Schnitt durch zwei Schraublöcher.",
+      "alt": "Der Lautstärkeregler vorne aufgeschnitten, die Schnittflächen sind grün"
+    }
+  },
   "why": {
     "title": "Warum cadler",
     "oneText": {
-      "title": "Code und Maus, ein Teil",
-      "text": "Jeder Klick ändert den Code, und du kannst ihn einzeln rückgängig machen. Code und 3D-Ansicht zeigen immer denselben Stand."
+      "title": "Ein Text für beides",
+      "text": "Jeder Klick ändert den Code. Du kannst Schritte einzeln zurücknehmen, und die 3D-Ansicht zeigt immer den aktuellen Stand."
     },
     "readable": {
-      "title": "Lesbar",
-      "text": "Flächen haben Namen. <code>plate.top</code> ist die Oberseite der Platte, auch wenn du die Platte später breiter machst."
+      "title": "Flächen haben Namen",
+      "text": "<code>plate.top</code> ist die Oberseite. Das bleibt so, auch wenn du die Platte später breiter machst."
     },
     "noGuessing": {
-      "title": "Klare Fehlermeldungen",
-      "text": "Lässt sich etwas nicht bauen, sagt dir cadler, in welcher Zeile es hakt und warum."
+      "title": "Fehlermeldungen",
+      "text": "cadler nennt Zeile und Grund."
     },
     "fast": {
-      "title": "Schnell genug zum Probieren",
-      "text": "Du änderst eine Zahl, und selbst ein Gehäuse mit 735 Flächen ist nach rund {time} neu berechnet."
+      "title": "Rechenzeit",
+      "text": "Du änderst eine Zahl. Selbst ein Gehäuse mit 735 Flächen ist in der Desktop-App nach rund {time} neu berechnet."
+    },
+    "exact": {
+      "title": "Exakte Flächen",
+      "text": "cadler rechnet mit exakten Flächen. Eine Bohrung ist deshalb ein echter Zylinder und bleibt es, wenn du die STEP-Datei in einem anderen CAD-Programm öffnest."
     },
     "local": {
-      "title": "Lokal und frei",
-      "text": "Du brauchst kein Konto und keine Cloud. Dein Teil ist eine Textdatei, und cadler ist quelloffen unter MIT oder Apache 2.0."
+      "title": "Deine Dateien",
+      "text": "Kein Konto. Deine Dateien bleiben auf deinem Rechner. Der Code steht unter MIT oder Apache 2.0, das Repository folgt."
     }
   },
   "codeAndMouse": {
     "title": "Code und Maus",
-    "text": "Du musst nicht programmieren können. Alles, was du mit der Maus machst, schreibt cadler als Code mit. Zieh also, bis es ungefähr passt, und trag danach im Code den genauen Wert ein.",
+    "text": "Programmieren musst du dafür nicht können. cadler schreibt mit, was du mit der Maus tust. Ich ziehe meist erst, bis es ungefähr passt. Den genauen Wert trage ich danach im Code ein.",
     "film": {
       "label": "Film: Ein Rechteck wird mit der Maus gezeichnet und hochgezogen, ein runder Knopf daraufgesetzt und die Kanten werden abgerundet, während sich daneben der Code schreibt",
       "caption": "Zeichnen, extrudieren, abrunden, alles mit der Maus. Den Code rechts schreibt cadler dabei mit.",
@@ -80,17 +107,17 @@
   },
   "measurements": {
     "title": "Messwerte",
-    "text": "Beim Ausprobieren will niemand warten. Deshalb haben wir gemessen, wie lange cadler braucht, um ein Teil nach einer geänderten Zahl neu anzuzeigen. Getestet haben wir mit besonders aufwendigen Teilen."
+    "text": "Gemessen wurde die Zeit von der geänderten Zahl bis zum neuen Bild. Die Testteile sind absichtlich aufwendig."
   },
   "comparison": {
     "title": "Im Vergleich",
-    "text": "Es gibt mehrere CAD-Programme, in denen man Teile als Code schreibt. Bei cadler arbeitest du mit Code und Maus am selben Teil, die Geometrie ist exakt, und alles läuft auf deinem Rechner. Dafür ist cadler jünger als die anderen. <toOpenscad>cadler und OpenSCAD im Detail</toOpenscad>"
+    "text": "Code-CAD gibt es mehrfach. In cadler ändern Code und Maus dasselbe Teil, die Geometrie ist exakt, gerechnet wird auf deinem Rechner. Es ist aber noch jung: Version 1 steht aus. <toOpenscad>cadler und OpenSCAD im Detail</toOpenscad>"
   },
   "ai": {
     "title": "Mit KI",
-    "text": "Später kannst du deine eigene KI mit cadler verbinden, zum Beispiel Claude. Sie baut dann Teile im selben Code wie du. Dafür braucht es die Desktop-App, die es noch nicht zum Herunterladen gibt. In der Web-App geht das nicht.",
+    "text": "Später kannst du deine eigene KI mit cadler verbinden, zum Beispiel Claude. Sie baut dann Teile im selben Code wie du. Das geht nur mit der Desktop-App, die es noch nicht zum Download gibt.",
     "prompt": "Stifthalter, 90 mm hoch, sechseckig, leicht verdreht",
-    "note": "Bis dahin kannst du alles selbst bauen, mit der Maus oder im Code. <toAi>So wird es funktionieren</toAi>"
+    "note": "Bis dahin baust du selbst, mit der Maus oder im Code. <toAi>So wird es funktionieren</toAi>"
   },
   "formats": {
     "title": "Import und Export",
@@ -110,11 +137,11 @@
   },
   "origin": {
     "title": "Woher es kommt",
-    "text1": "Ich bin Softwarearchitekt, kein Konstrukteur. Wenn ich ein Teil brauche, denke ich nicht in Linien, sondern in Maßen: 80 mm breit, 2 mm Wand, die Löcher 10 mm vom Rand. Klassische CAD-Programme wollen, dass ich das zeichne. Das geht, aber für mich fühlt es sich falsch herum an. Also habe ich mir das Werkzeug gebaut, das ich selbst haben wollte.",
-    "text2": "In cadler schreibst du ein Teil so auf, wie du es jemandem erklären würdest, und jede Zahl, die sich ändern darf, wird ein Regler. Weil ein Modell eine ganz normale Textdatei ist, kann ich es behandeln wie meinen übrigen Code: vergleichen, versionieren, für eine Variante drei Werte ändern, statt die Zeichnung zu kopieren.",
-    "text3": "Angefangen hat es mit den Aufträgen in meiner Werkstatt <toFlowcreate>Flowcreate</toFlowcreate>. Heute ist cadler für alle gedacht, die Teile lieber beschreiben als zeichnen.",
+    "text1": "Ich bin Softwarearchitekt. Konstrukteur bin ich keiner. Brauche ich ein Teil, habe ich zuerst Maße im Kopf: 80 mm breit, 2 mm Wand, die Löcher 10 mm vom Rand. Klassische CAD-Programme wollen, dass ich das zeichne. Das geht, aber für mich fühlt es sich falsch herum an. Also habe ich mir das Werkzeug gebaut, das ich selbst haben wollte.",
+    "text2": "In cadler schreibe ich ein Teil so auf, wie ich es jemandem erklären würde. Jede Zahl, die sich ändern darf, wird ein Regler. Weil ein Modell eine normale Textdatei ist, behandle ich es wie meinen übrigen Code: Ich vergleiche und versioniere es. Für eine Variante ändere ich drei Werte.",
+    "text3": "Angefangen hat es mit den Aufträgen in meiner Werkstatt <toFlowcreate>Flowcreate</toFlowcreate>. Inzwischen ist es für alle gedacht, die ein Teil über seine Maße beschreiben wollen.",
     "quote1": "„Den größten Teil des Codes von cadler schreibt Claude. Ich kümmere mich um das, was davor und danach kommt: wie alles zusammenhängt, und ob eine Änderung wirklich passt, bevor sie bleibt. Soll etwas schneller werden, messen wir vorher und nachher.",
-    "quote2": "Für mich ist das der Unterschied zu Vibe Coding: Ich möchte verstehen, warum etwas läuft, nicht nur sehen, dass es läuft. Dass ich das beurteilen kann, verdanke ich meinem Beruf. Code lesen, Architekturen abwägen und Entscheidungen begründen, das mache ich auch sonst jeden Tag.“",
+    "quote2": "Mit Vibe Coding hat das für mich wenig zu tun. Ich will verstehen, warum etwas läuft. Dass ich das beurteilen kann, verdanke ich meinem Beruf. Code lesen, Architekturen abwägen und Entscheidungen begründen, das mache ich auch sonst jeden Tag.“",
     "author": "Florian Uhlrich, Softwarearchitekt",
     "withClaude": "cadler entsteht mit Claude"
   },
@@ -134,7 +161,7 @@
     },
     "chat": {
       "title": "Chat im Programm",
-      "text": "cadler hat keinen eigenen Chat. Mit der Desktop-App verbindest du später deine eigene KI."
+      "text": "cadler hat keinen eigenen Chat. Gechattet wird in deinem KI-Programm."
     },
     "strength": {
       "title": "Festigkeitsberechnung",

@@ -1,49 +1,76 @@
 {
+  "opening": {
+    "title": "Parts, written as code.",
+    "lead": "A part in cadler is a text file. You can type it yourself. Work with the mouse, and cadler writes every step into the same file. cadler was built with 3D printing in mind, though you can model anything else with it too.",
+    "preview": "The web app is still a preview and not ready for production use. It doesn’t work well on phones.",
+    "alt": "A volume control in cadler, with a dark housing, a light lid, and an orange knob, next to its code",
+    "caption": "A volume control in cadler. The housing, lid, and knob all come from a single text file."
+  },
+  "code": {
+    "title": "Every part is code",
+    "text": "The housing takes three steps: sketch the outline, extrude it, and shell it. You write JavaScript or TypeScript, using cadler’s commands.",
+    "sliders": "Every value with <code>param()</code> gets a slider. Make the housing wider, and everything built on it updates.",
+    "label": "The volume control’s housing",
+    "exploded": {
+      "title": "Exploded view",
+      "text": "The housing, lid, and knob are separate bodies. Each keeps its name and colors in the 3MF file.",
+      "alt": "Housing, lid and knob of the volume control drawn apart"
+    },
+    "section": {
+      "title": "Section view",
+      "text": "Cut along a plane, a face, or an edge. Here, the cut goes through two screw holes.",
+      "alt": "The volume control with the front cut away, cut faces shown in green"
+    }
+  },
   "why": {
     "title": "Why cadler",
     "oneText": {
-      "title": "Code and mouse, one part",
-      "text": "Every click changes the code, and you can undo each one. The code and the 3D view always match."
+      "title": "One file for both",
+      "text": "Every click updates the code. You can undo individual steps, and the 3D view always reflects the file."
     },
     "readable": {
-      "title": "Readable",
-      "text": "Faces have names. <code>plate.top</code> is the top of the plate, even if you make the plate wider later."
+      "title": "Faces have names",
+      "text": "<code>plate.top</code> is the top face, and it still is after you make the plate wider."
     },
     "noGuessing": {
-      "title": "Clear error messages",
-      "text": "If something can’t be built, cadler tells you which line is the problem and why."
+      "title": "Error messages",
+      "text": "cadler names the line and the reason."
     },
     "fast": {
-      "title": "Fast enough to try things",
-      "text": "Change a number, and even an enclosure with 735 faces is recomputed in about {time}."
+      "title": "Rebuild time",
+      "text": "Change a number. In the desktop app, even an enclosure with 735 faces rebuilds in about {time}."
+    },
+    "exact": {
+      "title": "Exact surfaces",
+      "text": "cadler uses exact geometry. A hole is a true cylinder, and it’s still one when you open the STEP file in another CAD program."
     },
     "local": {
-      "title": "Local and free",
-      "text": "No account, no cloud. Your part is a text file, and cadler is open source under MIT or Apache 2.0."
+      "title": "Your files",
+      "text": "No account. Your files stay on your computer. The code is licensed under MIT or Apache 2.0. The repository isn’t public yet."
     }
   },
   "codeAndMouse": {
     "title": "Code and mouse",
-    "text": "You don’t need to know how to program. cadler turns everything you do with the mouse into code. Drag until it looks about right, then type the exact value.",
+    "text": "You don’t need to know how to program. cadler turns what you do with the mouse into code. I usually drag until it’s about right, then type the exact value into the code.",
     "film": {
-      "label": "Film: a rectangle is drawn with the mouse and pulled up, a round knob is put on it and the edges are rounded, while the code writes itself beside it",
-      "caption": "Drawing, extruding, rounding, all with the mouse. cadler writes the code on the right as you go.",
-      "play": "Play film",
+      "label": "Video: a rectangle is drawn with the mouse and pulled up, a round knob is added on top, and the edges are rounded, as the code appears next to it",
+      "caption": "Sketch, extrude, and round, all with the mouse. cadler writes the code on the right as you go.",
+      "play": "Play video",
       "pause": "Pause",
       "resume": "Resume",
       "again": "Play again"
     },
-    "table": "The same steps in the code and with the mouse",
+    "table": "The same steps in code and with the mouse",
     "task": "Task",
-    "inCode": "In the code",
+    "inCode": "In code",
     "byMouse": "With the mouse",
     "tasks": {
-      "slider": { "task": "A dimension as a slider", "mouse": "Pull the slider under “Parameters”" },
-      "extrude": { "task": "A body from a sketch", "mouse": "Choose “Extrude”, pull the arrow" },
+      "slider": { "task": "Make a dimension a slider", "mouse": "Drag the slider under “Parameters”" },
+      "extrude": { "task": "Turn a sketch into a body", "mouse": "Choose “Extrude”, drag the arrow" },
       "fillet": { "task": "Round an edge", "mouse": "Click the edge, choose “Round”" },
-      "shell": { "task": "Hollow out", "mouse": "Click the face that should be open" },
-      "hole": { "task": "A hole for an M4", "mouse": "Click the face where it should go" },
-      "thread": { "task": "A thread", "mouse": "Click a post or a hole" }
+      "shell": { "task": "Hollow out", "mouse": "Click the face to leave open" },
+      "hole": { "task": "Add an M4 hole", "mouse": "Click where you want it" },
+      "thread": { "task": "Add a thread", "mouse": "Click a post or a hole" }
     }
   },
   "features": {
@@ -52,45 +79,45 @@
       "threads": {
         "name": "Real threads",
         "alt": "A screw with an M8 thread in cadler, with its code beside it",
-        "caption": "Real threads, metric like M8 or with your own dimensions."
+        "caption": "Real threads: metric sizes like M8, or your own dimensions."
       },
       "shapes": {
-        "name": "Free shapes",
+        "name": "Freeform shapes",
         "alt": "A twisted vase in cadler, with its six lines of code beside it",
-        "caption": "Free shapes: a twisted, hollow vase in six lines."
+        "caption": "Freeform shapes: a twisted, hollow vase in six lines of code."
       },
       "themes": {
-        "name": "Your own themes",
-        "alt": "cadler in the theme Blueprint",
-        "caption": "cadler comes with five themes, here “Blueprint”. You can create your own from any colours. The interface is available in English and German."
+        "name": "Custom themes",
+        "alt": "cadler with the Blueprint theme",
+        "caption": "cadler ships with five themes. This one is “Blueprint.” You can also make your own from any colors. The interface is available in English and German."
       }
     },
     "sketches": {
       "title": "Sketches",
-      "text": "With dimensions and rules, text in five included fonts or your own, and drawings from SVG and DXF."
+      "text": "Dimensions and constraints, text in five bundled fonts or your own, and drawings from SVG and DXF."
     },
     "bodies": {
       "title": "Bodies",
-      "text": "Extrude, revolve, sweep along a path or blend two shapes. Plus holes, threads, fillets, chamfers and patterns."
+      "text": "Extrude, revolve, sweep along a path, or loft between two shapes. Plus holes, threads, fillets, chamfers, and patterns."
     },
     "variants": {
       "title": "Variants",
-      "text": "Save several settings for one part, such as “Small” and “Large”."
+      "text": "Save several parameter sets for one part, such as “Small” and “Large”."
     }
   },
   "measurements": {
     "title": "Measurements",
-    "text": "Nobody wants to wait while trying things out. So we measured how long cadler takes to show a part again after a number changes, using especially demanding parts."
+    "text": "We measured the time from changing a number to seeing the updated model. We picked demanding test parts on purpose."
   },
   "comparison": {
     "title": "How it compares",
-    "text": "There are several CAD programs where you write parts as code. In cadler you use code and mouse on the same part, the geometry is exact, and everything runs on your computer. On the other hand, cadler is younger than the others. <toOpenscad>cadler and OpenSCAD in detail</toOpenscad>"
+    "text": "cadler isn’t the only code-based CAD tool. In cadler, code and mouse change the same part, the geometry is exact, and everything is computed on your machine. It’s still young, though: there’s no version 1 yet. <toOpenscad>cadler vs. OpenSCAD in detail</toOpenscad>"
   },
   "ai": {
     "title": "With AI",
-    "text": "Later you’ll be able to connect your own AI to cadler, Claude for example. It will build parts in the same code as you. This needs the desktop app, which isn’t available for download yet. It doesn’t work in the web app.",
+    "text": "You’ll be able to connect your own AI, such as Claude, to cadler. It’ll write the same code you do. That requires the desktop app, which isn’t available for download yet.",
     "prompt": "Pen holder, 90 mm tall, hexagonal, slightly twisted",
-    "note": "Until then, you can build everything yourself, with the mouse or in code. <toAi>How it will work</toAi>"
+    "note": "Until then, you do the building, with the mouse or in code. <toAi>How it will work</toAi>"
   },
   "formats": {
     "title": "Import and export",
@@ -101,44 +128,44 @@
     "out": "Export",
     "in": "Import",
     "both": "Import and export",
-    "own": "cadler’s own format",
-    "3mf": "For your slicer. Every body keeps its name and colours. <toPrinting>More on 3D printing</toPrinting>",
-    "stl": "For slicers and older programs. All bodies become one.",
-    "step": "Exact surfaces as AP214 for other CAD programs. You can move, subtract and rebuild imported parts.",
-    "drawings": "Inserted into a sketch as a drawing.",
-    "cdlr": "Your part’s code as a text file. If it uses imported files, cadler saves everything together as <code>.cdlp</code>."
+    "own": "cadler’s native format",
+    "3mf": "For your slicer. Every body keeps its name and colors. <toPrinting>More on 3D printing</toPrinting>",
+    "stl": "For slicers and older software. All bodies are merged into one.",
+    "step": "Exact geometry as STEP AP214 for other CAD programs. You can move, subtract, and rework imported parts.",
+    "drawings": "Imported into a sketch as a drawing.",
+    "cdlr": "Your part’s code as a text file. If it uses imported files, cadler bundles everything into a <code>.cdlp</code> file."
   },
   "origin": {
-    "title": "Where it comes from",
-    "text1": "I am a software architect, not a mechanical designer. When I need a part, I do not think in lines but in dimensions: 80 mm wide, a 2 mm wall, the holes 10 mm from the edge. Classic CAD programs want me to draw that. It works, but to me it feels the wrong way round. So I built the tool that I wanted to have myself.",
-    "text2": "In cadler you write a part down the way you would explain it to someone, and every number that may change becomes a slider. As a model is an ordinary text file, I can treat it like the rest of my code: compare it, version it, change three values for a variant instead of copying the drawing.",
-    "text3": "It began with the orders in my workshop, <toFlowcreate>Flowcreate</toFlowcreate>. Today cadler is meant for everyone who would rather describe parts than draw them.",
-    "quote1": "“Claude writes most of cadler’s code. I take care of what comes before and after: how everything fits together, and whether a change is really right before it stays. When something is to get faster, we measure before and after.",
-    "quote2": "For me, that is the difference from vibe coding: I want to understand why something works, not just see that it works. I can judge that because of my profession. Reading code, weighing up architectures and justifying decisions is what I do every day.”",
+    "title": "Where it came from",
+    "text1": "I’m a software architect. I’m not a mechanical engineer. When I need a part, I think in dimensions first: 80 mm wide, a 2 mm wall, the holes 10 mm from the edge. Traditional CAD programs want me to draw that. It works, but to me it feels backwards. So I built the tool I wanted for myself.",
+    "text2": "In cadler I write a part down the way I would explain it to someone. Any number that’s allowed to change becomes a slider. Since a model is a plain text file, I treat it like the rest of my code: I diff and version it. For a variant I change three values.",
+    "text3": "It started with jobs in my workshop, <toFlowcreate>Flowcreate</toFlowcreate>. Today it’s for anyone who wants to describe a part by its dimensions.",
+    "quote1": "“Claude writes most of cadler’s code. I handle the architecture and verification around it: how everything fits together, and whether a change actually holds up before it stays. When we want to speed something up, we benchmark before and after.",
+    "quote2": "To me this has little to do with vibe coding. I want to understand why something works. I can judge that because it’s my job. Reading code, weighing up architectures and justifying decisions is what I do every day.”",
     "author": "Florian Uhlrich, software architect",
-    "withClaude": "cadler is made with Claude"
+    "withClaude": "cadler is built with Claude"
   },
   "limits": {
-    "title": "What cadler does not do",
+    "title": "What cadler doesn’t do",
     "printCheck": {
-      "title": "Print check",
-      "text": "Your slicer shows you where the part needs support."
+      "title": "Printability check",
+      "text": "Your slicer shows you where the part needs supports."
     },
     "estimates": {
-      "title": "Time, material, price",
-      "text": "That depends on your printer and material. Your slicer works it out more accurately."
+      "title": "Print time, material, cost",
+      "text": "That depends on your printer and material. Your slicer estimates them better."
     },
     "profiles": {
       "title": "Printer and filament profiles",
       "text": "Those belong in the slicer. You set fits in the model."
     },
     "chat": {
-      "title": "Chat in the program",
-      "text": "cadler has no chat of its own. With the desktop app you’ll be able to connect your own AI."
+      "title": "Built-in chat",
+      "text": "cadler has no chat of its own. You chat in your AI client."
     },
     "strength": {
       "title": "Strength analysis",
-      "text": "It would take a lot of work and still be uncertain."
+      "text": "Implementing FEA would add a lot of complexity and still give unreliable results."
     }
   },
   "structuredData": {
@@ -147,6 +174,6 @@
     "mouse": "What you do with the mouse becomes code",
     "kernel": "Exact geometry kernel",
     "threads": "Metric threads and holes for screws",
-    "files": "Load STEP files, export to 3MF, STL and STEP"
+    "files": "Load STEP files, export to 3MF, STL, and STEP"
   }
 }

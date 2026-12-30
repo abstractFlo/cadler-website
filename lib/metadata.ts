@@ -7,7 +7,7 @@ import { pageRoutes, type PageName } from "@/lib/pages";
 import { site, siteUrl } from "@/lib/site";
 
 /** For hreflang and Open Graph. Who speaks neither language gets the English page. */
-const openGraphLocale: Localized<string> = { de: "de_DE", en: "en_GB" };
+const openGraphLocale: Localized<string> = { de: "de_DE", en: "en_US" };
 export const languagesOf = (paths: Localized<string>) => ({ ...paths, "x-default": paths.en });
 
 /** What all pages share; both root layouts export it. */

@@ -5,15 +5,15 @@ import { Code } from "@/components/code";
 import { Film } from "@/components/film";
 import { ComparisonTable, MeasurementTable } from "@/components/measurements";
 import { type Choice, Picker } from "@/components/picker";
+import { CodeBlock } from "@/components/page-parts";
 import { Part, Sheet, Terms } from "@/components/sheet";
-import { StageOpening } from "@/components/stage/stage";
 import { pathOf } from "@/i18n/navigation";
 import { formatMs } from "@/lib/format";
 import { rangeOf } from "@/lib/measurements";
 import { ogImageOf } from "@/lib/og-image";
 import { release } from "@/lib/release";
 import { rich } from "@/lib/rich";
-import { site, siteUrl } from "@/lib/site";
+import { site, siteUrl, webAppUrl } from "@/lib/site";
 
 export function HomeView() {
   const t = useTranslations("home");
@@ -21,12 +21,22 @@ export function HomeView() {
   return (
     <>
       <StructuredData />
-      <StageOpening />
-
       <Sheet>
+        <HomeOpening />
+
+        <Part id="code" title={t("code.title")} wide={<Views />}>
+          <div className="grid grid-cols-1 content-start gap-x-12 gap-y-8 min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,1.75fr)]">
+            <div className="prose">
+              <p>{t("code.text")}</p>
+              <p>{t.rich("code.sliders", rich)}</p>
+            </div>
+            <CodeBlock label={t("code.label")} code={housing} />
+          </div>
+        </Part>
+
         <Part id="why" title={t("why.title")}>
           <Terms
-            items={(["oneText", "readable", "noGuessing", "fast", "local"] as const).map((key) => ({
+            items={(["oneText", "readable", "noGuessing", "exact", "fast", "local"] as const).map((key) => ({
               title: t(`why.${key}.title`),
               text: t.rich(`why.${key}.text`, {
                 ...rich,
@@ -51,7 +61,7 @@ export function HomeView() {
                   again: t("codeAndMouse.film.again"),
                 }}
               >
-                <Figure number={1}>{t("codeAndMouse.film.caption")}</Figure>
+                <Figure number={4}>{t("codeAndMouse.film.caption")}</Figure>
               </Film>
               <SameSteps />
             </div>
@@ -138,6 +148,80 @@ export function HomeView() {
   );
 }
 
+/** The top of the home page: what cadler is, and cadler itself with a part and its code. */
+function HomeOpening() {
+  const t = useTranslations("home.opening");
+  const common = useTranslations("common");
+  return (
+    <section aria-labelledby="page-title" className="home-opening sheet-field">
+      <h1 id="page-title">{t("title")}</h1>
+      <div className="lead">
+        <p>{t("lead")}</p>
+        <a className="button" href={webAppUrl}>
+          {common("webApp.open")}
+        </a>
+        <p className="note">{t("preview")}</p>
+      </div>
+      <figure>
+        <picture className="shot">
+          {/* On phones only the part: the whole window would be too small to read. */}
+          <source media="(max-width: 600px)" srcSet="/pictures/volume-control-part.webp" width={760} height={740} />
+          <img src="/pictures/volume-control.webp" alt={t("alt")} width={1600} height={1000} fetchPriority="high" />
+        </picture>
+        <figcaption className="figure-caption">
+          <span>
+            <Figure number={1}>{t("caption")}</Figure>
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
+/** The first lines of the part in the opening, as in its picture. cadler's kernel builds them; check that again after a change. */
+const housing = `const width = param(96, { min: 80, max: 140, label: "Width" });
+const depth = param(64, { min: 56, max: 90, label: "Depth" });
+const height = param(26, { min: 20, max: 40, label: "Height" });
+const wall = 2.4;
+
+const outline = sketch(ground);
+const frame = outline.rectangle(0, 0, width, depth);
+outline.fillet(10, frame);
+const housing = extrude(outline, height);
+const tray = shell(wall, [housing.top]);`;
+
+/** The same part taken apart and cut open. */
+function Views() {
+  const t = useTranslations("home.code");
+  return (
+    <div className="columns-two">
+      {(["exploded", "section"] as const).map((view, index) => (
+        <figure key={view}>
+          <div className="shot">
+            {/* eslint-disable-next-line @next/next/no-img-element -- pictures are pre-sized */}
+            <img
+              src={`/pictures/${view}-view.webp`}
+              alt={t(`${view}.alt`)}
+              width={1000}
+              height={700}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption className="figure-caption">
+            <span>
+              <Figure number={index + 2}>
+                <b>{t(`${view}.title`)}.</b>
+                {t(`${view}.text`)}
+              </Figure>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 /** What search engines read: the site and the app, in the language of the page. */
 async function StructuredData() {
   const t = await getTranslations("home.structuredData");
@@ -207,7 +291,7 @@ function Pictures() {
     file,
     size: [...size],
     alt: t(`${key}.alt`),
-    caption: <Figure number={index + 2}>{t(`${key}.caption`)}</Figure>,
+    caption: <Figure number={index + 5}>{t(`${key}.caption`)}</Figure>,
   }));
   return <Picker choices={choices} />;
 }

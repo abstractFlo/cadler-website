@@ -11,7 +11,7 @@
     "title": "How it will work",
     "choose": {
       "title": "Choose it",
-      "text": "In the settings under “AI”, the desktop app finds Claude, Claude Code, ChatGPT, Gemini, LM Studio and Cursor if they are installed on your computer. Click “Connect” and restart the AI program once."
+      "text": "In the settings under “AI”, the desktop app finds Claude, Claude Code, ChatGPT, Gemini, LM Studio, and Cursor if they are installed on your computer. Click “Connect” and restart the AI program once."
     },
     "go": {
       "title": "Describe it",
@@ -26,7 +26,7 @@
     "title": "An example",
     "prompt": "“Build a soap dish in cadler, 100 by 70 mm, with six holes.” That could turn into this code. It already runs in the web app today:",
     "code": "Soap dish",
-    "after": "The length already has a slider, and the holes stay centred as you drag it. If something isn’t right, ask the AI to change it or do it yourself."
+    "after": "The length already has a slider, and the holes stay centered as you drag it. If something isn’t right, ask the AI to change it or do it yourself."
   },
   "tools": {
     "title": "Two tools",
@@ -54,7 +54,7 @@
     }
   },
   "without": {
-    "title": "And until then?",
+    "title": "Until then",
     "text": "Until then, you can build everything yourself, with the mouse or in code. To use an AI later, you’ll need its program on your computer and, depending on the provider, an account.",
     "origin": "By the way, cadler itself is made with Claude too. There’s more about that on the <toOrigin>home page</toOrigin>."
   },

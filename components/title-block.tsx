@@ -37,8 +37,8 @@ export function TitleBlock() {
             {site.name}
           </dd>
         </div>
-        <Cell label={t("footer.version")}>{release.version}</Cell>
-        <Cell label={t("footer.date")}>
+        {/* TODO: show release.version (footer.version) here once the repository is public. */}
+        <Cell label={t("footer.date")} className="date">
           <time dateTime={release.date}>{formatDate(locale, release.date)}</time>
         </Cell>
         <Cell label={t("footer.licence")}>{t("footer.licenceValue")}</Cell>

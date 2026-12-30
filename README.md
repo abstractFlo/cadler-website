@@ -1,14 +1,14 @@
 # cadler website
 
 The website of cadler, the open-source code-CAD app, in German and English.
-Built with Next.js (App Router), next-intl, Tailwind CSS and three.js, and run
+Built with Next.js (App Router), next-intl and Tailwind CSS, and run
 by the Next.js server.
 
 Every page is a drawing sheet: a frame with fields, parts with their titles in
 a margin column, and a title block as the footer. The home page opens with a
-part in 3D that stands on its own drawing. There is one theme, cadler's own dark
-one, and the interface is neutral on purpose: colour comes only from the part,
-the logo, the pictures of the app and code, which looks as in cadler's editor
+part in cadler, beside its code. There is one theme, cadler's own dark
+one, and the interface is neutral on purpose: color comes only from the logo,
+the pictures of the app and code, which looks as in cadler's editor
 (`components/code.tsx`).
 
 ## Getting started
@@ -30,8 +30,8 @@ pnpm dev          # http://localhost:3000
 | `pnpm check:messages` | Checks that both languages have the same texts, tags and values |
 | `pnpm check:contact` | Tests how the contact form is answered |
 | `pnpm icons` | Makes favicon and app icons from `lib/logo.ts` |
-| `pnpm sync:cadler` | Copies version, pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
-| `pnpm build:stage` | Builds the part of the 3D opening with cadler's kernel (same checkout) |
+| `pnpm sync:version` | Gets cadler's newest version from GitHub |
+| `pnpm sync:cadler` | Copies pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
 
 | Variable | Default | Used for |
 | --- | --- | --- |
@@ -65,9 +65,9 @@ app/
 views/                the pages themselves, once for both languages
 messages/de/ en/      the texts, one file per page or part of a page; meta.json has titles and descriptions
 i18n/                 languages, addresses and links
-components/           sheet building blocks, masthead, title block, stage/ (the 3D opening)
+components/           sheet building blocks, masthead, title block
 lib/                  pages and navigation, metadata, and texts that come with facts (changelog, comparison)
-content/              what `pnpm sync:cadler` copied from cadler
+content/              what `pnpm sync:version` and `pnpm sync:cadler` got from cadler
 docker/               the stack that runs on the server
 ```
 
@@ -92,36 +92,12 @@ page in the other language and keeps the section.
   and the language link follow from that.
 - **Client components** get their words as props, so the messages are not sent to visitors.
 - **Section ids** (`#comparison`) are English and the same in both languages.
-- English is British (licence, colour) and names buttons as cadler's English interface does.
-
-## The 3D opening
-
-[`components/stage`](components/stage) shows a volume control whose bodies were
-built by cadler's kernel, lit and moved with three.js. Scrolling takes it down to
-its drawing, builds it from its 29 lines of code, pulls it apart and cuts it open.
-The knob and the slider set its width, and the drawing under it is drawn anew.
-
-| File | What it does |
-| --- | --- |
-| `stage.tsx`, `stage.css` | Markup from the server and its styles; the texts are plain HTML |
-| `live-stage.tsx`, `drive.ts` | Follow the scroll, bring the texts and the code lines, start and stop the scene |
-| `way.ts` | Which scroll distance is which scene, and which code lines build what |
-| `scene.ts`, `materials.ts`, `print.ts`, `views.ts`, `marks.ts` | The part, its surfaces, the drawing, the camera, position numbers and sizes |
-| `words.ts` | The words that the stage draws itself, in the language of the page |
-| `part.cdlr` → `part.bin`, `part.json` | The part and its bodies (`pnpm build:stage`) |
-
-- three.js and the bodies load after the page, only on the home page and only in browsers with WebGL 2.
-- Without WebGL 2, without JavaScript or on slow machines the scenes are still pictures
-  (`public/stage/<language>/still-*.webp`). They are screenshots of the stage: take new ones in both
-  languages when the part changes, and `lib/og-part-<language>.png` with them.
-  `/?3d` keeps the stage live however slow it is.
-- With reduced motion, whole scenes follow each other without anything moving in between.
+- English is American (license, color). Buttons are named as in cadler's English interface.
 
 ## Masthead and links within a page
 
-The masthead floats at the top of the window, on the home page only below the stage
-(`components/floating.tsx`). Links to a section glide there; of a way longer than a window and a half
-only the end is seen, so that nobody rushes through all scenes of the stage (`i18n/glide.ts`).
+The masthead stays at the top of the window (`components/floating.tsx`). Links to a section glide there
+(`i18n/glide.ts`).
 
 ## Rules for every page
 
@@ -133,10 +109,14 @@ only the end is seen, so that nobody rushes through all scenes of the stage (`i1
 
 ## Content from cadler
 
-What cadler knows itself is copied, not typed in by hand (`pnpm sync:cadler`):
+What cadler knows itself is copied, not typed in by hand:
 
-| From cadler | To |
-| --- | --- |
-| `package.json`, `git log` | `content/release.json`: version and date in the title block and on the drawing |
-| `comparison/values.json` | `content/measurements.json`: measured times |
-| `docs/pictures/*.webp` | `public/pictures/` |
+| From cadler | To | With |
+| --- | --- | --- |
+| newest tag `vX.Y.Z` on GitHub | `content/release.json`: version, and the date in the title block | `pnpm sync:version` |
+| `checks/comparison/values.json` | `content/measurements.json`: measured times | `pnpm sync:cadler` |
+| `docs/pictures/*.webp` | `public/pictures/`, `lib/og-part.png` | `pnpm sync:cadler` |
+
+The title block leaves the version out until cadler's repository is public.
+
+The comparison names the version it was checked against by hand: `comparisonVersion` in `lib/comparison.ts`.
