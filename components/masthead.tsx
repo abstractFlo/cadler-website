@@ -5,7 +5,7 @@ import { Menu } from "@/components/menu";
 import { OtherLanguage } from "@/components/other-language";
 import { Link, pathOf } from "@/i18n/navigation";
 import { mainSections } from "@/lib/pages";
-import { webAppUrl } from "@/lib/site";
+import { repositoryUrl, webAppUrl } from "@/lib/site";
 
 export function Masthead() {
   const t = useTranslations("common");
@@ -33,6 +33,9 @@ export function Masthead() {
     <Floating>
       <LogoLink href={pathOf(locale, "/")} hint={t("toHome")} />
       {navigation}
+      <a href={repositoryUrl} className="repository">
+        GitHub
+      </a>
       <OtherLanguage text="short" className="language" />
       <Menu label={t("menu")}>{navigation}</Menu>
     </Floating>

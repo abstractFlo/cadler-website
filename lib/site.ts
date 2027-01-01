@@ -15,6 +15,10 @@ export const siteUrl = (
 /** cadler in the browser. */
 export const webAppUrl = "https://app.cadler.de";
 
+/** cadler's repository on GitHub, and the page of its newest release with the setup for Windows. */
+export const repositoryUrl = "https://github.com/abstractFlo/cadler";
+export const downloadUrl = `${repositoryUrl}/releases/latest`;
+
 /** How the window of the desktop app names itself: on Linux and macOS, and on Windows. */
 export const desktopOrigins = ["tauri://localhost", "http://tauri.localhost"];
 

@@ -9,6 +9,7 @@ import { contactEmail, hosting, provider } from "@/lib/site";
 const sections = [
   { key: "hosting", texts: ["server", "logs", "purpose"] },
   { key: "webApp", texts: ["storage", "purpose", "report", "github"] },
+  { key: "desktopApp", texts: ["update"] },
   { key: "email", texts: ["text", "form"] },
   { key: "links", texts: ["text"] },
   { key: "rights", texts: ["text", "complaint"] },

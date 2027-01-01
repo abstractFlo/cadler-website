@@ -1,14 +1,14 @@
 {
-  "stamp": "Comes with the desktop app",
+  "stamp": "With the desktop app",
   "title": "Build parts with your own AI",
-  "lead": "cadler doesn’t come with its own AI. With the desktop app, you’ll connect the one you already use and describe your part. It writes the code, and you can take over at any time.",
+  "lead": "cadler doesn’t come with its own AI. With the desktop app, you connect the one you already use and describe your part. It writes the code, and you can take over at any time.",
   "today": {
     "title": "As of today",
-    "text": "Right now cadler is only available as a <toWebApp>web app</toWebApp>, and an AI can’t connect to it there.",
-    "plan": "The connection is already built into the desktop app, but you can’t download it yet."
+    "text": "The connection is built into the desktop app. An AI can’t connect to the <toWebApp>web app</toWebApp>.",
+    "app": "For Windows you can <toDownload>download the desktop app</toDownload>. For macOS and Linux you build it from <toRepository>source</toRepository>."
   },
   "connect": {
-    "title": "How it will work",
+    "title": "How it works",
     "choose": {
       "title": "Choose it",
       "text": "In the settings under “AI”, the desktop app finds Claude, Claude Code, ChatGPT, Gemini, LM Studio, and Cursor if they are installed on your computer. Click “Connect” and restart the AI program once."
@@ -24,7 +24,7 @@
   },
   "example": {
     "title": "An example",
-    "prompt": "“Build a soap dish in cadler, 100 by 70 mm, with six holes.” That could turn into this code. It already runs in the web app today:",
+    "prompt": "“Build a soap dish in cadler, 100 by 70 mm, with six holes.” That could turn into this code. It runs in the web app too:",
     "code": "Soap dish",
     "after": "The length already has a slider, and the holes stay centered as you drag it. If something isn’t right, ask the AI to change it or do it yourself."
   },
@@ -54,8 +54,8 @@
     }
   },
   "without": {
-    "title": "Until then",
-    "text": "Until then, you can build everything yourself, with the mouse or in code. To use an AI later, you’ll need its program on your computer and, depending on the provider, an account.",
+    "title": "Without an AI",
+    "text": "You can also build everything yourself, with the mouse or in code. To use an AI, you need its program on your computer and, depending on the provider, an account.",
     "origin": "By the way, cadler itself is made with Claude too. There’s more about that on the <toOrigin>home page</toOrigin>."
   },
   "next": {

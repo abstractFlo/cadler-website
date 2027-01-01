@@ -46,7 +46,7 @@
     },
     "local": {
       "title": "Deine Dateien",
-      "text": "Kein Konto. Deine Dateien bleiben auf deinem Rechner. Der Code steht unter MIT oder Apache 2.0, das Repository folgt."
+      "text": "Kein Konto. Deine Dateien bleiben auf deinem Rechner. Der Code steht unter MIT oder Apache 2.0 und liegt auf <toRepository>GitHub</toRepository>."
     }
   },
   "codeAndMouse": {
@@ -115,9 +115,9 @@
   },
   "ai": {
     "title": "Mit KI",
-    "text": "Später kannst du deine eigene KI mit cadler verbinden, zum Beispiel Claude. Sie baut dann Teile im selben Code wie du. Das geht nur mit der Desktop-App, die es noch nicht zum Download gibt.",
+    "text": "Du kannst deine eigene KI mit cadler verbinden, zum Beispiel Claude. Sie baut dann Teile im selben Code wie du. Dafür brauchst du die Desktop-App, <toDownload>für Windows gibt es sie zum Herunterladen</toDownload>.",
     "prompt": "Stifthalter, 90 mm hoch, sechseckig, leicht verdreht",
-    "note": "Bis dahin baust du selbst, mit der Maus oder im Code. <toAi>So wird es funktionieren</toAi>"
+    "note": "Ohne KI baust du selbst, mit der Maus oder im Code. <toAi>So funktioniert es mit KI</toAi>"
   },
   "formats": {
     "title": "Import und Export",

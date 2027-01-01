@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { InlineCode } from "@/components/code";
 import { Link } from "@/i18n/navigation";
-import { webAppUrl } from "@/lib/site";
+import { downloadUrl, repositoryUrl, webAppUrl } from "@/lib/site";
 
 /**
  * The tags that texts in messages/ may use, for `t.rich(key, rich)`: marks
@@ -17,6 +17,9 @@ export const rich = {
   toPrinting: (children: ReactNode) => <Link href="/3d-printing">{children}</Link>,
   toAi: (children: ReactNode) => <Link href="/ai">{children}</Link>,
   toOpenscad: (children: ReactNode) => <Link href="/openscad-alternative">{children}</Link>,
+  toRepository: (children: ReactNode) => <a href={repositoryUrl}>{children}</a>,
+  toDownload: (children: ReactNode) => <a href={downloadUrl}>{children}</a>,
+  toHistory: (children: ReactNode) => <a href={`${repositoryUrl}/commits/main`}>{children}</a>,
   toSmlib: (children: ReactNode) => <a href="https://github.com/abstractFlo/smlib-rs">{children}</a>,
   toFlowcreate: (children: ReactNode) => <a href="https://flowcreate.de">{children}</a>,
 };

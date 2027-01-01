@@ -22,6 +22,10 @@
     "report": "Meldest du in der Web-App oder in cadler für den Desktop einen Fehler oder Wunsch, schickt cadler uns über cadler.de als E-Mail, was du im Formular siehst: deinen Text, die Bilder, den Code des Teils, wenn du ihn mitschickst, die Version von cadler und die Angaben deines Browsers. Dateien, die dein Teil lädt, sind nicht dabei. Deine E-Mail-Adresse ist freiwillig und dient nur für Rückfragen. Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO, Fehler zu beheben und cadler zu verbessern. Auf dem Webserver wird davon nichts gespeichert. Gegen Missbrauch zählt er im Arbeitsspeicher, wie oft innerhalb einer Stunde von deiner IP-Adresse aus gesendet wird. Das Postfach liegt bei der goneo Internet GmbH; wir löschen die Meldung, wenn sie erledigt ist.",
     "github": "Meldest du stattdessen über GitHub, öffnet sich GitHub in einem neuen Tab, mit dem vorausgefüllten Bericht in der Adresse. GitHub erhält ihn also schon beim Öffnen; veröffentlicht wird er erst, wenn du ihn dort abschickst. Es gilt die Datenschutzerklärung von GitHub."
   },
+  "desktopApp": {
+    "title": "Windows-App",
+    "update": "Die installierte Windows-App fragt beim Start bei GitHub, ob es eine neue Version gibt, und noch einmal, wenn du selbst danach suchst. Installierst du eine neue Version, lädt die App das Setup von GitHub. GitHub sieht dabei deine IP-Adresse; von deinen Teilen wird nichts übertragen. Rechtsgrundlage ist unser berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO, Fehlerbehebungen und neue Versionen zu dir zu bringen. Es gilt die Datenschutzerklärung von GitHub."
+  },
   "email": {
     "title": "Kontakt",
     "text": "Schreibst du uns, verarbeiten wir deine Adresse und deine Nachricht, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag geht, sonst lit. f. Wir löschen die Nachricht, wenn sie erledigt ist und keine Aufbewahrungspflicht entgegensteht.",

@@ -11,6 +11,7 @@
     "check:messages": "node scripts/check-messages.mts",
     "check:contact": "node --test lib/contact/contact.test.mts",
     "check:report": "node --test lib/report/report.test.mts",
+    "check:release": "node --test lib/release/release.test.mts",
     "icons": "node scripts/generate-icons.mts",
     "sync:cadler": "node scripts/sync-cadler.mts",
     "sync:version": "node scripts/sync-version.mts"

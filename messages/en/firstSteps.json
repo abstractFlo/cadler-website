@@ -1,24 +1,24 @@
 {
   "stamp": "In five steps",
   "title": "Your first part in cadler",
-  "lead": "Open an example and try the sliders. Then build your own part, with the mouse or as code. You can switch between the two at any time.",
+  "lead": "Start a new part and build it with the mouse or as code. You can switch between the two at any time.",
   "steps": {
     "title": "The steps",
     "start": {
       "title": "Open cadler",
-      "text": "cadler runs in the browser at <toWebApp>app.cadler.de</toWebApp>, with nothing to install. There is no desktop app to download yet."
+      "text": "cadler runs in the browser at <toWebApp>app.cadler.de</toWebApp>, with nothing to install. For Windows, cadler is also an app: <toDownload>get the setup on GitHub</toDownload>. It isn’t signed with a certificate, so Windows may warn you of an unknown publisher."
     },
     "setUp": {
       "title": "Set it up",
       "text": "On first launch you set up the look and the controls in four steps. You can also skip this and do it later in the settings."
     },
-    "open": {
-      "title": "Open an example",
-      "text": "You’ll find six examples on the start screen. Take the box with a lid and change Width, Depth, or Height under “Parameters”. The part adjusts right away, and the number in the code changes with it."
+    "new": {
+      "title": "Start a new part",
+      "text": "Click “New part”. With the mouse, you start a sketch, draw a rectangle, extrude it, and round the edges, and cadler writes the code as you go. Or you type the code yourself, as for the plate further down."
     },
-    "own": {
-      "title": "Build your own part",
-      "text": "With the mouse, you start a sketch, draw a rectangle, extrude it, and round the edges. cadler writes the code as you go. Or you type it yourself, as in the example below."
+    "sliders": {
+      "title": "Sizes as sliders",
+      "text": "Write a size as <code>param()</code> and it gets a slider under “Parameters”; the part adjusts as you drag it. The plate further down shows how."
     },
     "print": {
       "title": "Print it",
@@ -52,7 +52,7 @@
     },
     "ai": {
       "question": "Do I need an AI?",
-      "answer": "No. You can build everything yourself. With the desktop app you’ll be able to connect your own AI later."
+      "answer": "No. You can build everything yourself. If you like, you connect your own AI to the desktop app."
     },
     "account": {
       "question": "Do I need an account or a cloud?",
@@ -60,16 +60,16 @@
     },
     "browser": {
       "question": "How do the desktop and the browser differ?",
-      "answer": "Right now there is only the web app. The desktop app will send parts straight to your slicer and connect to your AI."
+      "answer": "The desktop app sends parts straight to your slicer and connects to your AI; the browser does neither. For Windows there is a setup, and the installed app looks for new versions and installs them when you say so. For macOS and Linux you build the app from source yourself."
     },
     "licence": {
       "question": "Which license does cadler have?",
-      "answer": "MIT or Apache 2.0, whichever you prefer. Name, logo, and app icon have a license of their own. The kernel builds on SMLib, which NVIDIA released as open source. cadler is not affiliated with NVIDIA."
+      "answer": "MIT or Apache 2.0, whichever you prefer. Name, logo, and app icon have a license of their own. The kernel builds on SMLib, which NVIDIA released as open source. cadler is not affiliated with NVIDIA. The source code is on <toRepository>GitHub</toRepository>."
     }
   },
   "next": {
     "aiTitle": "cadler with your AI",
-    "ai": "What the desktop app will make possible.",
+    "ai": "How to connect it to the desktop app.",
     "openscadTitle": "Switching from OpenSCAD",
     "openscad": "What is the same and what is different."
   }

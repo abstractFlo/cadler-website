@@ -173,12 +173,12 @@
       margin-bottom 0.2s,
       border-color 0.2s;
 
-    :is(nav a, .language) {
+    :is(nav a, .repository, .language) {
       color: var(--ink-2);
       font: 500 1.125rem/1.4 var(--font-lettering);
       text-decoration: none;
     }
-    :is(nav a, .language):hover {
+    :is(nav a, .repository, .language):hover {
       color: var(--ink);
       text-decoration: underline;
     }
@@ -255,8 +255,10 @@
     .masthead {
       gap: 20px;
     }
-    .masthead .language {
+    .masthead .repository {
       margin-left: auto;
+    }
+    .masthead .language {
       padding-left: 0;
       border: 0;
     }
@@ -508,7 +510,7 @@
       height: 0.92em;
     }
     .law {
-      grid-column: span 3;
+      grid-column: span 2;
     }
   }
 
@@ -542,7 +544,7 @@
       gap: 10px;
     }
     /* No cell stays empty in two columns. */
-    .title-block :is(.date, .law) {
+    .title-block .law {
       grid-column: 1 / -1;
     }
   }

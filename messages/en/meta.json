@@ -5,15 +5,15 @@
   },
   "gettingStarted": {
     "title": "Getting started: your first part in cadler",
-    "description": "How to start with cadler: open an example, try the sliders, build your own part, and export it for your slicer. With the mouse or as code."
+    "description": "How to start with cadler: start a new part, build it with the mouse or as code, make its sizes sliders, and export it for your slicer."
   },
   "printing": {
     "title": "CAD for 3D printing: from the part to your slicer",
     "description": "Your part as 3MF for Bambu Studio, OrcaSlicer, PrusaSlicer, or Cura, with its colors and names. Plus threads that print without support."
   },
   "ai": {
-    "title": "CAD with AI: what is planned for cadler",
-    "description": "With the desktop app you’ll be able to connect Claude, ChatGPT, Gemini, and others to cadler. How it will work and what you can do today."
+    "title": "CAD with AI: connect your own AI to cadler",
+    "description": "With the desktop app you connect Claude, ChatGPT, Gemini, and others to cadler. How it works and what the AI can do."
   },
   "openscad": {
     "title": "OpenSCAD alternative with exact geometry and STEP",

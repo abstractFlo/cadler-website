@@ -1,12 +1,13 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { OtherLanguage } from "@/components/other-language";
 import { Link } from "@/i18n/navigation";
 import { formatDate } from "@/lib/format";
 import { footerPages } from "@/lib/pages";
-import { release } from "@/lib/release";
-import { site } from "@/lib/site";
+import { getRelease } from "@/lib/release/latest";
+import { repositoryUrl, site } from "@/lib/site";
 
 /**
  * The footer: the lower end of the sheet, with the title block of a technical
@@ -15,7 +16,6 @@ import { site } from "@/lib/site";
  */
 export function TitleBlock() {
   const t = useTranslations("common");
-  const locale = useLocale();
   return (
     <footer aria-label={t("footer.label")} className="sheet-end">
       <nav aria-label={t("footer.allPages")} className="border-t border-rule px-[var(--inset)] py-[26px]">
@@ -37,13 +37,11 @@ export function TitleBlock() {
             {site.name}
           </dd>
         </div>
-        {/* TODO: show release.version (footer.version) here once the repository is public. */}
-        <Cell label={t("footer.date")} className="date">
-          <time dateTime={release.date}>{formatDate(locale, release.date)}</time>
-        </Cell>
+        <ReleaseCells />
         <Cell label={t("footer.licence")}>{t("footer.licenceValue")}</Cell>
-        {/* TODO: link the repository once it is public. */}
-        <Cell label={t("footer.source")}>{t("footer.sourceValue")}</Cell>
+        <Cell label={t("footer.source")}>
+          <a href={repositoryUrl}>GitHub</a>
+        </Cell>
         <Cell label={t("footer.scale")}>1 : 1</Cell>
         <Cell label={t("footer.units")}>{t("footer.unitsValue")}</Cell>
         <Cell label={t("footer.orientation")}>{t("footer.orientationValue")}</Cell>
@@ -58,6 +56,21 @@ export function TitleBlock() {
         </Cell>
       </dl>
     </footer>
+  );
+}
+
+/** The version of cadler and the day it came out. */
+async function ReleaseCells() {
+  const { version, date } = await getRelease();
+  const t = await getTranslations("common.footer");
+  const locale = await getLocale();
+  return (
+    <>
+      <Cell label={t("version")}>{version}</Cell>
+      <Cell label={t("date")}>
+        <time dateTime={date}>{formatDate(locale, date)}</time>
+      </Cell>
+    </>
   );
 }
 

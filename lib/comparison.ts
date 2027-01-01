@@ -74,7 +74,7 @@ export const comparisonRows: { label: Text; cells: [Cell, Cell, Cell, Cell, Cell
   {
     label: { de: "Läuft ohne Internet", en: "Works offline" },
     cells: [
-      [{ de: "noch nicht, in Arbeit", en: "not yet (in progress)" }, "none"],
+      [{ de: "ja, in der Desktop-App", en: "yes, in the desktop app" }, "good"],
       [{ de: "nein, Cloud", en: "no, cloud" }, "none"],
       [{ de: "ja", en: "yes" }, "good"],
       [{ de: "ja", en: "yes" }, "good"],
@@ -104,7 +104,7 @@ export const comparisonRows: { label: Text; cells: [Cell, Cell, Cell, Cell, Cell
   {
     label: { de: "KI", en: "AI" },
     cells: [
-      [{ de: "geplant, deine eigene", en: "planned, bring your own" }, "none"],
+      [{ de: "deine eigene, in der Desktop-App", en: "bring your own, in the desktop app" }, "good"],
       [{ de: "Zookeeper, Cloud", en: "Zookeeper, cloud" }, "good"],
       ["–", "none"],
       ["–", "none"],
@@ -114,7 +114,7 @@ export const comparisonRows: { label: Text; cells: [Cell, Cell, Cell, Cell, Cell
   {
     label: { de: "Quellcode", en: "Source code" },
     cells: [
-      [{ de: "MIT oder Apache 2.0, Repository folgt", en: "MIT or Apache 2.0, repository not public yet" }, "partial"],
+      [{ de: "MIT oder Apache 2.0", en: "MIT or Apache 2.0" }, "good"],
       [{ de: "Kern geschlossen", en: "closed-source kernel" }, "partial"],
       ["GPL", "good"],
       ["Apache 2.0", "good"],

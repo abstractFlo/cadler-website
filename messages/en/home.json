@@ -46,7 +46,7 @@
     },
     "local": {
       "title": "Your files",
-      "text": "No account. Your files stay on your computer. The code is licensed under MIT or Apache 2.0. The repository isn’t public yet."
+      "text": "No account. Your files stay on your computer. The code is licensed under MIT or Apache 2.0 and is on <toRepository>GitHub</toRepository>."
     }
   },
   "codeAndMouse": {
@@ -115,9 +115,9 @@
   },
   "ai": {
     "title": "With AI",
-    "text": "You’ll be able to connect your own AI, such as Claude, to cadler. It’ll write the same code you do. That requires the desktop app, which isn’t available for download yet.",
+    "text": "You can connect your own AI, such as Claude, to cadler. It writes the same code you do. That takes the desktop app, <toDownload>which you can download for Windows</toDownload>.",
     "prompt": "Pen holder, 90 mm tall, hexagonal, slightly twisted",
-    "note": "Until then, you do the building, with the mouse or in code. <toAi>How it will work</toAi>"
+    "note": "Without an AI, you do the building, with the mouse or in code. <toAi>How it works with an AI</toAi>"
   },
   "formats": {
     "title": "Import and export",

@@ -4,7 +4,7 @@
   "lead": "Du exportierst dein Teil als 3MF oder STL und öffnest die Datei in deinem Slicer. Spiel, Gewinde und Löcher für Schrauben brauchen in cadler jeweils nur eine Zeile.",
   "slicer": {
     "title": "Direkt in den Slicer",
-    "plan": "Mit der Desktop-App kannst du dein Teil später direkt an den Slicer schicken. Die Funktion ist schon fertig, die App aber noch nicht zum Herunterladen da. Aus dem Browser heraus geht das nicht.",
+    "intro": "Die Desktop-App schickt dein Teil direkt an den Slicer, aus dem Browser heraus geht das nicht. Für Windows gibt es sie <toDownload>zum Herunterladen</toDownload>.",
     "found": {
       "title": "Gefunden",
       "text": "Die Desktop-App sucht Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura und Creality Print auf deinem Rechner. Ein anderes Programm wählst du selbst aus."

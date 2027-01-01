@@ -58,9 +58,8 @@ export function PrintingView() {
       </Part>
 
       <Part id="slicer" title={t("slicer.title")}>
-        {/* Until the desktop app can be downloaded, this says what is planned. */}
         <div className="prose">
-          <p>{t("slicer.plan")}</p>
+          <p>{t.rich("slicer.intro", rich)}</p>
         </div>
         <Terms
           items={(["found", "window", "colours"] as const).map((key) => ({

@@ -1,24 +1,24 @@
 {
   "stamp": "In fünf Schritten",
   "title": "Dein erstes Teil in cadler",
-  "lead": "Öffne ein Beispiel und probier die Regler aus. Danach baust du dein eigenes Teil, mit der Maus oder als Code. Du kannst jederzeit zwischen beidem wechseln.",
+  "lead": "Leg ein neues Teil an und bau es mit der Maus oder als Code. Du kannst jederzeit zwischen beidem wechseln.",
   "steps": {
     "title": "Die Schritte",
     "start": {
       "title": "cadler öffnen",
-      "text": "cadler läuft im Browser unter <toWebApp>app.cadler.de</toWebApp>, du musst nichts installieren. Eine Desktop-App zum Herunterladen gibt es noch nicht."
+      "text": "cadler läuft im Browser unter <toWebApp>app.cadler.de</toWebApp>, du musst nichts installieren. Für Windows gibt es cadler auch als App: <toDownload>Das Setup liegt auf GitHub</toDownload>. Es ist nicht mit einem Zertifikat signiert, deshalb warnt Windows vielleicht vor einem unbekannten Herausgeber."
     },
     "setUp": {
       "title": "Einrichten",
       "text": "Beim ersten Start stellst du in vier Schritten Aussehen und Steuerung ein. Du kannst das auch überspringen und später in den Einstellungen nachholen."
     },
-    "open": {
-      "title": "Ein Beispiel öffnen",
-      "text": "Auf dem Startbildschirm findest du sechs Beispiele. Nimm die Dose mit Deckel und ändere unter „Parameter“ Width, Depth oder Height, also Breite, Tiefe oder Höhe. Das Teil passt sich sofort an, und die Zahl im Code ändert sich mit."
+    "new": {
+      "title": "Ein neues Teil anfangen",
+      "text": "Klick auf „Neues Teil“. Mit der Maus legst du eine Skizze an, zeichnest ein Rechteck, extrudierst es und rundest die Kanten ab, und cadler schreibt den Code dabei mit. Oder du tippst den Code selbst, wie bei der Platte weiter unten."
     },
-    "own": {
-      "title": "Ein eigenes Teil bauen",
-      "text": "Mit der Maus legst du eine Skizze an, zeichnest ein Rechteck, extrudierst es und rundest die Kanten ab. cadler schreibt den Code dabei mit. Oder du tippst ihn selbst, wie im Beispiel unten."
+    "sliders": {
+      "title": "Maße als Regler",
+      "text": "Schreibst du ein Maß als <code>param()</code>, bekommt es unter „Parameter“ einen Regler, und das Teil passt sich beim Ziehen an. Die Platte weiter unten zeigt, wie das geht."
     },
     "print": {
       "title": "Drucken",
@@ -52,7 +52,7 @@
     },
     "ai": {
       "question": "Brauche ich eine KI?",
-      "answer": "Nein. Du kannst alles selbst bauen. Mit der Desktop-App kannst du später deine eigene KI verbinden."
+      "answer": "Nein. Du kannst alles selbst bauen. Wenn du magst, verbindest du deine eigene KI mit der Desktop-App."
     },
     "account": {
       "question": "Brauche ich ein Konto oder eine Cloud?",
@@ -60,16 +60,16 @@
     },
     "browser": {
       "question": "Was unterscheidet Desktop und Browser?",
-      "answer": "Im Moment gibt es nur die Web-App. Die Desktop-App schickt Teile später direkt an den Slicer und lässt sich mit deiner KI verbinden."
+      "answer": "Die Desktop-App schickt Teile direkt an den Slicer und lässt sich mit deiner KI verbinden, im Browser geht beides nicht. Für Windows gibt es ein Setup, und die installierte App sucht nach neuen Versionen und installiert sie, wenn du es sagst. Für macOS und Linux baust du die App selbst aus dem Quellcode."
     },
     "licence": {
       "question": "Unter welcher Lizenz steht cadler?",
-      "answer": "Unter der MIT-Lizenz oder der Apache-Lizenz 2.0, was dir lieber ist. Name, Logo und App-Icon haben eine eigene Lizenz. Der Kern baut auf SMLib auf, das NVIDIA als Open Source veröffentlicht hat. cadler gehört nicht zu NVIDIA."
+      "answer": "Unter der MIT-Lizenz oder der Apache-Lizenz 2.0, was dir lieber ist. Name, Logo und App-Icon haben eine eigene Lizenz. Der Kern baut auf SMLib auf, das NVIDIA als Open Source veröffentlicht hat. cadler gehört nicht zu NVIDIA. Der Quellcode liegt auf <toRepository>GitHub</toRepository>."
     }
   },
   "next": {
     "aiTitle": "cadler mit deiner KI",
-    "ai": "Was mit der Desktop-App möglich wird.",
+    "ai": "Wie du sie mit der Desktop-App verbindest.",
     "openscadTitle": "Umsteigen von OpenSCAD",
     "openscad": "Was gleich ist und was anders ist."
   }

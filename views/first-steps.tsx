@@ -3,7 +3,7 @@ import { Breadcrumbs, CodeBlock, NextSteps } from "@/components/page-parts";
 import { Lead, Opening, Part, Sheet, Terms } from "@/components/sheet";
 import { rich } from "@/lib/rich";
 
-const steps = ["start", "setUp", "open", "own", "print"] as const;
+const steps = ["start", "setUp", "new", "sliders", "print"] as const;
 
 /**
  * One part in three steps; `width` is the name of its slider. cadler's kernel
@@ -37,7 +37,12 @@ export function GettingStartedView() {
   const t = useTranslations("firstSteps");
   const common = useTranslations("common");
   const locale = useLocale();
-  const faq = questions.map((key) => ({ question: t(`faq.${key}.question`), answer: t(`faq.${key}.answer`) }));
+  const faq = questions.map((key) => ({
+    question: t(`faq.${key}.question`),
+    answer: t.rich(`faq.${key}.answer`, rich),
+    // The same words for search engines, without the link
+    text: t.markup(`faq.${key}.answer`, { toRepository: (chunks) => chunks }),
+  }));
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -45,7 +50,7 @@ export function GettingStartedView() {
     mainEntity: faq.map((item) => ({
       "@type": "Question",
       name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
+      acceptedAnswer: { "@type": "Answer", text: item.text },
     })),
   };
   return (

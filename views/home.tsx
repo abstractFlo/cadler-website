@@ -11,7 +11,7 @@ import { pathOf } from "@/i18n/navigation";
 import { formatMs } from "@/lib/format";
 import { rangeOf } from "@/lib/measurements";
 import { ogImageOf } from "@/lib/og-image";
-import { release } from "@/lib/release";
+import { getRelease } from "@/lib/release/latest";
 import { rich } from "@/lib/rich";
 import { site, siteUrl, webAppUrl } from "@/lib/site";
 
@@ -229,6 +229,7 @@ async function StructuredData() {
   const locale = await getLocale();
   const url = `${siteUrl}${pathOf(locale, "/")}`;
   const image = await ogImageOf(locale);
+  const release = await getRelease();
   const data = {
     "@context": "https://schema.org",
     "@graph": [

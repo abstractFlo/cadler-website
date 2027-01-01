@@ -53,7 +53,7 @@
     },
     "download": {
       "title": "Zum Herunterladen",
-      "text": "OpenSCAD gibt es als fertiges Programm für Windows, macOS und Linux. cadler läuft bisher nur im Browser."
+      "text": "OpenSCAD gibt es als fertiges Programm für Windows, macOS und Linux. cadler gibt es so nur für Windows. Unter macOS und Linux läuft es im Browser, oder du baust die App selbst aus dem Quellcode."
     },
     "spread": {
       "title": "Verbreitung",

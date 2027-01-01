@@ -1,14 +1,14 @@
 {
-  "stamp": "Kommt mit der Desktop-App",
+  "stamp": "Mit der Desktop-App",
   "title": "Bau Teile mit deiner eigenen KI",
-  "lead": "cadler bringt keine eigene KI mit. Mit der Desktop-App verbindest du später die, die du schon benutzt, und beschreibst ihr dein Teil. Sie schreibt den Code, und du kannst jederzeit selbst weiterbauen.",
+  "lead": "cadler bringt keine eigene KI mit. Mit der Desktop-App verbindest du die, die du schon benutzt, und beschreibst ihr dein Teil. Sie schreibt den Code, und du kannst jederzeit selbst weiterbauen.",
   "today": {
     "title": "Stand heute",
-    "text": "Im Moment gibt es cadler nur als <toWebApp>Web-App</toWebApp>, und dort kann sich keine KI verbinden.",
-    "plan": "In der Desktop-App ist die Verbindung schon eingebaut, du kannst sie aber noch nicht herunterladen."
+    "text": "In der Desktop-App ist die Verbindung eingebaut. In der <toWebApp>Web-App</toWebApp> kann sich keine KI verbinden.",
+    "app": "Für Windows gibt es die Desktop-App <toDownload>zum Herunterladen</toDownload>. Für macOS und Linux baust du sie aus dem <toRepository>Quellcode</toRepository>."
   },
   "connect": {
-    "title": "So wird es funktionieren",
+    "title": "So funktioniert es",
     "choose": {
       "title": "Auswählen",
       "text": "In den Einstellungen unter „KI“ findet die Desktop-App Claude, Claude Code, ChatGPT, Gemini, LM Studio und Cursor, wenn sie auf deinem Rechner installiert sind. Du klickst auf „Verbinden“ und startest das KI-Programm einmal neu."
@@ -24,7 +24,7 @@
   },
   "example": {
     "title": "Ein Beispiel",
-    "prompt": "„Baue in cadler eine Seifenschale, 100 mal 70 mm, mit sechs Löchern.“ Daraus könnte dieser Code werden. In der Web-App läuft er schon heute:",
+    "prompt": "„Baue in cadler eine Seifenschale, 100 mal 70 mm, mit sechs Löchern.“ Daraus könnte dieser Code werden. Er läuft auch in der Web-App:",
     "code": "Seifenschale",
     "after": "Die Länge hat schon einen Regler, und die Löcher bleiben beim Ziehen in der Mitte. Passt etwas nicht, bittest du die KI um eine Änderung oder machst sie selbst."
   },
@@ -54,8 +54,8 @@
     }
   },
   "without": {
-    "title": "Bis dahin",
-    "text": "Bis dahin kannst du alles selbst bauen, mit der Maus oder im Code. Für die KI brauchst du später ihr Programm auf deinem Rechner und je nach Anbieter ein eigenes Konto.",
+    "title": "Ohne KI",
+    "text": "Du kannst auch alles selbst bauen, mit der Maus oder im Code. Für die KI brauchst du ihr Programm auf deinem Rechner und je nach Anbieter ein eigenes Konto.",
     "origin": "cadler selbst entsteht übrigens auch mit Claude. Mehr dazu steht auf der <toOrigin>Startseite</toOrigin>."
   },
   "next": {

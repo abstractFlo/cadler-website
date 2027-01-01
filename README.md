@@ -30,8 +30,9 @@ pnpm dev          # http://localhost:3000
 | `pnpm check:messages` | Checks that both languages have the same texts, tags and values |
 | `pnpm check:contact` | Tests how the contact form is answered |
 | `pnpm check:report` | Tests how a report from cadler is answered and what its email holds |
+| `pnpm check:release` | Tests how the newest release is read from GitHub's answer |
 | `pnpm icons` | Makes favicon and app icons from `lib/logo.ts` |
-| `pnpm sync:version` | Gets cadler's newest version from GitHub |
+| `pnpm sync:version` | Writes cadler's newest release on GitHub to `content/release.json` |
 | `pnpm sync:cadler` | Copies pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
 
 | Variable | Default | Used for |
@@ -111,7 +112,7 @@ The masthead stays at the top of the window (`components/floating.tsx`). Links t
 - One `h1`, a title and a description of its own in each language, and a canonical URL.
 - An unknown address answers with status 404 and the designed page, never with a redirect or a
   rewrite to the home page.
-- No cookies, no tracking, nothing stored in the browser, no requests to other servers.
+- No cookies, no tracking, nothing stored in the browser, no requests from the browser to other servers.
 - Sample code is built by cadler's kernel before it goes on a page, also at the ends of its sliders.
 
 ## Content from cadler
@@ -120,10 +121,13 @@ What cadler knows itself is copied, not typed in by hand:
 
 | From cadler | To | With |
 | --- | --- | --- |
-| newest tag `vX.Y.Z` on GitHub | `content/release.json`: version, and the date in the title block | `pnpm sync:version` |
+| newest release on GitHub | `content/release.json`: version and date, the fallback | `pnpm sync:version` |
 | `checks/comparison/values.json` | `content/measurements.json`: measured times | `pnpm sync:cadler` |
 | `docs/pictures/*.webp` | `public/pictures/`, `lib/og-part.png` | `pnpm sync:cadler` |
 
-The title block leaves the version out until cadler's repository is public.
+The version and date on the pages come from GitHub by themselves (`lib/release/`): the server asks for the newest
+release, no draft and no pre-release, and keeps the answer for an hour. Then the pages are made anew, without a new
+build. The visitor's browser never contacts GitHub. While GitHub does not answer, or names no release `vX.Y.Z`, the
+pages show `content/release.json`, also after a build during which it did not.
 
 The comparison names the version it was checked against by hand: `comparisonVersion` in `lib/comparison.ts`.

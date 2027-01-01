@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Breadcrumbs, NextSteps } from "@/components/page-parts";
 import { Lead, Opening, Part, Sheet } from "@/components/sheet";
 import { Link, pathsOf } from "@/i18n/navigation";
@@ -7,7 +7,7 @@ import type { Locale } from "@/i18n/routing";
 import { changelogPages, changelogRoute } from "@/lib/changelog";
 import { formatDate } from "@/lib/format";
 import { buildMetadata } from "@/lib/metadata";
-import { release } from "@/lib/release";
+import { getRelease } from "@/lib/release/latest";
 import { rich } from "@/lib/rich";
 
 /** The metadata of the pages from 2 on; the first one has its own texts, like every page. */
@@ -35,18 +35,11 @@ export function ChangelogView({ page = 1 }: { page?: number }) {
         ]}
       />
       <Opening
-        stamp={
-          <>
-            {t("stamp", { version: release.version })}
-            <br />
-            {formatDate(locale, release.date)}
-          </>
-        }
+        stamp={<ReleaseStamp />}
         title={page > 1 ? t("titlePage", { page }) : t("title")}
       >
         <Lead>
-          {/* TODO: link cadler's changelog on GitHub once the repository is public. */}
-          <p>{t("lead")}</p>
+          <p>{t.rich("lead", rich)}</p>
         </Lead>
       </Opening>
 
@@ -97,6 +90,20 @@ export function ChangelogView({ page = 1 }: { page?: number }) {
         />
       </Part>
     </Sheet>
+  );
+}
+
+/** The newest version of cadler and the day it came out. */
+async function ReleaseStamp() {
+  const { version, date } = await getRelease();
+  const t = await getTranslations("changelog");
+  const locale = await getLocale();
+  return (
+    <>
+      {t("stamp", { version })}
+      <br />
+      {formatDate(locale, date)}
+    </>
   );
 }
 

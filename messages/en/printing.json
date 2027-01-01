@@ -4,7 +4,7 @@
   "lead": "Export your part as 3MF or STL and open the file in your slicer. Play, threads, and screw holes take just one line each in cadler.",
   "slicer": {
     "title": "Straight into the slicer",
-    "plan": "With the desktop app you’ll be able to send your part straight to the slicer. The feature is ready, but the app isn’t available for download yet. It isn’t possible from the browser.",
+    "intro": "The desktop app sends your part straight to the slicer; that isn’t possible from the browser. For Windows you can <toDownload>download it</toDownload>.",
     "found": {
       "title": "Found for you",
       "text": "The desktop app looks for Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer, UltiMaker Cura, and Creality Print on your computer. Any other program you choose yourself."

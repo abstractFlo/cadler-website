@@ -2,7 +2,7 @@
   "stamp": "Version {version}",
   "title": "Was es in cadler Neues gibt",
   "titlePage": "Was es in cadler Neues gibt, Seite {page}",
-  "lead": "Hier stehen die Highlights, die neuesten zuerst. Das vollständige Changelog mit jeder Änderung findest du auf GitHub, sobald das Repository öffentlich ist.",
+  "lead": "Hier stehen die Highlights, die neuesten zuerst. Jede einzelne Änderung findest du in der <toHistory>Commit-Historie auf GitHub</toHistory>.",
   "groundwork": {
     "title": "Der Grundstein",
     "time": "<from>Oktober</from> bis <to>Dezember 2026</to>",

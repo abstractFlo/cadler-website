@@ -27,11 +27,10 @@ export function AiView() {
         </Lead>
       </Opening>
 
-      {/* Until the desktop app can be downloaded, this page says what is planned. */}
       <Part id="today" title={t("today.title")}>
         <div className="prose">
           <p>{t.rich("today.text", rich)}</p>
-          <p>{t("today.plan")}</p>
+          <p>{t.rich("today.app", rich)}</p>
         </div>
       </Part>
 
