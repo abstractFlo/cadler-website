@@ -1,6 +1,70 @@
 {
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2027-01-02",
+      "summary": "**cadler is now an app for Windows, macOS and Linux.** Until now there was a finished download only for Windows.",
+      "changes": {
+        "highlights": [
+          {
+            "title": "New: cadler for macOS and Linux",
+            "changes": [
+              "**macOS**, for Apple silicon and for Intel."
+            ]
+          },
+          {
+            "title": "New: corners of a sketch together",
+            "changes": [
+              "**Round or bevel several corners at once.** The tool stays in hand, each corner that you click joins the others, and all of them have one size. Click a corner again to take it out."
+            ]
+          },
+          {
+            "title": "Faster",
+            "changes": [
+              "**A click on a face** is answered after 24 ms of work instead of 78, and a double click after 19 instead of 83."
+            ]
+          },
+          {
+            "title": "Fixed",
+            "changes": [
+              "On Linux a crash of the geometry kernel is noticed at once, in the app and in the program for servers. Before, it could take up to two seconds, and the system wrote the kernel's memory to the disk."
+            ]
+          },
+          {
+            "title": "New: nightly builds",
+            "changes": [
+              "What is not released yet can be tried every day: the [nightly build](https://github.com/abstractFlo/cadler/releases/tag/nightly) has all three systems and says what has changed since this release."
+            ]
+          }
+        ],
+        "more": [
+          {
+            "title": "New: cadler for macOS and Linux",
+            "changes": [
+              "**Linux**, as an AppImage that runs without being installed, and as `.deb` and `.rpm`. They are built on Ubuntu 22.04, so they need a system that is no older than that."
+            ]
+          },
+          {
+            "title": "New: corners of a sketch together",
+            "changes": [
+              "**An arrow to pull the size**, at the corner that you clicked last. It goes in tenths of a millimeter, with Shift on the grid, and with Alt freely. It stops where the sides have no more room.",
+              "In the code it stays one line: `base.fillet(8, frame.corner(1), frame.corner(3))`."
+            ]
+          },
+          {
+            "title": "Faster",
+            "changes": [
+              "**A rounding with hundreds of edges opens** with 41 ms of work instead of 134. What its first pull needs is prepared in small pieces as soon as you point at it.",
+              "A sketch beside many edges opens with 62 ms of work instead of 89.",
+              "Pulling the height of such a part takes 28 ms of work for each move instead of 32.",
+              "An imported drawing with 1500 lines that cross is read in 255 ms instead of 405.",
+              "The list of the bodies takes a third of the time in a part with hundreds of them: 0.4 ms instead of 1.3 for 500 bodies in 20 groups."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "version": "0.5.0",
       "date": "2027-01-02",
       "summary": "**cadler is open source from this release on**, under the MIT License or the Apache License 2.0. [CONTRIBUTING.md](https://github.com/abstractFlo/cadler/blob/main/CONTRIBUTING.md) says how to take part.",
@@ -140,24 +204,6 @@
             "changes": [
               "**Report a problem or a wish.** The bug at the top right, the menu and the start screen open a form for a title, words and pictures. It opens a new issue on GitHub, filled in with them and the code of the part, which one can leave out. Pictures are copied and pasted there one after the other. It needs an account on GitHub.",
               "**cadler in the browser says that it is a preview:** a note at each start, and \"Preview\" beside the logo. On a phone it says that a tablet or a computer is needed."
-            ]
-          }
-        ],
-        "more": []
-      }
-    },
-    {
-      "version": "0.2.0",
-      "date": "2026-12-28",
-      "summary": null,
-      "changes": {
-        "highlights": [
-          {
-            "title": null,
-            "changes": [
-              "Runs in the browser, with the geometry kernel as WebAssembly on one's own computer. Parts stay in the browser there.",
-              "No installers for Windows, macOS and Linux yet.",
-              "Not in the browser: AI programs over MCP, and handing a part straight to a slicer."
             ]
           }
         ],
