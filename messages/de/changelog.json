@@ -1,8 +1,15 @@
 {
   "stamp": "Version {version}",
   "title": "Was es in cadler Neues gibt",
-  "titlePage": "Was es in cadler Neues gibt, Seite {page}",
-  "lead": "Hier stehen die Highlights, die neuesten zuerst. Jede einzelne Änderung findest du in der <toHistory>Commit-Historie auf GitHub</toHistory>.",
+  "lead": "Ganz oben steht, was gerade entsteht, darunter die fünf neuesten Releases. Alle früheren findest du <toReleases>auf GitHub</toReleases>.",
+  "nightly": {
+    "title": "Im aktuellen Nightly",
+    "text": "Seit dem letzten Release neu und noch nicht veröffentlicht. Zum Ausprobieren, für deine Arbeit nimm den Release.",
+    "nothingNew": "Seit dem letzten Release gibt es noch nichts Neues, das du bemerken würdest.",
+    "download": "Nightly herunterladen"
+  },
+  "more": "Weitere Änderungen: {count}",
+  "onGitHub": "cadler {version} auf GitHub",
   "groundwork": {
     "title": "Der Grundstein",
     "time": "<from>Oktober</from> bis <to>Dezember 2026</to>",
@@ -12,12 +19,6 @@
     "mouse": "Maus und Code am selben Teil: Was du in der 3D-Ansicht machst, steht danach im Code.",
     "ai": "Eine KI, die über MCP mitbaut.",
     "browser": "Der Kern als WebAssembly, damit cadler auch im Browser läuft."
-  },
-  "pagination": {
-    "label": "Seiten des Changelogs",
-    "page": "Seite {page}",
-    "newer": "Neuere",
-    "older": "Ältere"
   },
   "next": {
     "gettingStarted": "Bau dein erstes Teil in cadler."

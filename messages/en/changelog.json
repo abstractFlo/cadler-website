@@ -1,8 +1,15 @@
 {
   "stamp": "Version {version}",
   "title": "What is new in cadler",
-  "titlePage": "What is new in cadler, page {page}",
-  "lead": "These are the highlights, the newest first. Every single change is in the <toHistory>commit history on GitHub</toHistory>.",
+  "lead": "What is in the making comes first, then the five newest releases. All earlier ones are <toReleases>on GitHub</toReleases>.",
+  "nightly": {
+    "title": "In the current nightly",
+    "text": "New since the last release and not released yet. It is for trying things out; for your work, take the release.",
+    "nothingNew": "Since the last release there is nothing new yet that you would notice.",
+    "download": "Download the nightly"
+  },
+  "more": "More changes: {count}",
+  "onGitHub": "cadler {version} on GitHub",
   "groundwork": {
     "title": "The groundwork",
     "time": "<from>October</from> to <to>December 2026</to>",
@@ -12,12 +19,6 @@
     "mouse": "Mouse and code on the same part: what you do in the 3D view then stands in the code.",
     "ai": "An AI that builds along by MCP.",
     "browser": "The kernel as WebAssembly, so that cadler runs in the browser too."
-  },
-  "pagination": {
-    "label": "Pages of the changelog",
-    "page": "Page {page}",
-    "newer": "Newer",
-    "older": "Older"
   },
   "next": {
     "gettingStarted": "Build your first part in cadler."

@@ -21,11 +21,7 @@
   },
   "changelog": {
     "title": "Changelog: what is new in cadler",
-    "description": "The highlights of cadler, day by day: threads, loading STEP, the configurator, colors, slicers, and more."
-  },
-  "changelogPage": {
-    "title": "Changelog, page {page}",
-    "description": "Older highlights of cadler, page {page} of {count}."
+    "description": "What the current nightly build of cadler has, and what the newest releases brought, straight from GitHub."
   },
   "contact": {
     "title": "Contact",

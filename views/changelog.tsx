@@ -1,86 +1,49 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Breadcrumbs, NextSteps } from "@/components/page-parts";
-import { Lead, Opening, Part, Sheet } from "@/components/sheet";
-import { Link, pathsOf } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { changelogPages, changelogRoute } from "@/lib/changelog";
+import { ReleaseText } from "@/components/release-text";
+import { Lead, Opening, Part, Sheet, Terms } from "@/components/sheet";
 import { formatDate } from "@/lib/format";
-import { buildMetadata } from "@/lib/metadata";
-import { getRelease } from "@/lib/release/latest";
+import { getRelease, getReleases } from "@/lib/release/latest";
+import type { Changes, Topic } from "@/lib/release/notes";
 import { rich } from "@/lib/rich";
+import { nightlyUrl, releaseUrl } from "@/lib/site";
 
-/** The metadata of the pages from 2 on; the first one has its own texts, like every page. */
-export async function changelogMetadata(locale: Locale, page: number) {
-  const t = await getTranslations({ locale, namespace: "meta.changelogPage" });
-  return buildMetadata(locale, {
-    title: t("title", { page }),
-    description: t("description", { page, count: changelogPages.length }),
-    paths: pathsOf(() => changelogRoute(page)),
-  });
-}
-
-/** One page of the changelog, counted from 1. The last one ends with the groundwork. */
-export function ChangelogView({ page = 1 }: { page?: number }) {
+/** What is new in cadler: its nightly build, its newest releases, and what was there before them. */
+export function ChangelogView() {
   const t = useTranslations("changelog");
   const common = useTranslations("common");
-  const locale = useLocale();
-  const count = changelogPages.length;
   return (
     <Sheet>
-      <Breadcrumbs
-        trail={[
-          { href: "/changelog", label: common("pages.changelog") },
-          ...(page > 1 ? [{ href: changelogRoute(page), label: t("pagination.page", { page }) }] : []),
-        ]}
-      />
-      <Opening
-        stamp={<ReleaseStamp />}
-        title={page > 1 ? t("titlePage", { page }) : t("title")}
-      >
+      <Breadcrumbs trail={[{ href: "/changelog", label: common("pages.changelog") }]} />
+      <Opening stamp={<ReleaseStamp />} title={t("title")}>
         <Lead>
           <p>{t.rich("lead", rich)}</p>
         </Lead>
       </Opening>
 
-      {changelogPages[page - 1].map((day) => (
-        <Part key={day.date} id={`day-${day.date}`} title={day.text[locale].title}>
-          <p className="font-lettering font-medium text-ink-2">
-            <time dateTime={day.date}>{formatDate(locale, day.date)}</time>
-          </p>
-          <ul className="border-t-2 border-ink">
-            {day.text[locale].entries.map((entry) => (
-              <li key={entry} className="border-b border-rule py-3 text-ink-2">
-                {entry}
-              </li>
-            ))}
-          </ul>
-        </Part>
-      ))}
+      <NightlyBuild />
+      <NewestReleases />
 
       {/* The app before this one: first commit 2026-10-17, last one 2026-12-11. */}
-      {page === count && (
-        <Part id="groundwork" title={t("groundwork.title")}>
-          <p className="font-lettering font-medium text-ink-2">
-            {t.rich("groundwork.time", {
-              from: (month) => <time dateTime="2026-10">{month}</time>,
-              to: (month) => <time dateTime="2026-12">{month}</time>,
-            })}
-          </p>
-          <div className="prose">
-            <p>{t("groundwork.text")}</p>
-          </div>
-          <ul className="border-t-2 border-ink">
-            {(["analysis", "kernel", "mouse", "ai", "browser"] as const).map((key) => (
-              <li key={key} className="border-b border-rule py-3 text-ink-2">
-                {t.rich(`groundwork.${key}`, rich)}
-              </li>
-            ))}
-          </ul>
-        </Part>
-      )}
-
-      {count > 1 && <Pagination page={page} count={count} />}
+      <Part id="groundwork" title={t("groundwork.title")}>
+        <p className="font-lettering font-medium text-ink-2">
+          {t.rich("groundwork.time", {
+            from: (month) => <time dateTime="2026-10">{month}</time>,
+            to: (month) => <time dateTime="2026-12">{month}</time>,
+          })}
+        </p>
+        <div className="prose">
+          <p>{t("groundwork.text")}</p>
+        </div>
+        <ul className="border-t-2 border-ink">
+          {(["analysis", "kernel", "mouse", "ai", "browser"] as const).map((key) => (
+            <li key={key} className="border-b border-rule py-3 text-ink-2">
+              {t.rich(`groundwork.${key}`, rich)}
+            </li>
+          ))}
+        </ul>
+      </Part>
 
       <Part id="next" title={common("next")}>
         <NextSteps
@@ -107,37 +70,103 @@ async function ReleaseStamp() {
   );
 }
 
-/** The way to the other pages, across the sheet between two parts. */
-function Pagination({ page, count }: { page: number; count: number }) {
-  const t = useTranslations("changelog.pagination");
+/** What is built but not released yet. Nothing where there is no build since the newest release. */
+async function NightlyBuild() {
+  const { nightly } = await getReleases();
+  if (!nightly) return null;
+  const t = await getTranslations("changelog.nightly");
   return (
-    <nav aria-label={t("label")} className="pagination">
-      {page > 1 && (
-        <Link href={changelogRoute(page - 1)} rel="prev">
-          {t("newer")}
-        </Link>
+    <Part id="nightly" title={t("title")}>
+      <Day date={nightly.date} />
+      <div className="prose">
+        <p>{nightly.changes.highlights.length > 0 ? t("text") : t("nothingNew")}</p>
+      </div>
+      <ChangesByTopic {...nightly.changes} />
+      <p>
+        <a href={nightlyUrl}>{t("download")}</a>
+      </p>
+    </Part>
+  );
+}
+
+async function NewestReleases() {
+  const { releases } = await getReleases();
+  const t = await getTranslations("changelog");
+  return releases.map(({ version, date, summary, changes }) => (
+    <Part key={version} id={`version-${version.replaceAll(".", "-")}`} title={`cadler ${version}`}>
+      <Day date={date} />
+      {summary && (
+        <div className="prose">
+          <p>
+            <ReleaseText>{summary}</ReleaseText>
+          </p>
+        </div>
       )}
-      <ol>
-        {changelogPages.map((_, index) => {
-          const number = index + 1;
-          return (
-            <li key={number}>
-              <Link
-                href={changelogRoute(number)}
-                aria-label={t("page", { page: number })}
-                aria-current={number === page ? "page" : undefined}
-              >
-                {number}
-              </Link>
+      <ChangesByTopic {...changes} />
+      <p>
+        <a href={releaseUrl(version)}>{t("onGitHub", { version })}</a>
+      </p>
+    </Part>
+  ));
+}
+
+async function Day({ date }: { date: string }) {
+  const locale = await getLocale();
+  return (
+    <p className="font-lettering font-medium text-ink-2">
+      <time dateTime={date}>{formatDate(locale, date)}</time>
+    </p>
+  );
+}
+
+/** The highlights, and under them all other changes to unfold. */
+async function ChangesByTopic({ highlights, more }: Changes) {
+  const t = await getTranslations("changelog");
+  const count = more.reduce((sum, { changes }) => sum + changes.length, 0);
+  return (
+    <>
+      <Topics topics={highlights} />
+      {count > 0 && (
+        <details className="more">
+          <summary>{t("more", { count })}</summary>
+          <Topics topics={more} />
+        </details>
+      )}
+    </>
+  );
+}
+
+/** The topics on the left and their changes on the right, or the changes alone where a text has no topics. */
+function Topics({ topics }: { topics: Topic[] }) {
+  const plain = topics.filter(({ title }) => title === null).flatMap(({ changes }) => changes);
+  const titled = topics.flatMap(({ title, changes }) => (title === null ? [] : [{ title, changes }]));
+  return (
+    <>
+      {plain.length > 0 && (
+        <ul className="border-t-2 border-ink">
+          {plain.map((change) => (
+            <li key={change} className="border-b border-rule py-3 text-ink-2">
+              <ReleaseText>{change}</ReleaseText>
             </li>
-          );
-        })}
-      </ol>
-      {page < count && (
-        <Link href={changelogRoute(page + 1)} rel="next">
-          {t("older")}
-        </Link>
+          ))}
+        </ul>
       )}
-    </nav>
+      {titled.length > 0 && (
+        <Terms
+          items={titled.map(({ title, changes }) => ({
+            title: <ReleaseText>{title}</ReleaseText>,
+            text: (
+              <ul className="grid gap-2">
+                {changes.map((change) => (
+                  <li key={change}>
+                    <ReleaseText>{change}</ReleaseText>
+                  </li>
+                ))}
+              </ul>
+            ),
+          }))}
+        />
+      )}
+    </>
   );
 }

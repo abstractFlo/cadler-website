@@ -21,7 +21,6 @@ export const routing = defineRouting({
     "/openscad-alternative": "/openscad-alternative",
     "/getting-started": { de: "/erste-schritte", en: "/getting-started" },
     "/changelog": "/changelog",
-    "/changelog/[page]": "/changelog/[page]",
     "/contact": { de: "/kontakt", en: "/contact" },
     "/legal-notice": { de: "/impressum", en: "/legal-notice" },
     "/privacy": { de: "/datenschutz", en: "/privacy" },

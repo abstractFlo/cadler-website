@@ -12,9 +12,6 @@
  * public/pictures/by-mouse (.webm, and its last picture as .webp) is made from a
  * GIF of the readme by hand and is not touched here. The version has a script of
  * its own: scripts/sync-version.mts.
- *
- * Written by hand from what cadler says, so read it again after a sync:
- * lib/changelog.ts.
  */
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

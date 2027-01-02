@@ -34,8 +34,9 @@ expect / 200
 expect /en 200
 expect /erste-schritte 200
 expect /en/getting-started 200
-expect /changelog/2 200
-expect /changelog/1 404
+expect /changelog 200
+expect /changelog/2 308 /changelog
+expect /en/changelog/2 308 /en/changelog
 expect /kontakt 200
 expect /en/contact 200
 expect /og.png 200

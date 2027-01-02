@@ -429,47 +429,6 @@
     color: var(--ink-2);
   }
 
-  /* From one page of a list to the next: under the body of the parts, not a part itself */
-  .pagination {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 24px;
-    padding: 0 var(--inset) 72px calc(var(--inset) + var(--margin-col) + var(--gutter));
-    font: 500 1.125rem/1.4 var(--font-lettering);
-
-    ol {
-      display: flex;
-    }
-    a {
-      display: grid;
-      place-items: center;
-      min-height: 44px;
-    }
-    ol a {
-      min-width: 44px;
-      border: 1px solid var(--rule);
-      text-decoration: none;
-      font-variant-numeric: tabular-nums;
-    }
-    li + li a {
-      border-left: 0;
-    }
-    ol a:hover {
-      background: var(--paper-2);
-    }
-    ol [aria-current] {
-      border-color: var(--ink);
-      background: var(--ink);
-      color: var(--paper);
-    }
-  }
-  @media (max-width: 860px) {
-    .pagination {
-      padding: 0 var(--inset) 56px;
-    }
-  }
-
   /* The title block, in the lower corner of the frame */
   .title-block {
     display: grid;
@@ -676,6 +635,24 @@
   @media (max-width: 600px) {
     .terms {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* What one unfolds under a list, such as the smaller changes of a release */
+  .more {
+    summary {
+      width: fit-content;
+      min-height: 44px;
+      align-content: center;
+      cursor: pointer;
+      font: 500 1.125rem/1.4 var(--font-lettering);
+    }
+    summary:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    &[open] summary {
+      margin-bottom: 12px;
     }
   }
 

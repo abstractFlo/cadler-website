@@ -32,7 +32,7 @@ pnpm dev          # http://localhost:3000
 | `pnpm check:report` | Tests how a report from cadler is answered and what its email holds |
 | `pnpm check:release` | Tests how the newest release is read from GitHub's answer |
 | `pnpm icons` | Makes favicon and app icons from `lib/logo.ts` |
-| `pnpm sync:version` | Writes cadler's newest release on GitHub to `content/release.json` |
+| `pnpm sync:version` | Writes cadler's newest releases on GitHub to `content/releases.json` |
 | `pnpm sync:cadler` | Copies pictures and measured times from a checkout of cadler (`CADLER_REPO=/path/to/cadler`) |
 
 | Variable | Default | Used for |
@@ -74,7 +74,7 @@ views/                the pages themselves, once for both languages
 messages/de/ en/      the texts, one file per page or part of a page; meta.json has titles and descriptions
 i18n/                 languages, addresses and links
 components/           sheet building blocks, masthead, title block
-lib/                  pages and navigation, metadata, and texts that come with facts (changelog, comparison)
+lib/                  pages and navigation, metadata, and texts that come with facts (comparison)
 content/              what `pnpm sync:version` and `pnpm sync:cadler` got from cadler
 docker/               the stack that runs on the server
 ```
@@ -93,7 +93,7 @@ is redirected by browser language; the link in the masthead leads to the same
 page in the other language and keeps the section.
 
 - **A text**: change it in `messages/de/` and `messages/en/`. Texts with facts beside them
-  (changelog, comparison) are in `lib/`, as `{ de, en }`. Missing and extra texts are found by the
+  (comparison) are in `lib/`, as `{ de, en }`. Missing and extra texts are found by the
   checks, a changed one is not: change its translation along with it.
 - **A page**: its addresses in `i18n/routing.ts`, its name in `lib/pages.ts`, title and description in both
   `meta.json`, its view in `views/`, and a `page.tsx` in `app/(de)` and `app/(en)/en`. Sitemap, hreflang
@@ -121,13 +121,17 @@ What cadler knows itself is copied, not typed in by hand:
 
 | From cadler | To | With |
 | --- | --- | --- |
-| newest release on GitHub | `content/release.json`: version and date, the fallback | `pnpm sync:version` |
+| releases on GitHub | `content/releases.json`: the newest five and the nightly build, the fallback | `pnpm sync:version` |
 | `checks/comparison/values.json` | `content/measurements.json`: measured times | `pnpm sync:cadler` |
 | `docs/pictures/*.webp` | `public/pictures/`, `lib/og-part.png` | `pnpm sync:cadler` |
 
-The version and date on the pages come from GitHub by themselves (`lib/release/`): the server asks for the newest
-release, no draft and no pre-release, and keeps the answer for an hour. Then the pages are made anew, without a new
-build. The visitor's browser never contacts GitHub. While GitHub does not answer, or names no release `vX.Y.Z`, the
-pages show `content/release.json`, also after a build during which it did not.
+The version and date on the pages and the whole changelog come from GitHub by themselves (`lib/release/`): the server
+asks for the releases and keeps the answer for an hour. Then the pages are made anew, without a new build. The
+visitor's browser never contacts GitHub. While GitHub does not answer, or names no release `vX.Y.Z`, the pages show
+`content/releases.json`, also after a build during which it did not.
+
+The changelog shows the newest five releases, each with five highlights and all other changes to unfold, and the
+pre-release `nightly` where it is newer than the newest release. It reads their text (`lib/release/notes.ts`): an opening sentence that begins in bold, topics
+as headings, one change per list entry, the most important first. The topic "Get cadler" is left out.
 
 The comparison names the version it was checked against by hand: `comparisonVersion` in `lib/comparison.ts`.

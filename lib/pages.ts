@@ -1,7 +1,6 @@
 import type { Route } from "@/i18n/navigation";
 import { pathsOf } from "@/i18n/navigation";
 import type { Localized } from "@/i18n/routing";
-import { changelogPages, changelogRoute } from "@/lib/changelog";
 
 /** The pages with an address of their own, by the name of their texts in messages/<locale>/meta.json. */
 export const pageRoutes = {
@@ -22,10 +21,7 @@ export type PageName = keyof typeof pageRoutes;
  * The addresses of every page in every language, one entry per page. The
  * sitemap, hreflang and the language switch follow from it.
  */
-export const allPaths: Localized<string>[] = [
-  ...Object.values(pageRoutes).map((route) => pathsOf(() => route)),
-  ...changelogPages.slice(1).map((_, index) => pathsOf(() => changelogRoute(index + 2))),
-];
+export const allPaths: Localized<string>[] = Object.values(pageRoutes).map((route) => pathsOf(() => route));
 
 type NavigationItem = { name: string; href: Route; hash?: string };
 

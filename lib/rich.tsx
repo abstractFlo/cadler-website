@@ -19,7 +19,7 @@ export const rich = {
   toOpenscad: (children: ReactNode) => <Link href="/openscad-alternative">{children}</Link>,
   toRepository: (children: ReactNode) => <a href={repositoryUrl}>{children}</a>,
   toDownload: (children: ReactNode) => <a href={downloadUrl}>{children}</a>,
-  toHistory: (children: ReactNode) => <a href={`${repositoryUrl}/commits/main`}>{children}</a>,
+  toReleases: (children: ReactNode) => <a href={`${repositoryUrl}/releases`}>{children}</a>,
   toSmlib: (children: ReactNode) => <a href="https://github.com/abstractFlo/smlib-rs">{children}</a>,
   toFlowcreate: (children: ReactNode) => <a href="https://flowcreate.de">{children}</a>,
 };

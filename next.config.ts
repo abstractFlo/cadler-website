@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
+  // The changelog once had several pages.
+  redirects: async () =>
+    ["/changelog", "/en/changelog"].map((changelog) => ({
+      source: `${changelog}/:page(\\d+)`,
+      destination: changelog,
+      permanent: true,
+    })),
   // Each language has its own root layout (app/(de), app/(en)/en), so the 404
   // page belongs to neither: app/global-not-found.tsx.
   experimental: { globalNotFound: true },

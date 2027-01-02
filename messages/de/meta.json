@@ -21,11 +21,7 @@
   },
   "changelog": {
     "title": "Changelog: was es in cadler Neues gibt",
-    "description": "Die Highlights aus cadler, Tag für Tag: Gewinde, STEP laden, Konfigurator, Farben, Slicer und mehr."
-  },
-  "changelogPage": {
-    "title": "Changelog, Seite {page}",
-    "description": "Ältere Highlights aus cadler, Seite {page} von {count}."
+    "description": "Was im aktuellen Nightly von cadler steckt und was die neuesten Releases gebracht haben, direkt von GitHub."
   },
   "contact": {
     "title": "Kontakt",

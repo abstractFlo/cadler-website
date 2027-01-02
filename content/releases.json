@@ -1,0 +1,169 @@
+{
+  "releases": [
+    {
+      "version": "0.5.0",
+      "date": "2027-01-02",
+      "summary": "**cadler is open source from this release on**, under the MIT License or the Apache License 2.0. [CONTRIBUTING.md](https://github.com/abstractFlo/cadler/blob/main/CONTRIBUTING.md) says how to take part.",
+      "changes": {
+        "highlights": [
+          {
+            "title": "New: cadler for Windows keeps itself up to date",
+            "changes": [
+              "When it starts, cadler looks here for a newer version, and **Check for updates** on the start screen does so at any time. It installs the new version only when you say so, starts again, and your open parts come back."
+            ]
+          },
+          {
+            "title": "Pulling",
+            "changes": [
+              "**Walls and heights of vases**, hollow and twisted ones too, also beside other bodies."
+            ]
+          },
+          {
+            "title": "Clicking and opening",
+            "changes": [
+              "The first click on a face no longer waits for the graphics card to be made ready."
+            ]
+          },
+          {
+            "title": "Building",
+            "changes": [
+              "**Hollowing:** a block with a loft on a rounded foot takes 0.3 s instead of 23."
+            ]
+          },
+          {
+            "title": "Mended",
+            "changes": [
+              "A body whose post has a rounded foot can be hollowed."
+            ]
+          }
+        ],
+        "more": [
+          {
+            "title": "Pulling",
+            "changes": [
+              "**The radius of a rounding and the width of a bevel**, also where holes, pockets or other roundings were made later.",
+              "**Bodies that are turned or moved**, whatever was done to them before.",
+              "**Parameters that drive several lengths and moves at once**, and sliders beside turned copies or sketches picked by their height.",
+              "**Leaning walls, pipes and lofts** when a height is pulled.",
+              "**Hollow parts with leaning walls:** the width of an example part follows in 29 ms instead of 3.5 s.",
+              "**Parts with thousands of faces**, such as signs with many letters, take about a third of the time for each value.",
+              "**The first value of a pull** comes sooner, as the work for it begins when a step is opened."
+            ]
+          },
+          {
+            "title": "Clicking and opening",
+            "changes": [
+              "A rounding with hundreds of edges opens in about 145 ms instead of 230.",
+              "A sketch on a face that was cut into before opens without asking the kernel for the part again."
+            ]
+          },
+          {
+            "title": "Building",
+            "changes": [
+              "**Roundings:** the floor of a twisted vase takes a third of the time. One that does not fit says so in seconds and with far less memory.",
+              "**Signs with many letters** are made in one second instead of five.",
+              "**Holes:** the edges of many rounded holes are looked through in about half the time.",
+              "**Meshes:** faces that a step leaves as they are are not meshed again.",
+              "The kernel for the browser as a whole takes 6 to 8 % less time."
+            ]
+          },
+          {
+            "title": "Mended",
+            "changes": [
+              "A rim that is too large to round is told by its radius, not by its edges.",
+              "Why the rim of a thin bowl cannot be rounded is said at once instead of after ten seconds.",
+              "A sign keeps one order of its faces, whatever was done before.",
+              "The title of the settings stays in sight while a long page scrolls."
+            ]
+          },
+          {
+            "title": "Gone",
+            "changes": [
+              "The examples on the start screen. New ones will follow."
+            ]
+          },
+          {
+            "title": "With an AI",
+            "changes": [
+              "A new part that an AI builds gets a tab of its own and no longer replaces yours.",
+              "An AI program reaches a cadler window as long as one is open."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-30",
+      "summary": null,
+      "changes": {
+        "highlights": [
+          {
+            "title": null,
+            "changes": [
+              "**Report a problem or a wish by email**, without a GitHub account. The 3D view goes along as a picture, and four views can be added. The code of the part goes along only if you want it; loaded files such as STEP never do.",
+              "**Legal notice and privacy policy** are linked on the start screen in the browser.",
+              "**Shell and turned shapes:** a turned needle shape is swept correctly where a little of it was left out."
+            ]
+          }
+        ],
+        "more": []
+      }
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-30",
+      "summary": null,
+      "changes": {
+        "highlights": [
+          {
+            "title": null,
+            "changes": [
+              "**More bodies are hollowed correctly:** beside bevels and rounds, narrow posts, steps of different heights, walls that touch, and walls as thick as a round or thicker.",
+              "**No wrong hollows without a word:** a dome on a flat face stayed solid, or an open side cut into the ledge below it. A face that is to be open is never left closed.",
+              "**Faster:** thick walls of a turned vase are made or refused at once instead of after many seconds.",
+              "**Cuts:** three cases where a cut took all of the body or nothing are mended."
+            ]
+          }
+        ],
+        "more": []
+      }
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-28",
+      "summary": null,
+      "changes": {
+        "highlights": [
+          {
+            "title": null,
+            "changes": [
+              "**Report a problem or a wish.** The bug at the top right, the menu and the start screen open a form for a title, words and pictures. It opens a new issue on GitHub, filled in with them and the code of the part, which one can leave out. Pictures are copied and pasted there one after the other. It needs an account on GitHub.",
+              "**cadler in the browser says that it is a preview:** a note at each start, and \"Preview\" beside the logo. On a phone it says that a tablet or a computer is needed."
+            ]
+          }
+        ],
+        "more": []
+      }
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-28",
+      "summary": null,
+      "changes": {
+        "highlights": [
+          {
+            "title": null,
+            "changes": [
+              "Runs in the browser, with the geometry kernel as WebAssembly on one's own computer. Parts stay in the browser there.",
+              "No installers for Windows, macOS and Linux yet.",
+              "Not in the browser: AI programs over MCP, and handing a part straight to a slicer."
+            ]
+          }
+        ],
+        "more": []
+      }
+    }
+  ],
+  "nightly": null
+}
