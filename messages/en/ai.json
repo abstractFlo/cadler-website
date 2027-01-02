@@ -5,7 +5,7 @@
   "today": {
     "title": "As of today",
     "text": "The connection is built into the desktop app. An AI can’t connect to the <toWebApp>web app</toWebApp>.",
-    "app": "For Windows you can <toDownload>download the desktop app</toDownload>. For macOS and Linux you build it from <toRepository>source</toRepository>."
+    "app": "You can <toDownload>download the desktop app</toDownload> for Windows, macOS, and Linux; its code is <toRepository>on GitHub</toRepository>."
   },
   "connect": {
     "title": "How it works",

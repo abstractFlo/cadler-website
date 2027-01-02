@@ -115,7 +115,7 @@
   },
   "ai": {
     "title": "With AI",
-    "text": "You can connect your own AI, such as Claude, to cadler. It writes the same code you do. That takes the desktop app, <toDownload>which you can download for Windows</toDownload>.",
+    "text": "You can connect your own AI, such as Claude, to cadler. It writes the same code you do. That takes the desktop app, <toDownload>which you can download for Windows, macOS, and Linux</toDownload>.",
     "prompt": "Pen holder, 90 mm tall, hexagonal, slightly twisted",
     "note": "Without an AI, you do the building, with the mouse or in code. <toAi>How it works with an AI</toAi>"
   },

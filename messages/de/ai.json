@@ -5,7 +5,7 @@
   "today": {
     "title": "Stand heute",
     "text": "In der Desktop-App ist die Verbindung eingebaut. In der <toWebApp>Web-App</toWebApp> kann sich keine KI verbinden.",
-    "app": "Für Windows gibt es die Desktop-App <toDownload>zum Herunterladen</toDownload>. Für macOS und Linux baust du sie aus dem <toRepository>Quellcode</toRepository>."
+    "app": "Die Desktop-App gibt es für Windows, macOS und Linux <toDownload>zum Herunterladen</toDownload>, ihr Code liegt <toRepository>auf GitHub</toRepository>."
   },
   "connect": {
     "title": "So funktioniert es",

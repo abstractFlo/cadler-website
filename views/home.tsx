@@ -242,7 +242,7 @@ async function StructuredData() {
         inLanguage: ["de", "en"],
         applicationCategory: "DesignApplication",
         applicationSubCategory: "CAD",
-        operatingSystem: `Windows, Linux, ${t("browser")}`,
+        operatingSystem: `Windows, macOS, Linux, ${t("browser")}`,
         softwareVersion: release.version,
         isAccessibleForFree: true,
         license: ["https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0"],

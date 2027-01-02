@@ -6,7 +6,7 @@
     "title": "The steps",
     "start": {
       "title": "Open cadler",
-      "text": "cadler runs in the browser at <toWebApp>app.cadler.de</toWebApp>, with nothing to install. For Windows, cadler is also an app: <toDownload>get the setup on GitHub</toDownload>. It isn’t signed with a certificate, so Windows may warn you of an unknown publisher."
+      "text": "cadler runs in the browser at <toWebApp>app.cadler.de</toWebApp>, with nothing to install. For Windows, macOS, and Linux, cadler is also an app: <toDownload>get it on GitHub</toDownload>. It isn’t signed with a certificate, so Windows may warn you of an unknown publisher, and macOS opens it only once you allow it in System Settings under “Privacy & Security”."
     },
     "setUp": {
       "title": "Set it up",
@@ -60,7 +60,7 @@
     },
     "browser": {
       "question": "How do the desktop and the browser differ?",
-      "answer": "The desktop app sends parts straight to your slicer and connects to your AI; the browser does neither. For Windows there is a setup, and the installed app looks for new versions and installs them when you say so. For macOS and Linux you build the app from source yourself."
+      "answer": "The desktop app sends parts straight to your slicer and connects to your AI; the browser does neither. It is available for Windows, macOS, and Linux. On Windows, the installed app looks for new versions and installs them when you say so. On macOS and Linux you download a new version yourself."
     },
     "licence": {
       "question": "Which license does cadler have?",

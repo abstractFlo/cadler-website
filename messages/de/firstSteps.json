@@ -6,7 +6,7 @@
     "title": "Die Schritte",
     "start": {
       "title": "cadler öffnen",
-      "text": "cadler läuft im Browser unter <toWebApp>app.cadler.de</toWebApp>, du musst nichts installieren. Für Windows gibt es cadler auch als App: <toDownload>Das Setup liegt auf GitHub</toDownload>. Es ist nicht mit einem Zertifikat signiert, deshalb warnt Windows vielleicht vor einem unbekannten Herausgeber."
+      "text": "cadler läuft im Browser unter <toWebApp>app.cadler.de</toWebApp>, du musst nichts installieren. Für Windows, macOS und Linux gibt es cadler auch als App: <toDownload>Sie liegt auf GitHub</toDownload>. Sie ist nicht mit einem Zertifikat signiert. Windows warnt deshalb vielleicht vor einem unbekannten Herausgeber, und macOS öffnet sie erst, wenn du es in den Systemeinstellungen unter „Datenschutz & Sicherheit“ erlaubst."
     },
     "setUp": {
       "title": "Einrichten",
@@ -60,7 +60,7 @@
     },
     "browser": {
       "question": "Was unterscheidet Desktop und Browser?",
-      "answer": "Die Desktop-App schickt Teile direkt an den Slicer und lässt sich mit deiner KI verbinden, im Browser geht beides nicht. Für Windows gibt es ein Setup, und die installierte App sucht nach neuen Versionen und installiert sie, wenn du es sagst. Für macOS und Linux baust du die App selbst aus dem Quellcode."
+      "answer": "Die Desktop-App schickt Teile direkt an den Slicer und lässt sich mit deiner KI verbinden, im Browser geht beides nicht. Es gibt sie für Windows, macOS und Linux. Unter Windows sucht die installierte App nach neuen Versionen und installiert sie, wenn du es sagst. Unter macOS und Linux lädst du eine neue Version selbst herunter."
     },
     "licence": {
       "question": "Unter welcher Lizenz steht cadler?",
